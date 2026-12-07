@@ -1,0 +1,56 @@
+{
+  "id": "test_1796667913078_0o25z",
+  "subject": "Проверка",
+  "title": "Проверка",
+  "type": "open",
+  "closedVariant": null,
+  "openVariant": "tickets",
+  "pointsPerQuestion": 10,
+  "questionsPerTicket": 5,
+  "questions": [
+    {
+      "id": "oq_1",
+      "number": 1,
+      "question": "Опишите этапы сжатия звуковой информации.",
+      "referenceAnswer": "Рассмотрим этапы сжатия на примере звукового формата MP3\n\nЭтапы сжатия MP3:\n1) звуковые данные разделяются на небольшие фрагменты – фреймы;\n\n2) в каждом фрейме звуковой сигнал раскладывается на гармонические колебания (применяется частный случай преобразования Фурье), в результате получается набор коэффициентов разложения;\n\n3) далее идёт максимально возможное упрощение сигнала, спектр входного сигнала очищается от неслышных составляющих - низкочастотных шумов и наивысших гармоник; выполняется психоакустический анализ в диапазоне слышимых частот, что позволяет исключить из исходного аудиоматериала больше половины информации; именно на этом этапе учитывается битрейт (обычно 128-160 Кбит/с)\n\n4) на заключительном этапе кодирования производится сжатие уже готового потока данных с использованием алгоритма Хаффмана.",
+      "images": [],
+      "ticketNumber": 1
+    },
+    {
+      "id": "oq_2",
+      "number": 2,
+      "question": "\nКонвертирование звуковых  файлов.",
+      "referenceAnswer": "\nКонвертирование звуковых файлов — это процесс преобразования аудиоданных из одного цифрового формата (контейнера или кодека) в другой с изменением или сохранением их технических характеристик.\n\nСуть и этапы процесса (Транскодирование)\n\nПоскольку звуковой файл состоит из обертки (контейнера, например .wav, .mp4, .ogg) и самого потока данных, сжатого по определенному алгоритму (кодеком, например MP3, AAC, FLAC), конвертация обычно проходит в три шага:\n\nДекодирование: исходный сжатый файл распаковывается в несжатый цифровой поток — PCM (импульсно-кодовая модуляция – представляет аналоговый звук в виде отчётов амплитуд).\n\nОбработка (опционально): изменение параметров сигнала (частоты дискретизации, битности, числа каналов, нормализация громкости).\n\nКодирование: поток заново сжимается целевым кодеком и упаковывается в нужный контейнер.",
+      "images": [],
+      "ticketNumber": 1
+    },
+    {
+      "id": "oq_3",
+      "number": 3,
+      "question": "Cпособ создания кнопок из фоновых элементов",
+      "referenceAnswer": "1) Создается новый слой над слоем с фоновым изображением.\n\n2) На этом слое карандашом приблизительно \"обрисовывают\" изображение элемента, которое находится на слое ниже и планируется использовать как кнопку.\n\n3) Созданную замкнутую область заливают, выделяют, преобразовывают в символ \"Кнопка\", двойным кликом входят в него для дальнейшего редактирования.\n\n4) Создают последний ключевой кадр кнопки, а изображение с первого кадра удаляют.\n\nИтого, получают \"невидимую\" кнопку, с очерченной областью, являющейся кнопкой.",
+      "images": [],
+      "ticketNumber": 1
+    },
+    {
+      "id": "oq_4",
+      "number": 4,
+      "question": "Символ \"Кнопка\". Алгоритм создания кнопки.\n",
+      "referenceAnswer": "\n\nКнопка представляет собой четырехкадровый интерактивный мувиклип. Когда мы присваиваем символу тип «Кнопка», Flash создает для нового символа четыре кадра:\n• Up-состояние — это кадр, соответствующий ситуации, когда кнопка не нажата и указатель мыши расположен не над кнопкой;\n• Over-состояние — кадр, иллюстрирующий вид кнопки, когда указатель мыши расположен над кнопкой, но кнопка не нажата;\n• Down-состояние — данный кадр показывает вид кнопки при ее нажатии;\n• Hit-состояние — определяет область, в которой кнопка реагирует на щелчок мыши; эту область в клипе не видно.\nЧтобы создать кнопку, выполните команду Insert => New Symbol (можно набрать сочетание клавиш Control+F8). В появившемся диалоговом окне Create New Symbol введите имя символа-кнопки (например, but1) и выберите тип символа Button («Кнопка»).",
+      "images": [],
+      "ticketNumber": 1
+    },
+    {
+      "id": "oq_1796667746776",
+      "number": 5,
+      "ticketNumber": 1,
+      "question": "В каких пределах изменяются параметры х1, x2, x3  и  y1, y2, y3 в формуле вычисления цвета в каждом\n\nиз каналов R, G, B.",
+      "referenceAnswer": "Эти формулы описывают линейную тоновую коррекцию по каналам RGB. Множители x1, x2, x3 отвечают за контрастность и изменяются в пределах -1 до 1 (или же в процентах от -100% до 100%)\n\nА смещения y1, y2, y3 отвечают за яркость в пределах от -255 до 255 (для стандартной 8-битной глубины цвета на канал, значения лежат от 0 до 255)",
+      "images": [
+        "data:image/png;base64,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"
+      ]
+    }
+  ],
+  "createdAt": "2026-12-07T18:25:13.078Z",
+  "updatedAt": "2026-12-07T18:25:13.078Z"
+}
