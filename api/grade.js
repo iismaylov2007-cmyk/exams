@@ -21,7 +21,8 @@ const FALLBACK_MODELS = [
   "gemini-3.5-flash-lite-preview",
   "gemini-3.1-flash-lite",
   "gemini-3.1-flash-lite-preview",
-  "gemini-2.5-flash-lite"
+  "gemini-2.5-flash-lite",
+  "gemini-2.5-flash"
 ];
 
 function parseDataUrl(dataUrl) {
@@ -119,7 +120,6 @@ function buildGeminiPayload(items, systemInstruction, includeSchema = true) {
 
   return {
     systemInstruction: {
-      role: "system",
       parts: [{ text: (systemInstruction && systemInstruction.trim()) || DEFAULT_SYSTEM_INSTRUCTION }]
     },
     contents: [
@@ -130,13 +130,6 @@ function buildGeminiPayload(items, systemInstruction, includeSchema = true) {
     ],
     generationConfig
   };
-}
-
-function getEndpointUrl(apiKey, model) {
-  if (apiKey.startsWith("AIza")) {
-    return `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-  }
-  return `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent`;
 }
 
 function extractJsonFromCandidate(data) {
@@ -178,6 +171,7 @@ module.exports = async function handler(req, res) {
         error: "API ключ не задан на сервере. Добавьте переменную окружения GEMINI_API_KEY в настройках Vercel (Settings → Environment Variables)."
       });
     }
+
     const requestedModel = (body.model && body.model.trim()) || "gemini-3.5-flash-lite";
     const systemInstruction = body.systemInstruction || DEFAULT_SYSTEM_INSTRUCTION;
     const items = Array.isArray(body.items) ? body.items : [];
@@ -193,59 +187,78 @@ module.exports = async function handler(req, res) {
 
     let lastError = null;
 
-    for (const model of modelsToTry) {
-      const url = getEndpointUrl(apiKey, model);
+    // Сначала пробуем бесплатный Gemini API (generativelanguage.googleapis.com) по всем моделям,
+    // и только если сам ключ предназначен исключительно для Vertex AI — пробуем aiplatform.googleapis.com
+    const providers = [
+      (m) => `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,
+      (m) => `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(m)}:generateContent`
+    ];
 
-      for (const useSchema of [true, false]) {
-        const payload = buildGeminiPayload(items, systemInstruction, useSchema);
-        const upstream = await fetch(url, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": apiKey
-          },
-          body: JSON.stringify(payload)
-        });
+    for (let pIdx = 0; pIdx < providers.length; pIdx++) {
+      const makeUrl = providers[pIdx];
+      let providerAuthFailed = false;
 
-        const respText = await upstream.text();
+      for (const model of modelsToTry) {
+        const url = makeUrl(model);
 
-        if (upstream.ok) {
-          const rawData = JSON.parse(respText);
-          const parsed = extractJsonFromCandidate(rawData);
-          return res.status(200).json({
-            modelUsed: model,
-            ...parsed
+        for (const useSchema of [true, false]) {
+          const payload = buildGeminiPayload(items, systemInstruction, useSchema);
+          const upstream = await fetch(url, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": apiKey
+            },
+            body: JSON.stringify(payload)
           });
-        }
 
-        let errMsg = respText;
-        try {
-          const errJson = JSON.parse(respText);
-          errMsg = errJson?.error?.message || respText;
-        } catch (_) {}
+          const respText = await upstream.text();
 
-        lastError = { status: upstream.status, model, message: errMsg };
+          if (upstream.ok) {
+            const rawData = JSON.parse(respText);
+            const parsed = extractJsonFromCandidate(rawData);
+            return res.status(200).json({
+              modelUsed: model,
+              ...parsed
+            });
+          }
 
-        // If 404 (model not found), break inner loop and try next model
-        if (upstream.status === 404) {
+          let errMsg = respText;
+          try {
+            const errJson = JSON.parse(respText);
+            errMsg = errJson?.error?.message || respText;
+          } catch (_) {}
+
+          lastError = { status: upstream.status, model, message: errMsg };
+
+          // 404 — пробуем следующее имя модели у этого же провайдера
+          if (upstream.status === 404) {
+            break;
+          }
+          // 400 со схемой — пробуем без строгой схемы
+          if (upstream.status === 400 && useSchema) {
+            continue;
+          }
+          // 429 (квота исчерпана) — сразу возвращаем понятную ошибку
+          if (upstream.status === 429) {
+            return res.status(429).json({
+              error: `Превышен лимит запросов API (429): ${errMsg}`
+            });
+          }
+          // 401/403 — на первом провайдере переключаемся на второй провайдер (на случай чистого Vertex-ключа)
+          if (upstream.status === 401 || upstream.status === 403) {
+            providerAuthFailed = true;
+            break;
+          }
           break;
         }
-        // If 400 and we tried with schema, retry without schema
-        if (upstream.status === 400 && useSchema) {
-          continue;
-        }
-        // If auth/quota error (401, 403, 429), return immediately
-        if ([401, 403, 429].includes(upstream.status)) {
-          return res.status(upstream.status).json({
-            error: `Ошибка API (${upstream.status}): ${errMsg}`
-          });
-        }
-        break;
+
+        if (providerAuthFailed) break;
       }
     }
 
     return res.status(lastError?.status || 500).json({
-      error: `Не удалось выполнить проверку ИИ (${lastError?.model || requestedModel}): ${lastError?.message || "Неизвестная ошибка"}`
+      error: `Ошибка API (${lastError?.status || 500}): ${lastError?.message || "Неизвестная ошибка"}`
     });
   } catch (err) {
     return res.status(500).json({
