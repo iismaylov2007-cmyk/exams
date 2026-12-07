@@ -1,4 +1,19 @@
 {
-  "updatedAt": null,
-  "tests": []
+  "updatedAt": "2026-12-07T17:23:22.390Z",
+  "tests": [
+    {
+      "id": "test_1796663930275_iy69a",
+      "subject": "Мультикультурализм",
+      "title": "Мультикультурализм 2023-2024 Вариант А",
+      "type": "closed",
+      "closedVariant": "A",
+      "openVariant": null,
+      "pointsPerQuestion": 1,
+      "questionsPerTicket": 5,
+      "questionCount": 160,
+      "ticketCount": 0,
+      "createdAt": "2026-12-07T17:19:28.332Z",
+      "updatedAt": "2026-12-07T17:19:28.332Z"
+    }
+  ]
 }
