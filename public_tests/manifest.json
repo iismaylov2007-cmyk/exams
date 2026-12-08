@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T18:25:24.468Z",
+  "updatedAt": "2026-12-08T17:10:15.283Z",
   "tests": [
     {
       "id": "test_1796663930275_iy69a",
@@ -14,20 +14,6 @@
       "ticketCount": 0,
       "createdAt": "2026-12-07T17:19:28.332Z",
       "updatedAt": "2026-12-07T17:19:28.332Z"
-    },
-    {
-      "id": "test_1796667913078_0o25z",
-      "subject": "Проверка",
-      "title": "Проверка",
-      "type": "open",
-      "closedVariant": null,
-      "openVariant": "tickets",
-      "pointsPerQuestion": 10,
-      "questionsPerTicket": 5,
-      "questionCount": 5,
-      "ticketCount": 1,
-      "createdAt": "2026-12-07T18:25:13.078Z",
-      "updatedAt": "2026-12-07T18:25:13.078Z"
     }
   ]
 }
