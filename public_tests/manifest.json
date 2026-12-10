@@ -1,6 +1,20 @@
 {
-  "updatedAt": "2026-12-08T17:10:15.283Z",
+  "updatedAt": "2026-12-10T20:32:34.922Z",
   "tests": [
+    {
+      "id": "test_1796934736383_io02a",
+      "subject": "Компьютерная Архитектура",
+      "title": "Компьютерная Архитектура",
+      "type": "open",
+      "closedVariant": null,
+      "openVariant": "questions",
+      "pointsPerQuestion": 10,
+      "questionsPerTicket": 5,
+      "questionCount": 72,
+      "ticketCount": 0,
+      "createdAt": "2026-12-10T20:32:16.383Z",
+      "updatedAt": "2026-12-10T20:32:16.383Z"
+    },
     {
       "id": "test_1796663930275_iy69a",
       "subject": "Мультикультурализм",
