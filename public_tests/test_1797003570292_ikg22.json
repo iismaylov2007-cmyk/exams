@@ -1,0 +1,2117 @@
+{
+  "id": "test_1797003570292_ikg22",
+  "subject": "Английский",
+  "title": "Английский",
+  "type": "closed",
+  "closedVariant": "mixed",
+  "openVariant": null,
+  "pointsPerQuestion": 1,
+  "questionsPerTicket": 5,
+  "questions": [
+    {
+      "id": "q_1",
+      "number": 1,
+      "text": "Which piece of advice is good?",
+      "images": [],
+      "options": [
+        "Be patient if you want to achieve your aim.",
+        "Be cruel to domestic animals.",
+        "Don’t get enough sleep.",
+        "Never follow any traffic signs.",
+        "Never respect the old."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_2",
+      "number": 2,
+      "text": "Which piece of advice is good?",
+      "images": [],
+      "options": [
+        "Break your promise as often as it is possible",
+        "Try to respect other people’s opinions.",
+        "Don’t support your family.",
+        "Never follow your parents’ advice.",
+        "Use other people’s things without asking permission."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_3",
+      "number": 3,
+      "text": "Which piece of advice is good?\nYou should …",
+      "images": [],
+      "options": [
+        "Never take care of your  health.",
+        "Stop eating healthy food.",
+        "Eat a lot of fruit and vegetables.",
+        "Breathe polluted air.",
+        "Stop doing morning  exercises."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_4",
+      "number": 4,
+      "text": "Which piece of advice is good?\nYou should …",
+      "images": [],
+      "options": [
+        "Never apologize for your fault",
+        "Hurt your friend’s  feelings .",
+        "Do harm to everybody.",
+        "Help those who need your help.",
+        "Never follow your parents’ useful advice."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_5",
+      "number": 5,
+      "text": "Choose the logically correct ending.\nI am tired because …",
+      "images": [],
+      "options": [
+        "Everybody helped me with my work.",
+        "I haven’t trained much.",
+        "I have had a good rest.",
+        "I haven’t had much work.",
+        "I have had a sleepless night."
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_6",
+      "number": 6,
+      "text": "Choose the logically correct ending\nHe was upset because…",
+      "images": [],
+      "options": [
+        "He couldn’t apply for the job.",
+        "He succeeded in  business.",
+        "He achieved his goal.",
+        "He was awarded.",
+        "He promoted to a manager."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_7",
+      "number": 7,
+      "text": "Choose the logically correct ending\nWe took a taxi…",
+      "images": [],
+      "options": [
+        "as we had a lot of time.",
+        "Though we were in a hurry.",
+        "Not to catch the train .",
+        "to miss the plane.",
+        "Not to miss the train."
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_8",
+      "number": 8,
+      "text": "Choose the proper answer.\n-Did you enjoy reading his latest novel?\n-…",
+      "images": [],
+      "options": [
+        "Yes, I didn’t enjoy it.",
+        "Yes, I couldn’t read it to the end",
+        "Certainly, it was so dull.",
+        "Of course, I could hardly read it",
+        "Yes, I think it is one of his best novels."
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_9",
+      "number": 9,
+      "text": "Choose the correct variant.\n-Tell me what your grandson likes.\n-…",
+      "images": [],
+      "options": [
+        "He looks like his father",
+        "Watching films.",
+        "Plump and fair",
+        "He’ s as sweet as honey",
+        "All his friends like Mathew."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_10",
+      "number": 10,
+      "text": "Choose the logically correct ending.\nSuddenly the man fell into the river but couldn’t swim because…",
+      "images": [],
+      "options": [
+        "he was a good swimmer",
+        "the water was flowing too fast.",
+        "the river was very calm .",
+        "he was a young strong man of 20.",
+        "he wasn’t so weak."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_11",
+      "number": 11,
+      "text": "Choose the logically correct ending\nMy friend lived very far, so…",
+      "images": [],
+      "options": [
+        "it took her very little time to get to our place",
+        "we saw  each other very often.",
+        "we met quite by chance .",
+        "it did not take her long to our place.",
+        "we were very close neighbors."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_12",
+      "number": 12,
+      "text": "Choose the logically correct ending\nI like my flat though..",
+      "images": [],
+      "options": [
+        "the landlord is  friendly.",
+        "it is light and comfortable.",
+        "the  neighbours  are so nice.",
+        "it’s in  a noisy  street.",
+        "the rent isn’t high."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_13",
+      "number": 13,
+      "text": "Choose the logically correct ending\nIn spite of   the terrible weather..",
+      "images": [],
+      "options": [
+        "the boys stayed at home.",
+        "she felt very bad.",
+        "they met a lot of difficulties during  their journey.",
+        "the explorers weren’t able to reach the mountains.",
+        "the children went out to play."
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_14",
+      "number": 14,
+      "text": "Choose the proverb with the same meaning.\n“East or West , home is best”",
+      "images": [],
+      "options": [
+        "Hunger breaks stone  walls.",
+        "Never put off till tomorrow what you can do today",
+        "There is no place like home.",
+        "A friend in need is a friend indeed.",
+        "Honesty is the best policy."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_15",
+      "number": 15,
+      "text": "Choose the logically correct ending\nIt was raining hard all day long yesterday and the children…",
+      "images": [],
+      "options": [
+        "couldn’t go to the forest.",
+        "could sleep in the open air.",
+        "had a good time outdoors.",
+        "spent the day on the beach.",
+        "went for a walk  in the field."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_16",
+      "number": 16,
+      "text": "Choose the logically correct ending\nHow lucky that…",
+      "images": [],
+      "options": [
+        "you haven’t won the match.",
+        "you have lost your money.",
+        "you are ill.",
+        "you have broken your leg.",
+        "we have met again."
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_17",
+      "number": 17,
+      "text": "Choose the logically correct ending\nSusan liked me and I liked her, and…",
+      "images": [],
+      "options": [
+        "we stopped communicating with each other..",
+        "we began to hate each other.",
+        "we quarreled very  often.",
+        "we began to hurt",
+        "soon we became great friends"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_18",
+      "number": 18,
+      "text": "Choose the logically correct ending\nI felt better in the morning, so…",
+      "images": [],
+      "options": [
+        "I was able to finish the work in time.",
+        "I felt upset.",
+        "I started crying.",
+        "I had a high temperature.",
+        "I could hardly walk."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_19",
+      "number": 19,
+      "text": "Choose the logically correct ending\nThe news they brought was tragic,…",
+      "images": [],
+      "options": [
+        "we were glad to hear it.",
+        "everybody felt sorry.",
+        "we started enjoying ourselves.",
+        "it made us feel happy.",
+        "though it was good news."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_20",
+      "number": 20,
+      "text": "Choose the logically correct ending\nJack says that the town is worth visiting .It means that…",
+      "images": [],
+      "options": [
+        "there are no places of interest there.",
+        "he recommends us to visit the town .",
+        "he prefers visiting other places to this town.",
+        "he suggests leaving the town.",
+        "it is a boring place."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_21",
+      "number": 21,
+      "text": "Choose the logically correct ending\n“He gave up his bad habits“ means…",
+      "images": [],
+      "options": [
+        "he didn’t admit his bad habits.",
+        "he went on keeping his bad habits.",
+        "his bad habits annoyed us .",
+        "he stopped keeping his bad habits.",
+        "he refused to stop his bad habits ."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_22",
+      "number": 22,
+      "text": "Choose the logically correct ending\n“He never breaks the law “means…",
+      "images": [],
+      "options": [
+        "he always  keeps  to the law.",
+        "he hardly obeys the law.",
+        "he always acts against the law .",
+        "he never respects the law.",
+        "he doesn’t follow the law."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_23",
+      "number": 23,
+      "text": "Choose the logically correct ending\nIt’s good…",
+      "images": [],
+      "options": [
+        "to pretend all the time.",
+        "to argue with people very often .",
+        "to treat people kindly.",
+        "to cause problems or difficulties.",
+        "to trouble others."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_24",
+      "number": 24,
+      "text": "Choose the logically correct ending\nIt’s bad…",
+      "images": [],
+      "options": [
+        "to interrupt somebody while speaking.",
+        "to be frank with others.",
+        "to respect  the old.",
+        "to encourage people .",
+        "to support friends in a difficult situation ."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_25",
+      "number": 25,
+      "text": "Choose the logically correct ending\n“Jack’s a very fearless fellow“ means…",
+      "images": [],
+      "options": [
+        "he’s fearful about his  future.",
+        "he’s naturally curious.",
+        "he’s very courageous.",
+        "he isn’t brave",
+        "he’s extremely anxious."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_26",
+      "number": 26,
+      "text": "Choose the logically correct ending\n‘’Everybody praised her cooking” means…",
+      "images": [],
+      "options": [
+        "everyone was displeased with her  cooking.",
+        "no one was pleased with her cooking.",
+        "everyone disliked her cooking .",
+        "all refused to taste her cooking.",
+        "all were delighted with her cooking."
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_27",
+      "number": 27,
+      "text": "Choose the logically correct ending\nThe trousers are too small for me,…",
+      "images": [],
+      "options": [
+        "give me  a size larger, please.",
+        "give me a size smaller ,please.",
+        "they are not tight on me,",
+        "let’s pay for them.",
+        "I’ll buy them with pleasure"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_28",
+      "number": 28,
+      "text": "Choose the logically correct ending\nWe drove as quickly as we could because…",
+      "images": [],
+      "options": [
+        "we had a lot of time.",
+        "we wanted to miss  the train.",
+        "we were in a hurry.",
+        "we wanted to be late.",
+        "we didn’t want to be in time."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_29",
+      "number": 29,
+      "text": "Choose the logically correct variant.\n-We have got a High School diploma \n-…\n\n1. Congratulations\n2. Don’t mention it.\n3. Oh, that is great  \n4. Try again\n\n",
+      "images": [],
+      "options": [
+        "1.3",
+        "1.4",
+        "2.3",
+        "2.,4",
+        "1.2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_30",
+      "number": 30,
+      "text": "Choose the logically correct variant\n-Oh, I’ve failed to catch my flight.\n-…\n1. Sorry to hear that\n2. Congratulations\n3. What a pity\n4. Happy journey\n",
+      "images": [],
+      "options": [
+        "1,3",
+        "1,4",
+        "2,3",
+        "2,4",
+        "1,2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_31",
+      "number": 31,
+      "text": "Choose the logically correct ending\nJack came to my birthday party though…",
+      "images": [],
+      "options": [
+        "We’re great friends.",
+        "He was eager to see everyone.",
+        "He didn’t feel well.",
+        "He had expected it impatiently.",
+        "He had a lot of free time."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_32",
+      "number": 32,
+      "text": "Choose the logically correct ending\nThe examination was so difficult that…",
+      "images": [],
+      "options": [
+        "a lot of students passed.",
+        "few students failed.",
+        "only a few students failed.",
+        "few students could pass.",
+        "a lot of students got good marks."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_33",
+      "number": 33,
+      "text": "Choose the logically correct variant\nIf someone invites you somewhere, what do you say when you agree?",
+      "images": [],
+      "options": [
+        "No ,I don’t  think so",
+        "I’m  against going there",
+        "I don’t  agree at all",
+        "I’ll join you with pleasure",
+        "I don’t   think it is a good idea."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_34",
+      "number": 34,
+      "text": "Choose the logically correct variant\nIf someone makes you a suggestion, what do you say when you agree?",
+      "images": [],
+      "options": [
+        "I’m against your suggestion.",
+        "I don’t agree with you.",
+        "I don’t  think so.",
+        "I don’t think you are right.",
+        "That’s a splendid idea."
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_35",
+      "number": 35,
+      "text": "Choose the logically correct variant\nIf you are astonished at something, you may say:",
+      "images": [],
+      "options": [
+        "What  a surprise",
+        "Never mind .",
+        "That’s such a common thing.",
+        "It’s not surprising at all.",
+        "With pleasure"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_36",
+      "number": 36,
+      "text": "Choose the logically correct variant.\nWhen we want to disagree with someone, we say:",
+      "images": [],
+      "options": [
+        "That’s what I say.",
+        "No doubt",
+        "That’s impossible",
+        "We are both right.",
+        "That’s true"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_37",
+      "number": 37,
+      "text": "Choose the logically correct variant\nWhen we agree with someone, we may say:",
+      "images": [],
+      "options": [
+        "I don’t  think  so.",
+        "That’s impossible.",
+        "I’m afraid you’re not right.",
+        "That’s what I think.",
+        "I suppose you are mistaken"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_38",
+      "number": 38,
+      "text": "Choose the logically correct ending\nA devoted friend will…",
+      "images": [],
+      "options": [
+        "never betray you.",
+        "always get you into trouble.",
+        "never support you.",
+        "leave  you alone in a difficult situation.",
+        "never trust you."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_39",
+      "number": 39,
+      "text": "Choose the logically correct ending\nA devoted friend is someone…",
+      "images": [],
+      "options": [
+        "who is not honest.",
+        "who  enjoys  doing harm  to you .",
+        "who is never truthful.",
+        "who always betrays you",
+        "you can always trust."
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_40",
+      "number": 40,
+      "text": "Choose the correct statements\n\n1. A happy man has many friends and few enemies.\n2. Arriving late for dinner is a good manner.\n3. Love and kindness can make the world a better place\n4. If something is harmful, it’s good for health.\n\n",
+      "images": [],
+      "options": [
+        "1,3",
+        "1,2",
+        "3,4",
+        "2,3,4",
+        "1,2,4"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_41",
+      "number": 41,
+      "text": "Choose the correct logical ending\nWhat do you want to do when you say :”I’m sorry , I didn’t mean to hurt you”",
+      "images": [],
+      "options": [
+        "to refuse",
+        "to thank",
+        "to offer",
+        "to invite",
+        "to apologize"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_42",
+      "number": 42,
+      "text": "Choose the correct logical ending\nWe say “See you soon” while we are ... .\n1.parting   2.meeting    3.greeting   4.leaving\n",
+      "images": [],
+      "options": [
+        "1,4",
+        "2,3",
+        "3,4",
+        "1,3",
+        "2,4"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_43",
+      "number": 43,
+      "text": "Choose the correct logical ending\nWhen we lose our way , we must ... .\n1.continue   2.ask somebody     3.call the police  4.go on\n",
+      "images": [],
+      "options": [
+        "2,3",
+        "1,4",
+        "2,4",
+        "1,3",
+        "3,4"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_44",
+      "number": 44,
+      "text": "Choose the correct logical ending\nWhen you are disagree with somebody you say: “...”",
+      "images": [],
+      "options": [
+        "Sure",
+        "I’m against of it",
+        "Certainly",
+        "I think so",
+        "That’s right"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_45",
+      "number": 45,
+      "text": "Which piece of advice is good?\nEvery citizen ... .",
+      "images": [],
+      "options": [
+        "has to commit crime",
+        "has to pay no taxes",
+        "must break the laws",
+        "should pollute the streets",
+        "has to follow the laws"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_46",
+      "number": 46,
+      "text": "Choose the correct logical ending\nWe all enjoyed his speech because ... .",
+      "images": [],
+      "options": [
+        "he was speaking very boringly",
+        "we didn’t listen to him with interest",
+        "he was speaking very interestingly",
+        "we didn’t want to hear him",
+        "his speech was very dull"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_47",
+      "number": 47,
+      "text": "Choose the correct logical ending\nThey died of hunger as ... .",
+      "images": [],
+      "options": [
+        "they had everything they want",
+        "they had found nothing to eat",
+        "they could buy bread from the shop",
+        "their neighbours helped them",
+        "their parents fed them"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_48",
+      "number": 48,
+      "text": "Choose the correct word.\nUnemployed people have no... .",
+      "images": [],
+      "options": [
+        "mother",
+        "car",
+        "job",
+        "passport",
+        "house"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_49",
+      "number": 49,
+      "text": "How many words are antonyms to the underlined word? (В скобках)\nThe soldiers were ordered to (free) the village.\n1.spread   2.increase      3.improve    4.occupy      5.capture\n",
+      "images": [],
+      "options": [
+        "2",
+        "4",
+        "5",
+        "3",
+        "-"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_50",
+      "number": 50,
+      "text": "Choose the correct word.\nDon’t worry! The operation is very simple and quite ... .",
+      "images": [],
+      "options": [
+        "endless",
+        "painless",
+        "hopeless",
+        "useless",
+        "helpless"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_51",
+      "number": 51,
+      "text": "Choose the correct translation.\nUniversitetə daxil olmaq üçün şagirdlər çox çalışmalıdırlar.\nДля того чтобы поступить в университет студенты должны много учиться.",
+      "images": [],
+      "options": [
+        "The students study hard to go to the University.",
+        "The students must study hard to enter the University.",
+        "The students goes to the University to study hard.",
+        "The students mustn’t study hard to enter the University.",
+        "The students studied hard to go to the University."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_52",
+      "number": 52,
+      "text": "Choose the correct translation.\nİnternetdə bu haqda çoxlu yeni məlumat var\nВ Интернете есть много информации об этом.",
+      "images": [],
+      "options": [
+        "There are a lot of new information about it in the internet.",
+        "There is a lot of new information about it in the internet.",
+        "There is much new informations about it in the internet .",
+        "There have a few new information about it in the internet.",
+        "There was many new information about it in the internet."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_53",
+      "number": 53,
+      "text": "Choose the correct translation.\nQrammatik qaydaları misallarsız öyrənmək çətindir.\nГрамматические правила трудно учить без примеров.",
+      "images": [],
+      "options": [
+        "It is difficult to learn grammar.",
+        "Learning grammar rules without examples is difficult.",
+        "Learning grammar rules with examples is difficult.",
+        "Learning grammar rules without examples isn’t difficult.",
+        "Grammar rules without examples is difficult to learn."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_54",
+      "number": 54,
+      "text": "Choose the correct translation.\nTələbəsinin belə gözəl oxuduğunu eşitmək müəllim üçün çox xoş idi.\nДля преподавателя было очень приятно услышать, как  прекрасно поёт его студент.",
+      "images": [],
+      "options": [
+        "Hearing his student sang so nicely was very pleasant for the teacher.",
+        "It was very pleasant for the teacher to hear his student singing so nicely.",
+        "It is very pleasant for the teacher to hear his student sing so nicely.",
+        "To hear his student to sing so nicely was very pleasant for the teacher.",
+        "To hear student his sings so nicely was pleasant for the teacher."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_55",
+      "number": 55,
+      "text": "Choose the correct translation.\nO çox xoşbəxtdir. Çünki onun yaxşı dostları var.\nОн очень счастлив, потому что у него хорошие друзья",
+      "images": [],
+      "options": [
+        "He is very happy. Because he have got friends.",
+        "He isn’t happy. Because he doesn’t have friends.",
+        "He is very happy. Because he are having good friends.",
+        "He was happy. He had good friends.",
+        "He is very happy. Because he has got good friends."
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_56",
+      "number": 56,
+      "text": "Choose the correct translation.\nMən evə gələndə anam yemək bişirirdi\nКогда я пришел домой, моя мама готовила обед.",
+      "images": [],
+      "options": [
+        "When I come to home, my mother was cooking.",
+        "When I come home, my mother was cooking.",
+        "When I came home my mother was cooking.",
+        "When I came to home my mother was cooking.",
+        "When I am coming to home my mother was cooking."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_57",
+      "number": 57,
+      "text": "Choose the correct translation.\nStolun üstündə çoxlu apelsin şirəsi və 1 fincan vardı.\nНа столе было много апельсинового сока  и 1 чашка.",
+      "images": [],
+      "options": [
+        "There is a lot of orange juice and a cup on the table.",
+        "There was a lot of orange juice and a cup on the table.",
+        "There are a lot of orange juice and a cup on the table.",
+        "There will be a lot of orange juice and a cup on the table.",
+        "There were a lot of orange juice and a cup on the table."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_58",
+      "number": 58,
+      "text": "Choose the correct translation.\nYalnız 3 qız imtahandan keçib\nТолько 3 девушки сдали экзамен.",
+      "images": [],
+      "options": [
+        "Even 3 girls have passed the exam.",
+        "Only 3 girls has passed the exam.",
+        "Only 3 girls have passed the exam.",
+        "Only 3 girls were passed the exam.",
+        "Even 3 girls could pass the exam."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_59",
+      "number": 59,
+      "text": "Choose the correct translation.\nBəzi insanlar səhər tezdən oyanmağı xoşlayır.\nНекоторые люди любят рано просыпаться по утрам.",
+      "images": [],
+      "options": [
+        "Some people liked getting up early.",
+        "Some people likes getting up early.",
+        "Some people like to getting up early.",
+        "Some people like getting up late.",
+        "Some people like getting up early."
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_60",
+      "number": 60,
+      "text": "Choose the correct translation.\nO balaca qız  öz saçlarını daraya bilmir\nТа маленькая девочка не может причесываться.",
+      "images": [],
+      "options": [
+        "That little girl can’t brush her own hair.",
+        "This little girl can’t brush her own hair.",
+        "That little girl can’t brush her own hairs.",
+        "That little girls couldn’t brush their hair.",
+        "That a little girl can’t brush her own hair."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_61",
+      "number": 61,
+      "text": "Choose the correct translation.\nMən yatmağa tez getmişdim amma yorğun deyildim.\nЯ ушла спать рано, хотя не была уставшей.",
+      "images": [],
+      "options": [
+        "I went to bed early but I were not tired.",
+        "I went to bed early but I wasn’t tired.",
+        "I went to bed late but I wasn’t tired.",
+        "I was going to bed early but I wasn’t tired.",
+        "I went to bed early and I wasn’t tired."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_62",
+      "number": 62,
+      "text": "Choose the correct translation.\nHəyatın boyu etdiyin ən qeyri-adi hərəkət hansıdır?\nКакой самый необычный поступок вы совершили за свою жизнь?",
+      "images": [],
+      "options": [
+        "What is more unusual thing you have ever done?",
+        "What is the most unusual thing you have ever done?",
+        "What is an unusual thing you have ever done?",
+        "What is the best unusual thing you have never done?",
+        "What is the most unusual thing you have never done?"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_63",
+      "number": 63,
+      "text": "Choose the correct translation.\nMənim bir az pulum var, amma maşın almaq üçün kifayət etmir\nУ меня есть немного денег, но их не хватает на то чтобы купить машину.",
+      "images": [],
+      "options": [
+        "I had got some money but not enough to buy a car.",
+        "I have got some money but it is not enough to buy a car.",
+        "I have get some money but not enough to buy a car.",
+        "I have got some money to buy a car.",
+        "My money is enough to buy a car."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_64",
+      "number": 64,
+      "text": "Choose the correct translation.\nTom yeni işinə keçən həftə başladı.\nТом приступил к новой работе на прошлой неделе.",
+      "images": [],
+      "options": [
+        "Tom was starting his new job last week.",
+        "Tom has started his new job last week.",
+        "Tom started his new job next week.",
+        "Tom starts his new job this week.",
+        "Tom started his new job last week."
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_65",
+      "number": 65,
+      "text": "Choose the correct translation.\nHəmişə yolu keçməzdən əvvəl hər iki tərəfə bax.\nПрежде чем перейти дорогу, всегда смотрите в обе стороны.",
+      "images": [],
+      "options": [
+        "Before you cross the road always look both the ways.",
+        "Before you crossed the road always look both the ways.",
+        "Before you cross the road usually look both the ways.",
+        "After  you cross the road always look both the ways."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_66",
+      "number": 66,
+      "text": "Choose the correct translation.\nMən televizora baxarkən həmişə yuxuya gedirəm.\nКогда я смотрю телевизор, все время засыпаю.",
+      "images": [],
+      "options": [
+        "I am always going to sleep when I am watching television.",
+        "I always went to sleep when I watch television.",
+        "I often go to sleep when I am watching  television.",
+        "I always go to sleep when I watch television.",
+        "I try to go to sleep when I am watching television."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_67",
+      "number": 67,
+      "text": "Choose the correct translation.\nGecikdiyim üçün mənə hirslənmə.\nНе сердись на меня за опоздание.",
+      "images": [],
+      "options": [
+        "Not be angry with me for my being early.",
+        "Don’t be angry with me for my being late.",
+        "Don’t be hungry with me for my being late.",
+        "Don’t you angry with me for my being late.",
+        "Not angry to me for my being late."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_68",
+      "number": 68,
+      "text": "Choose the correct translation.\nBayıra çıxanda mənə qəzet ala bilərsənmi?\nТы можешь купить мне газету, когда выйдешь?",
+      "images": [],
+      "options": [
+        "Can you got me a newspaper when you go out?",
+        "Get me a newspaper when you go out?",
+        "Can you get me a newspaper when you go out?",
+        "Can you get me a newspaper when you will go out?",
+        "Must you get me a newspaper when you go out?"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_69",
+      "number": 69,
+      "text": "Choose the correct translation.\nO məktubu oxudu və sonra yenidən zərfə qoydu.\nОн прочитал письмо и положил его обратно в конверт.",
+      "images": [],
+      "options": [
+        "He read the letter and then took it out of  the envelope.",
+        "He reads the letter and then puts it back into the envelope.",
+        "He read the letters and then put them back into the envelope.",
+        "He read the letter and then puts it back into the envelope.",
+        "He read the letter and then put it back into the envelope."
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_70",
+      "number": 70,
+      "text": "Choose the correct translation.\nKimsə gecəyarı dükana daxil olmaq istəyirdi buna görə də mən polis çağırdım.\nКто-то хотел проникнуть в магазин посреди ночи, и поэтому я вызвал полицию.",
+      "images": [],
+      "options": [
+        "Somebody was trying to break into the shop so I called the police.",
+        "Anybody was trying to break into the shop so I called the police.",
+        "Somebody was trying to break into the shop so I called a police.",
+        "Somebody were trying to break into the shop so I called the police.",
+        "Nobody was trying to break into the shop so I called the police."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_71",
+      "number": 71,
+      "text": "Choose the correct translation.\nO qırmızı çətirli qadın saat səkkizdən bəri səni görmək üçün gözləyir\nТа женщина с красным зонтиком ждет, чтобы повидать вас с 8 часов.",
+      "images": [],
+      "options": [
+        "That woman with the red umbrella have been waiting to see you since 8 o’clock.",
+        "This woman with the red umbrella has been waiting to see you since 8 o’clock.",
+        "That woman with the red umbrella has been waiting to see you since 8 o’clock.",
+        "That woman with the red umbrella is waiting to see you since 8 o’clock.",
+        "That woman with the red umbrella has been waiting to see you for  8 o’clock."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_72",
+      "number": 72,
+      "text": "Choose the correct translation.\nAnan mənə deyir ki sen kitab oxumağı xoşlamırsan.\nМама говорит мне, что ты не любишь читать",
+      "images": [],
+      "options": [
+        "Your mother tells me that she doesn’t like reading books.",
+        "Your mother talks me that you don’t like reading books.",
+        "Your mother says me that you don’t like reading books.",
+        "Your mother speaks me that you don’t like reading books.",
+        "Your mother tells me that you don’t like reading books."
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_73",
+      "number": 73,
+      "text": "Choose the correct translation.\nNə zaman onlara baş çəkirdik, onlar şahmat oynayırdılar.\nКогда бы мы ни приходили к ним, они играли в шахматы.",
+      "images": [],
+      "options": [
+        "Whenever we visited them, they are playing chess.",
+        "Whenever we visited they, they were playing chess.",
+        "Every time we visited them, they was playing chess.",
+        "Whenever we visited them, they were playing cheese.",
+        "Whenever we visited them, they were playing chess."
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_74",
+      "number": 74,
+      "text": "Choose the correct translation.\nStolun üstündə çoxlu pul var idi.\nНа столе было много денег.",
+      "images": [],
+      "options": [
+        "There were a lot of money on the table.",
+        "There is much money on the table.",
+        "There was a lot of money on the table.",
+        "There was many money on the table.",
+        "There are a lot of money on the table."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_75",
+      "number": 75,
+      "text": "Choose the correct translation.\nO hara gedirsə getsin sən onu izləməlisən\nКуда бы он ни пошел, ты должен за ним следовать.",
+      "images": [],
+      "options": [
+        "You must follow him wherever he goes.",
+        "You can follow him wherever he goes.",
+        "You must follow him wherever he went.",
+        "You has to follow him wherever he goes.",
+        "You mustn’t follow him wherever he goes."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_76",
+      "number": 76,
+      "text": "Choose the correct translation.\nƏgər o ünvanı bilsə, sənə verəcək.\nЕсли он знает адрес, он даст его вам.",
+      "images": [],
+      "options": [
+        "If he’s known the address  he will give it to you.",
+        "If he will know the address, he will give it to you.",
+        "If he know the address, he will give it to you.",
+        "If he knew the address, he would give it to you.",
+        "If he knows the address, he will give it to you."
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_77",
+      "number": 77,
+      "text": "Choose the correct translation.\nQırmızı üzlü kitabı müəllimə ver!\nДай книгу в красной обложке учителю.",
+      "images": [],
+      "options": [
+        "Don’t give the book with the red cover to the teacher!",
+        "Take the book with the red cover to the teacher!",
+        "To give the book with the red cover to the teacher!",
+        "You must give the book with the red cover to the teacher!",
+        "Give the book with the red cover to the teacher!"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_78",
+      "number": 78,
+      "text": "Choose the correct translation.\nOnun istədiyi kitab kitabxanadadır.\nКнига, которую он хочет, есть в библиотеке.",
+      "images": [],
+      "options": [
+        "The book which he want is in the library.",
+        "The book which he wants is in the library.",
+        "A book which he wants is in the library.",
+        "The book whom he wants is in the library.",
+        "The book is in the library."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_79",
+      "number": 79,
+      "text": "Choose the correct translation.\nBir çox insan öz övladına yaxşı təhsil verəcəyinə ümid edir\nМногие люди надеются дать своим детям хорошее образование.",
+      "images": [],
+      "options": [
+        "Most people hoped to give our children a good education.",
+        "Most people hopes to give their children a good education.",
+        "More people hopes to give their children a good education.",
+        "Most people hope to give their children a good education.",
+        "Some people hope to give their children a good education."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_80",
+      "number": 80,
+      "text": "Choose the correct translation.\nNə heyvanlar, nə də insanlar xilas oldular.\nНи люди, ни животные не спаслись.",
+      "images": [],
+      "options": [
+        "Either animals nor people were able to survive.",
+        "Neither animals or people were able to survive.",
+        "Either animals or people were able to survive.",
+        "Neither animals nor people were able to survive.",
+        "Neither animals or people was able to survive."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_81",
+      "number": 81,
+      "text": "Choose the word close in meaning with the underlined one.\nFarmers hope that their rural homes should be preserved.",
+      "images": [],
+      "options": [
+        "inhabited",
+        "destroyed",
+        "ruined",
+        "wrecked",
+        "protected"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_82",
+      "number": 82,
+      "text": "Choose the correct variant. \nMy uncle will be delighted ... I visit him next  week. \n1. though  2. although  3. if  4. when\n",
+      "images": [],
+      "options": [
+        "3, 4",
+        "2, 4",
+        "1, 4",
+        "1, 2",
+        "1, 3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_83",
+      "number": 83,
+      "text": "Make up a story.\n\n1. It happened on a fine summer day. A farmer was on his way home. \n2. You have no right to enjoy the sunlight,” – he added. \n3. Suddenly he saw one of his sons sleeping in the shade of a tree. \n4. “Yes, father, you are right. That is why I am lying in the shade”. \n5. “How can you sleep here while all your brothers are working in the garden? \n",
+      "images": [],
+      "options": [
+        "1, 3, 5, 2, 4",
+        "1, 3, 4, 5, 2",
+        "3, 1, 2, 5, 4",
+        "3, 1, 4, 2, 5",
+        "1, 3, 5, 4, 2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_84",
+      "number": 84,
+      "text": "Match the words to their definitions. \n\n1. disappointment     2. gratitude      3. poverty\n\na. a state of being poor           b. sadness because something has not been as good as you expected \nc. being grateful and wanting to express your thanks \n",
+      "images": [],
+      "options": [
+        "1 – a; 2 – b; 3 – c",
+        "1 – b; 2 – a; 3 – c",
+        "1 – c; 2 – a; 3 – b",
+        "1 – b; 2 – c; 3 – a",
+        "1 – a; 2 – c; 3 – b",
+        "",
+        "",
+        ""
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_85",
+      "number": 85,
+      "text": "Choose the correct sentences in the Passive Voice. \n1. Will the bread be baked at last?     2. Is this the bread baked yesterday? \n3. Will this machine be repaired soon?    4. Is this the machine repaired by that man? \n",
+      "images": [],
+      "options": [
+        "2, 3",
+        "3, 4",
+        "1, 4",
+        "1, 2",
+        "1, 3"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_86",
+      "number": 86,
+      "text": "Choose the correct statements. \n1. A good host is attentive to his guests.      2. You ought to appreciate those who are fair and frank. \n3. It is important to give a hand to those who don’t need it.  \n 4. A coward can defend his motherland without fear. \n",
+      "images": [],
+      "options": [
+        "1, 2",
+        "2, 3",
+        "2, 4",
+        "1, 3, 4",
+        "2, 3, 4"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_87",
+      "number": 87,
+      "text": "Make up a sentence. \n1. today’s 2. game  3. hundreds of  4. watched  5. children \n",
+      "images": [],
+      "options": [
+        "3, 5, 4, 1, 2",
+        "5, 3, 4, 1, 2",
+        "2, 4, 1, 5, 3",
+        "3, 5, 1, 2, 4",
+        "3, 1, 2, 4, 5"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_88",
+      "number": 88,
+      "text": "Make up a dialogue. \n1. – It’s good to be modest but sometimes you have to show confidence in your ability.\n2. – I’m sure about that. \n3. – Do you think I’ll be able to make progress without your help?\n4. – I did everything properly, thanks to you.\n5. – It wasn’t me. You did it all yourself.\n6. – But I am not.\n",
+      "images": [],
+      "options": [
+        "3, 1, 4, 6, 5, 2",
+        "4, 3, 2, 1, 5, 6",
+        "1, 2, 4, 6, 3, 5",
+        "1, 6, 2, 3, 5, 4",
+        "4, 5, 3, 2, 6, 1"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_89",
+      "number": 89,
+      "text": "Choose the word which has the meaning “to say something officially or publicly”.",
+      "images": [],
+      "options": [
+        "to research",
+        "to increase",
+        "to declare",
+        "to contain",
+        "to realize"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_90",
+      "number": 90,
+      "text": "Choose the correct translation.\nŞirkətlər müqavilə bağlayan kimi, fəhlələr binaları tikməyə başlacaqlar.\nКак только компании подпишут контракт, рабочие начнут строить здания.",
+      "images": [],
+      "options": [
+        "As soon as the workers sign the agreement, the companies will begin to build the houses.",
+        "As soon as the companies sign the contract, the workers will begin to build the houses.",
+        "The companies will build the houses when the workers begin to sign the agreement.",
+        "The workers will build the houses after the companies sign the contract.",
+        "The companies will begin to sign the contract when the workers build the houses."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_91",
+      "number": 91,
+      "text": "Choose the correct translation.\nO dedi ki, o kitabı mənə verməyə hazırlaşır.\nОн говорит, что собирается дать мне эту книгу.",
+      "images": [],
+      "options": [
+        "He said me that he was going to give me this book.",
+        "He told to me that he was going to give me that book.",
+        "He asked me that he was going to give me that book.",
+        "He told me that I was going to give him that book.",
+        "He told me that he was going to give me the book."
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_92",
+      "number": 92,
+      "text": "Choose the correct translation.\nİmtahan elə çətin idi ki, heç kəs keçə bilmədi.\nЭкзамен был такой сложный, что никто не смог его сдать.",
+      "images": [],
+      "options": [
+        "The examination was so easy that everybody could pass.",
+        "The examination were so hard that no could pass.",
+        "The examination was so hard that no one could pass.",
+        "The examination was such hard that no one could pass.",
+        "The examination wasn’t hard, so everybody could pass."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_93",
+      "number": 93,
+      "text": "Choose the correct translation.\nDünən səhər mən oyananda günəş parıldayır və hər bir şey çox gözəl görünürdü.\nВчера когда я проснулся вчера утром, светило солнце и все смотрелось очень красиво.",
+      "images": [],
+      "options": [
+        "When I woke up yesterday morning, the sun was shining and everything looked so beautiful.",
+        "When I waked up yesterday morning, the sun is shining and everything is looking so beautiful.",
+        "When I woken up yesterday morning, the sun was shining and everything looked so beautiful.",
+        "When I wake up yesterday morning, the sun is shining and everything looked so beautiful.",
+        "When I was woken up yesterday morning, the sun was shine and everything looked so beautiful."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_94",
+      "number": 94,
+      "text": "Choose the correct translation.\nSən bilirsənmi mən güzgüyə baxanda nə görürəm?\nТы знаешь, что я вижу, когда смотрю в зеркало?",
+      "images": [],
+      "options": [
+        "Do you know what do I see when I look in the mirror?",
+        "Do you know which I saw when I look in the mirror?",
+        "Do you know that I see when I look in the mirror?",
+        "Do you know what I see when I look in the mirror?",
+        "Do you know when I look in the mirror what did I see?"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_95",
+      "number": 95,
+      "text": "Choose the correct translation.\nDünyada ən çox yayılmış ad Məhəmməd adıdır.\nСамое распространенное имя в мире Магомед.",
+      "images": [],
+      "options": [
+        "Most common name in the world is Mohammad.",
+        "The more common name in the world is Mohammad.",
+        "The most common name in the world is Mohammad.",
+        "The commonest name in the world is Mohammad.",
+        "Mohammad is the more common name than other names in the world."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_96",
+      "number": 96,
+      "text": "Choose the correct translation.\nBuz beton ilə eyni bərkliyə malikdir.\nЛед имеет такую же твердость, как и бетон",
+      "images": [],
+      "options": [
+        "Ice is  harder as concrete.",
+        "Ice has the same hard as concrete.",
+        "Ice is hardly the same as concrete.",
+        "Ice is not so hard as concrete.",
+        "Ice has the same hardness as concrete."
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_97",
+      "number": 97,
+      "text": "Choose the correct translation.\nDünya əhalisinin 90%-indən çoxu indi metr ölçü sistemindən istifadə edir.\nБолее 90 % населения в мире пользуется метражной мерой измерения.",
+      "images": [],
+      "options": [
+        "Over 90% of the world’s population now make the metric system.",
+        "Over 90% of the world’s population now use the metric system.",
+        "Over 90% of the world’s population have no idea about  the metric system.",
+        "Metric system is never used by anybody nowadays.",
+        "Metric system are used by population all over the world."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_98",
+      "number": 98,
+      "text": "Choose the correct translation.\nConun fikrincə, İsveçrə pendirindən daha yaxşısı yoxdur.\nПо мнению Джона,   нет сыра лучше, чем швейцарский.",
+      "images": [],
+      "options": [
+        "John thinks Swiss cheese is as good as other cheese.",
+        "John likes all cheese except Swiss cheese.",
+        "John never liked cheese at all.",
+        "John likes Swiss cheese besides other cheese.",
+        "According to John, there is no better cheese than Swiss cheese."
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_99",
+      "number": 99,
+      "text": "Choose the correct translation.\nMənim atam isti yay günündə balıq tutmağı hər şeydən çox xoşlayır.\nДля моего отца нет ничего лучше, чем ловить рыбу в жаркий летний день.",
+      "images": [],
+      "options": [
+        "My father likes hot summer days.",
+        "My father likes everything except fishing.",
+        "My father likes nothing better than fishing on a hot summer days.",
+        "My father likes nothing but hot days.",
+        "My father thinks everything is better than fishing on a hot summer day."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_100",
+      "number": 100,
+      "text": "Choose the correct translation.\nO özünün bütün qəlbini və gücünü bu işə sərf edib.\nОн посвятил всю душу и все силы этой работе.",
+      "images": [],
+      "options": [
+        "He had  put his  soul or  strength into this work.",
+        "He will put his whole soul and all his strength into this work.",
+        "He puts his whole soul and all his strength into this work.",
+        "He was put his whole soul and all his strength into this work.",
+        "He has put his whole soul and all his strength into this work."
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_101",
+      "number": 101,
+      "text": "Choose the correct logical ending\nEverybody congratulated Polly .......",
+      "images": [],
+      "options": [
+        "because she couldn’t answer all the questions",
+        "as she had lost all the games",
+        "because she had won the last game",
+        "because she finished the school unsuccessfully",
+        "because she hadn’t made progress in her lessons"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_102",
+      "number": 102,
+      "text": "Choose the correct logical ending\nGeorge was very thirsty yesterday, so......",
+      "images": [],
+      "options": [
+        "he didn’t drink any water",
+        "he wanted to drink nothing",
+        "he refused to drink water",
+        "he hardly drank anything",
+        "he drank a few glasses of water"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_103",
+      "number": 103,
+      "text": "Choose the correct logical ending\n\nThe police were grateful to the people for.....\n\n1.their cooperation       2.breaking the law    3. the information they gave   \n4. not keeping the law         5. not obeying the law\n",
+      "images": [],
+      "options": [
+        "2,5",
+        "1,5",
+        "1,3",
+        "3,4",
+        "2,4"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_104",
+      "number": 104,
+      "text": "Choose the correct logical ending\nKate was so pleased with her son’s results that.......",
+      "images": [],
+      "options": [
+        "she decided to punish him",
+        "she got angry with him",
+        "she decided to thank his teachers",
+        "she scolded him",
+        "she didn’t praise him"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_105",
+      "number": 105,
+      "text": "Choose the correct logical ending\nIt is not polite.....",
+      "images": [],
+      "options": [
+        "to keep promises",
+        "to be grateful to those who help you",
+        "to be devoted to your friends",
+        "to talk with your mouth full",
+        "to arrive in time for an appointment"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_106",
+      "number": 106,
+      "text": "Choose the compound nouns.",
+      "images": [],
+      "options": [
+        "lawsuit, shipbuilding, haircut",
+        "surveillance, wrestler, sunset",
+        "leadership, footprint, boredom",
+        "firework, accomplishment, subculture",
+        "painkiller, opportunity, housekeeper"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_107",
+      "number": 107,
+      "text": "Choose the correct modal verbs.\nParents … permit their children to watch violent programmes.\n1. mustn’t        2. shouldn’t     3. have to      4. oughtn’t      5. ought to\n",
+      "images": [],
+      "options": [
+        "1, 2",
+        "2, 3",
+        "1, 4",
+        "1, 3, 5",
+        "2, 4, 5"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_108",
+      "number": 108,
+      "text": "Choose the correct article.\n… Internet started in … 1969 in … USA.",
+      "images": [],
+      "options": [
+        "The, -, -",
+        "The, -, the",
+        "An, the, the",
+        "The, the, the",
+        "-, the, -"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_109",
+      "number": 109,
+      "text": "Choose the correct variant.\nWe need to make sure that … in the world has … benefits.",
+      "images": [],
+      "options": [
+        "nobody, this",
+        "all, other",
+        "all, these",
+        "everyone, that",
+        "everyone, these"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_110",
+      "number": 110,
+      "text": "Choose the correct variant.\nSome people are able to cope … life’s difficulties … much trouble.",
+      "images": [],
+      "options": [
+        "with, without",
+        "about, to",
+        "with, to",
+        "about, for",
+        "-, with"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_111",
+      "number": 111,
+      "text": "Сhoose the correct variant.\nI like the mountains ... my sister prefers the seaside.\n1. while       2. so      3. because       4. whereas        5. as\n",
+      "images": [],
+      "options": [
+        "1, 4",
+        "1, 2, 4",
+        "2, 3, 5",
+        "1, 5",
+        "1, 3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_112",
+      "number": 112,
+      "text": "Choose the correct words.\nBeing ... is very ... .\n1. obese, unhealthy      2. overweight, healthy    3. punctual, unnecessary    4. loyal, important \n",
+      "images": [],
+      "options": [
+        "3, 4",
+        "1, 4",
+        "1, 3",
+        "2, 3",
+        "2, 4"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_113",
+      "number": 113,
+      "text": "Choose the correct variant.\nI think we should organize things … .\n1. differently      2. different      3. in a different way    4. much differently     5. in different way\n",
+      "images": [],
+      "options": [
+        "2, 5",
+        "2, 3",
+        "1, 3",
+        "2, 4, 5",
+        "1, 3, 4"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_114",
+      "number": 114,
+      "text": "Choose the correct variant. \nBanks … people to borrow money.\n1. encouraged       2. made         3. advised          4. let         5. expected\n",
+      "images": [],
+      "options": [
+        "1, 2, 5",
+        "2, 3, 4",
+        "1, 3, 5",
+        "2, 4",
+        "3, 4"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_115",
+      "number": 115,
+      "text": "Choose the correct words.\nThese clubs ... an appreciated service ... the people in this area.\n1. provide ... for                2. supply ... to                  3. prevent, from               4. swapped, for       \n\n",
+      "images": [],
+      "options": [
+        "1, 2",
+        "3, 4",
+        "1, 3",
+        "2, 4",
+        "2, 3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_116",
+      "number": 116,
+      "text": "Choose the correct logical ending\nWhat do you want to do when you say :”I’m obliged to you”",
+      "images": [],
+      "options": [
+        "to offer",
+        "to apologize",
+        "to thank",
+        "to invite",
+        "to refuse"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_117",
+      "number": 117,
+      "text": "Choose the correct logical ending\n-Do you think it will rain in the afternoon?\n-.......",
+      "images": [],
+      "options": [
+        "No, the sky is getting darker",
+        "Yes , there are hardly any clouds in the sky.",
+        "No, the sky is full of clouds",
+        "Yes, it doesn’t look like rain",
+        "No, the sky is quite cloudless"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_118",
+      "number": 118,
+      "text": "Choose the correct logical ending\nThe road is slippery, so.....\n1. it is better to reduce speed   2. we can’t reach the station in time   \n3. you needn’t reduce speed  4. try to drive carefully\n",
+      "images": [],
+      "options": [
+        "1,2,4",
+        "1,3,4",
+        "1,4",
+        "2,3,4",
+        "2,4"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_119",
+      "number": 119,
+      "text": "Choose the correct logical ending\nIt is not necessary to warm the food as......\n1. it is hot enough     2. I’ve already had lunch    3. it is cold enough      4. I prefer to eat it cool\n",
+      "images": [],
+      "options": [
+        "2,3,4",
+        "2,3",
+        "1,3",
+        "1,2,4",
+        "3,4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_120",
+      "number": 120,
+      "text": "Choose the correct logical ending\nShe accused him.....\n1. of passing the exams successfully              2. of his selfish behaviour  \n3. because he had finally achieved success    4. of lying\n",
+      "images": [],
+      "options": [
+        "3,4",
+        "1,2",
+        "2,4",
+        "1,4",
+        "1,3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_121",
+      "number": 121,
+      "text": "Choose the correct logical ending\nHe is honourable man as.......\n1. he tries to keep his good name and respect of others\n2. everybody has great respect and admiration for him\n3. he has no right to be treated with respect\n4. he lost his honour and respect \n",
+      "images": [],
+      "options": [
+        "1,3",
+        "2,3",
+        "2,4",
+        "1,4",
+        "1,2"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_122",
+      "number": 122,
+      "text": "Choose the correct logical ending.\nIt was bitterly cold so he.....\n1.put on his warm jacket  2.didn’t want to go out  3.decided to have a walk  4.took off his coat\n",
+      "images": [],
+      "options": [
+        "1,3",
+        "2,3",
+        "1,4",
+        "1,2",
+        "2,4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_123",
+      "number": 123,
+      "text": "Which statements are logically correct?\n1. Nothing satisfies him ,that’s why he never complains.\n2. Fear is the feeling you have when you are in danger.\n3. A shadow is a place where there is not sunlight.\n4. Curious people never ask questions.\n",
+      "images": [],
+      "options": [
+        "2,3",
+        "1,3",
+        "1,4",
+        "2,4",
+        "3,4"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_124",
+      "number": 124,
+      "text": "Choose the correct logical ending.\nIt is unbelievable that Jerri hasn’t passed exam ,as.......\n1. she has been working very hard         2. she had been wasting her time\n3. she was asked very easy questions    4.the questions were so difficult\n",
+      "images": [],
+      "options": [
+        "1,2",
+        "2,4",
+        "3,4",
+        "1,3",
+        "2,3"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_125",
+      "number": 125,
+      "text": "Choose the correct answer?\nWhat kind of person cannot become a good soldier?",
+      "images": [],
+      "options": [
+        "fearless",
+        "patriotic",
+        "fearful",
+        "brave",
+        "honest"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_126",
+      "number": 126,
+      "text": "Choose the words describing a person’s age.",
+      "images": [],
+      "options": [
+        "young, middle-aged, amusing",
+        "old, grown-up, polite",
+        "brave, old, alike",
+        "middle-aged, grown-up, young",
+        "little, attractive, healthy"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_127",
+      "number": 127,
+      "text": "Choose the correct variant.\nThe results of his examination card … satisfactory.",
+      "images": [],
+      "options": [
+        "has been",
+        "is",
+        "was",
+        "were",
+        "hasn’t been"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_128",
+      "number": 128,
+      "text": "Choose the correct variant.\n- How do you do? I’m James White.\n- …  .",
+      "images": [],
+      "options": [
+        "Fine, thank you.",
+        "It’s very kind of you.",
+        "Well, not so bad.",
+        "How do you do?",
+        "Very well."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_129",
+      "number": 129,
+      "text": "Choose the logical ending.\nShe cannot express herself well in English as ... .",
+      "images": [],
+      "options": [
+        "she has had enough speech practice.",
+        "her vocabulary is not rich enough.",
+        "it is the language she knows best.",
+        "she has no difficulty speaking the language.",
+        "her knowledge of English is perfect."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_130",
+      "number": 130,
+      "text": "Choose the logically correct sentence.\n1. If we need somebody’s opinion or help in a particular situation, we ask for advice.\n2. If we are not guilty of something, we are always ashamed.\n3. If  we want to ask for something, we say “please”.\n4. If we agree with somebody, we argue with him.\n",
+      "images": [],
+      "options": [
+        "1,3",
+        "2,3",
+        "2,4",
+        "1,2",
+        "3,4"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_131",
+      "number": 131,
+      "text": "Choose the correct variant.\nThe trousers are too ... , get ... .",
+      "images": [],
+      "options": [
+        "tight, a smaller pairs",
+        "loose,another ones",
+        "close,a larger ones",
+        "narrow, a wide ones",
+        "tight, a bigger pair"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_132",
+      "number": 132,
+      "text": "Choose the wrong variant.\nWhat ... sight the sunset has!",
+      "images": [],
+      "options": [
+        "an amazing",
+        "a wonderful",
+        "an attractive",
+        "a splendid",
+        "a noble"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_133",
+      "number": 133,
+      "text": "Choose the correct variant.\n- How are you, James?\n- …  . The life is wonderful.",
+      "images": [],
+      "options": [
+        "It’s very kind of you.",
+        "Fine, thank you.",
+        "How do you do?",
+        "I am sad.",
+        "Very bad."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_134",
+      "number": 134,
+      "text": "Choose the correct variant.\nGood friends are ... .",
+      "images": [],
+      "options": [
+        "helpful, close, devoted",
+        "cruel, polite, angry",
+        "rude, strict, nervous",
+        "kind, funny, selfish",
+        "gentle, serious, unjust"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_135",
+      "number": 135,
+      "text": "Choose the correct word.\nAnn cleans the blackboard with a ..... .",
+      "images": [],
+      "options": [
+        "tie",
+        "rubber",
+        "towel",
+        "cap",
+        "duster"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_136",
+      "number": 136,
+      "text": "Choose the correct words.\n\n.. man is someone who can do something ... without fear.",
+      "images": [],
+      "options": [
+        "kind, cruel",
+        "noble, impolite",
+        "cowardly,difficult",
+        "brave, dangerous",
+        "wise, stupid",
+        ""
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_137",
+      "number": 137,
+      "text": "Choose the logically wrong variant.\nIf students want to pass their exams successfully, they must ... .",
+      "images": [],
+      "options": [
+        "waste their time.",
+        "not be tired of learning",
+        "be diligent",
+        "work hard",
+        "do their best"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_138",
+      "number": 138,
+      "text": "Choose the correct variant.\nLuck has never left him. He is a very ... person.",
+      "images": [],
+      "options": [
+        "unlucky",
+        "lucky",
+        "unhappy",
+        "luckily",
+        "hopeless"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_139",
+      "number": 139,
+      "text": "Choose the logical ending.\nI feel respect for John because ... .",
+      "images": [],
+      "options": [
+        "I cannot trust him",
+        "he is never afraid to say what he feels",
+        "I never try to be fair to him",
+        "he never does what he promises",
+        "he never shows courage"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_140",
+      "number": 140,
+      "text": "Choose the adjectives describing a person’s positive qualities.",
+      "images": [],
+      "options": [
+        "greedy, serious, polite",
+        "lazy, gentle, pleasant",
+        "noble, attractive, stupid",
+        "educated, honest, tidy",
+        "wise, careless, shy"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_141",
+      "number": 141,
+      "text": "If  you are pleased with somebody or something you say “...”.",
+      "images": [],
+      "options": [
+        "Excellent!",
+        "What a shame!",
+        "What a pity!",
+        "Awful!",
+        "Not at all!"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_142",
+      "number": 142,
+      "text": "Choose the appropriate word.\nShe had so ... luggage that she could carry it without anybody’s help.",
+      "images": [],
+      "options": [
+        "Few",
+        "Much",
+        "A lot",
+        "Little",
+        "Many"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_143",
+      "number": 143,
+      "text": "Choose the correct variant.\nAll of us celebrated the ... of our team. \n1.victory  2.success  3.failure   4.misfortune\n",
+      "images": [],
+      "options": [
+        "1,2",
+        "2,3",
+        "3,4",
+        "1,3",
+        "1,4"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_144",
+      "number": 144,
+      "text": "How many of the given words can be used in sentence?\nThe book will give you some information about ancient ... .\n\nhistory, monuments, places, castles, towers",
+      "images": [],
+      "options": [
+        "4",
+        "2",
+        "3",
+        "1",
+        "5"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_145",
+      "number": 145,
+      "text": "How many words can be used?\n\nIt’s a pity.Both men were ... .\n\n1.accused   2.blamed    3.praised   4.saved\n",
+      "images": [],
+      "options": [
+        "4",
+        "2",
+        "3",
+        "-",
+        "1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_146",
+      "number": 146,
+      "text": "... source of information did you use?",
+      "images": [],
+      "options": [
+        "When",
+        "Whose",
+        "What",
+        "Why",
+        "Who"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_147",
+      "number": 147,
+      "text": "Choose the most suitable word\nHe thought it was ... to be in the centre of attention, that’s why he refused to sing in public.",
+      "images": [],
+      "options": [
+        "Marvelous",
+        "Suitable",
+        "Uncomfortable",
+        "Convenient",
+        "Splendid"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_148",
+      "number": 148,
+      "text": "Choose the correct words\nMrs. Marple has made a very good impression on me, she is so... .",
+      "images": [],
+      "options": [
+        "Dishonest and impatient",
+        "Irresponsible and lazy",
+        "Unkind and impolite",
+        "Rude and cruel",
+        "Honest and patient"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_149",
+      "number": 149,
+      "text": "Choose the correct variant\n- What quality do you appreciate in your friend?\n- I like his ...",
+      "images": [],
+      "options": [
+        "Hospitality",
+        "Dishonesty",
+        "Rudeness",
+        "Laziness",
+        "Carelessness"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_150",
+      "number": 150,
+      "text": "Choose the logically correct variant  \n\nHe was ... because his friend did everything wrong. \n\n1.\tAngry      2. Disappointed      3. Cheerful      4. Pleased\n",
+      "images": [],
+      "options": [
+        "1, 2",
+        "2, 4",
+        "1, 3",
+        "2, 3",
+        "1, 4"
+      ],
+      "correctIndex": 0
+    }
+  ],
+  "createdAt": "2026-12-11T15:39:30.292Z",
+  "updatedAt": "2026-12-11T15:39:30.292Z"
+}

@@ -1,6 +1,20 @@
 {
-  "updatedAt": "2026-12-10T20:32:34.922Z",
+  "updatedAt": "2026-12-11T15:39:42.824Z",
   "tests": [
+    {
+      "id": "test_1797003570292_ikg22",
+      "subject": "Английский",
+      "title": "Английский",
+      "type": "closed",
+      "closedVariant": "mixed",
+      "openVariant": null,
+      "pointsPerQuestion": 1,
+      "questionsPerTicket": 5,
+      "questionCount": 150,
+      "ticketCount": 0,
+      "createdAt": "2026-12-11T15:39:30.292Z",
+      "updatedAt": "2026-12-11T15:39:30.292Z"
+    },
     {
       "id": "test_1796934736383_io02a",
       "subject": "Компьютерная Архитектура",
@@ -18,7 +32,7 @@
     {
       "id": "test_1796663930275_iy69a",
       "subject": "Мультикультурализм",
-      "title": "Мультикультурализм 2023-2024 Вариант А",
+      "title": "Мультикультурализм",
       "type": "closed",
       "closedVariant": "A",
       "openVariant": null,
@@ -26,8 +40,8 @@
       "questionsPerTicket": 5,
       "questionCount": 160,
       "ticketCount": 0,
-      "createdAt": "2026-12-07T17:19:28.332Z",
-      "updatedAt": "2026-12-07T17:19:28.332Z"
+      "createdAt": "2026-12-11T15:39:40.011Z",
+      "updatedAt": "2026-12-11T15:39:40.011Z"
     }
   ]
 }
