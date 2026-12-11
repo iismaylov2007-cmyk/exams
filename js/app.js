@@ -2493,11 +2493,11 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label">Формулировка вопроса</label>
+          <label class="form-label">📌 Формулировка вопроса (картинки здесь <u>показываются</u> студенту на экзамене)</label>
           ${window.RichEditor.renderRichEditorHtml({
             id: `edOpenQ_${realIdx}`,
             initialHtml: initOpenQHtml,
-            placeholder: "Текст вопроса билета... (можно вставлять формулы ∑ и картинки через Ctrl+V)",
+            placeholder: "Текст вопроса билета... (вставьте сюда картинку, если она должна появляться вместе с вопросом)",
             minHeight: 76,
             allowImages: true,
             extraClass: "js-rich-open-q",
@@ -2505,13 +2505,17 @@
           })}
         </div>
 
+        <div class="js-img-role-slot" data-qidx="${realIdx}">
+          ${renderOpenQuestionImageRoleHtml(q, realIdx)}
+        </div>
+
         <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label">Эталонный ответ (поддерживает чередование «термин — картинка (Ctrl+V), термин — картинка»)</label>
+          <label class="form-label">🔒 Эталонный ответ (картинки здесь <u>скрыты</u> на экзамене — студент должен запомнить их сам)</label>
           ${window.RichEditor.renderRichEditorHtml({
             id: `edOpenRef_${realIdx}`,
             initialHtml: initOpenRefHtml,
             placeholder:
-              "Эталонный ответ... Поставьте курсор после нужного термина и нажмите Ctrl+V, чтобы вставить картинку ровно под этим термином!",
+              "Эталонный ответ... Можно чередовать «термин — картинка (Ctrl+V)». Картинки в ответе видны при чтении конспекта, но скрыты при сдаче билета.",
             minHeight: 135,
             allowImages: true,
             extraClass: "js-rich-open-ref",
@@ -2522,7 +2526,161 @@
     `;
   }
 
+  function renderOpenQuestionImageRoleHtml(q, realIdx) {
+    const qHtml = window.RichEditor.toDisplayHtml(q.questionHtml, q.question, q.images);
+    const refHtml = window.RichEditor.toDisplayHtml(q.referenceAnswerHtml, q.referenceAnswer, []);
+    const qImgs = window.RichEditor.listImagesInHtml(qHtml);
+    const refImgs = window.RichEditor.listImagesInHtml(refHtml);
+
+    if (qImgs.length === 0 && refImgs.length === 0) return "";
+
+    return `
+      <div class="img-role-manager">
+        <div class="img-role-manager-title">
+          🖼️ Назначение картинок (${qImgs.length + refImgs.length} шт.) — укажите, к чему относится каждая картинка:
+        </div>
+        <div class="img-role-list">
+          ${qImgs
+            .map(
+              (im) => `
+              <div class="img-role-card">
+                <img src="${im.src}" class="img-role-thumb js-zoomable-img" alt="Картинка вопроса" />
+                <div class="img-role-actions">
+                  <span class="badge badge-closed">📌 Относится к вопросу (видна при сдаче)</span>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button
+                      type="button"
+                      class="btn btn-secondary btn-sm js-move-img-role"
+                      data-qidx="${realIdx}"
+                      data-from="question"
+                      data-imgidx="${im.index}"
+                    >
+                      ⬇️ Отнести к ответу (скрыть при сдаче)
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-danger btn-sm js-del-img-role"
+                      data-qidx="${realIdx}"
+                      data-from="question"
+                      data-imgidx="${im.index}"
+                      title="Удалить картинку"
+                    >🗑️</button>
+                  </div>
+                </div>
+              </div>
+            `
+            )
+            .join("")}
+
+          ${refImgs
+            .map(
+              (im) => `
+              <div class="img-role-card">
+                <img src="${im.src}" class="img-role-thumb js-zoomable-img" alt="Картинка ответа" />
+                <div class="img-role-actions">
+                  <span class="badge badge-open">🔒 Относится к ответу (студент учит по памяти)</span>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button
+                      type="button"
+                      class="btn btn-secondary btn-sm js-move-img-role"
+                      data-qidx="${realIdx}"
+                      data-from="answer"
+                      data-imgidx="${im.index}"
+                    >
+                      ⬆️ Отнести к вопросу (показывать при сдаче)
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-danger btn-sm js-del-img-role"
+                      data-qidx="${realIdx}"
+                      data-from="answer"
+                      data-imgidx="${im.index}"
+                      title="Удалить картинку"
+                    >🗑️</button>
+                  </div>
+                </div>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function bindImageRoleButtonsInScope(scopeEl, container, draft) {
+    scopeEl.querySelectorAll(".js-move-img-role").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qIdx = parseInt(btn.getAttribute("data-qidx"), 10);
+        const from = btn.getAttribute("data-from");
+        const imgIdx = parseInt(btn.getAttribute("data-imgidx"), 10);
+        const item = draft.questions[qIdx];
+        if (!item) return;
+
+        // Нормализуем старый массив item.images внутрь questionHtml перед переносом
+        const normQHtml = window.RichEditor.toDisplayHtml(item.questionHtml, item.question, item.images);
+        const normRefHtml = window.RichEditor.toDisplayHtml(item.referenceAnswerHtml, item.referenceAnswer, []);
+        item.images = [];
+
+        if (from === "question") {
+          const removed = window.RichEditor.removeImageAtIndexFromHtml(normQHtml, imgIdx);
+          item.questionHtml = removed.html;
+          item.question = removed.text;
+          if (removed.removedSrc) {
+            const added = window.RichEditor.insertImageIntoHtml(normRefHtml, removed.removedSrc, "start");
+            item.referenceAnswerHtml = added.html;
+            item.referenceAnswer = added.text;
+          }
+          showToast("Картинка перенесена в эталонный ответ (на экзамене будет скрыта).", "info");
+        } else {
+          const removed = window.RichEditor.removeImageAtIndexFromHtml(normRefHtml, imgIdx);
+          item.referenceAnswerHtml = removed.html;
+          item.referenceAnswer = removed.text;
+          if (removed.removedSrc) {
+            const added = window.RichEditor.insertImageIntoHtml(normQHtml, removed.removedSrc, "end");
+            item.questionHtml = added.html;
+            item.question = added.text;
+          }
+          showToast("Картинка перенесена к вопросу (будет показываться студенту на экзамене).", "info");
+        }
+        renderCreatorEditorTab(container);
+      });
+    });
+
+    scopeEl.querySelectorAll(".js-del-img-role").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qIdx = parseInt(btn.getAttribute("data-qidx"), 10);
+        const from = btn.getAttribute("data-from");
+        const imgIdx = parseInt(btn.getAttribute("data-imgidx"), 10);
+        const item = draft.questions[qIdx];
+        if (!item) return;
+
+        const normQHtml = window.RichEditor.toDisplayHtml(item.questionHtml, item.question, item.images);
+        const normRefHtml = window.RichEditor.toDisplayHtml(item.referenceAnswerHtml, item.referenceAnswer, []);
+        item.images = [];
+
+        if (from === "question") {
+          const removed = window.RichEditor.removeImageAtIndexFromHtml(normQHtml, imgIdx);
+          item.questionHtml = removed.html;
+          item.question = removed.text;
+        } else {
+          const removed = window.RichEditor.removeImageAtIndexFromHtml(normRefHtml, imgIdx);
+          item.referenceAnswerHtml = removed.html;
+          item.referenceAnswer = removed.text;
+        }
+        renderCreatorEditorTab(container);
+      });
+    });
+  }
+
   function bindQuestionEditorControls(container, draft) {
+    const refreshImgSlotIfChanged = (qIdx, item) => {
+      const slot = container.querySelector(`.js-img-role-slot[data-qidx="${qIdx}"]`);
+      if (!slot) return;
+      slot.innerHTML = renderOpenQuestionImageRoleHtml(item, qIdx);
+      bindImageRoleButtonsInScope(slot, container, draft);
+    };
+
     // Подключаем все RichEditor-поля (вопросы, варианты, эталонные ответы)
     window.RichEditor.bindRichEditors(container, (editorEl, cleanHtml, plainText) => {
       const qIdx = parseInt(editorEl.getAttribute("data-qidx"), 10);
@@ -2532,7 +2690,7 @@
       if (editorEl.classList.contains("js-rich-closed-q")) {
         item.textHtml = cleanHtml;
         item.text = plainText;
-        item.images = []; // Все изображения теперь хранятся прямо инлайн в textHtml
+        item.images = [];
       } else if (editorEl.classList.contains("js-rich-closed-opt")) {
         const oIdx = parseInt(editorEl.getAttribute("data-oidx"), 10);
         if (!Array.isArray(item.optionsHtml)) {
@@ -2541,14 +2699,23 @@
         item.options[oIdx] = plainText;
         item.optionsHtml[oIdx] = cleanHtml;
       } else if (editorEl.classList.contains("js-rich-open-q")) {
+        const prevImgs = window.RichEditor.listImagesInHtml(item.questionHtml || "").length + (item.images?.length || 0);
         item.questionHtml = cleanHtml;
         item.question = plainText;
         item.images = [];
+        const nextImgs = window.RichEditor.listImagesInHtml(cleanHtml).length;
+        if (prevImgs !== nextImgs) refreshImgSlotIfChanged(qIdx, item);
       } else if (editorEl.classList.contains("js-rich-open-ref")) {
+        const prevImgs = window.RichEditor.listImagesInHtml(item.referenceAnswerHtml || "").length;
         item.referenceAnswerHtml = cleanHtml;
         item.referenceAnswer = plainText;
+        const nextImgs = window.RichEditor.listImagesInHtml(cleanHtml).length;
+        if (prevImgs !== nextImgs) refreshImgSlotIfChanged(qIdx, item);
       }
     });
+
+    // Привязываем кнопки переключения роли картинок (Вопрос <-> Ответ)
+    bindImageRoleButtonsInScope(container, container, draft);
 
     // Кнопка ∑ для вариантов ответа закрытого теста
     container.querySelectorAll(".js-opt-math-btn").forEach((btn) => {

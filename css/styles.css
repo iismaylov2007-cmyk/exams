@@ -1289,3 +1289,52 @@ body {
   font-size: 0.76rem;
   color: var(--text-muted);
 }
+
+
+/* ==================== УПРАВЛЕНИЕ РОЛЬЮ КАРТИНОК (ВОПРОС <-> ОТВЕТ) ==================== */
+.img-role-manager {
+  margin: 12px 0;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border);
+}
+
+.img-role-manager-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.img-role-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.img-role-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.img-role-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.img-role-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}

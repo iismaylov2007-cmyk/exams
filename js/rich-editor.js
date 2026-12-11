@@ -770,10 +770,68 @@
     });
   }
 
+  /**
+   * Возвращает список всех картинок внутри Rich HTML [{ index, src }]
+   */
+  function listImagesInHtml(htmlString) {
+    if (!htmlString) return [];
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(`<div>${htmlString}</div>`, "text/html");
+    const imgs = Array.from(doc.body.firstChild.querySelectorAll("img"));
+    return imgs
+      .map((img, index) => ({ index, src: img.getAttribute("src") || "" }))
+      .filter((it) => it.src.startsWith("data:image/"));
+  }
+
+  /**
+   * Удаляет картинку по её порядковому индексу из Rich HTML и возвращает обновлённый HTML + удалённый src
+   */
+  function removeImageAtIndexFromHtml(htmlString, targetImgIndex) {
+    if (!htmlString) return { html: "", text: "", removedSrc: null };
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(`<div>${htmlString}</div>`, "text/html");
+    const root = doc.body.firstChild;
+    const imgs = Array.from(root.querySelectorAll("img")).filter((img) =>
+      (img.getAttribute("src") || "").startsWith("data:image/")
+    );
+    let removedSrc = null;
+    if (imgs[targetImgIndex]) {
+      removedSrc = imgs[targetImgIndex].getAttribute("src");
+      const parent = imgs[targetImgIndex].parentNode;
+      imgs[targetImgIndex].remove();
+      // Если родительский div остался совсем пустым — убираем пустую обёртку
+      if (parent && parent !== root && !parent.textContent.trim() && !parent.querySelector("img")) {
+        parent.remove();
+      }
+    }
+    const clean = sanitizeRichHtml(root.innerHTML);
+    const { text } = extractTextAndImagesFromHtml(clean);
+    return { html: clean, text, removedSrc };
+  }
+
+  /**
+   * Добавляет картинку в начало или конец Rich HTML
+   */
+  function insertImageIntoHtml(htmlString, src, position = "end") {
+    if (!src) {
+      const clean = sanitizeRichHtml(htmlString || "");
+      return { html: clean, text: extractTextAndImagesFromHtml(clean).text };
+    }
+    const imgTag = `<div><img src="${src}" class="inline-rich-img js-zoomable-img" alt="Изображение" /></div>`;
+    const base = sanitizeRichHtml(htmlString || "");
+    const combined = position === "start" ? `${imgTag}${base}` : `${base}${imgTag}`;
+    const clean = sanitizeRichHtml(combined);
+    const { text } = extractTextAndImagesFromHtml(clean);
+    return { html: clean, text };
+  }
+
   global.RichEditor = {
     sanitizeRichHtml,
     toDisplayHtml,
     extractTextAndImagesFromHtml,
+    listImagesInHtml,
+    removeImageAtIndexFromHtml,
+    insertImageIntoHtml,
     compressImageFileToDataUrl,
     renderRichEditorHtml,
     bindRichEditors,
