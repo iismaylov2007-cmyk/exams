@@ -20,7 +20,14 @@
         "Never follow any traffic signs.",
         "Never respect the old."
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "Be patient if you want to achieve your aim.",
+        "Be cruel to domestic animals.",
+        "Don’t get enough sleep.",
+        "Never follow any traffic signs.",
+        "Never respect the old."
+      ]
     },
     {
       "id": "q_2",
@@ -34,7 +41,14 @@
         "Never follow your parents’ advice.",
         "Use other people’s things without asking permission."
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "Break your promise as often as it is possible",
+        "Try to respect other people’s opinions.",
+        "Don’t support your family.",
+        "Never follow your parents’ advice.",
+        "Use other people’s things without asking permission."
+      ]
     },
     {
       "id": "q_3",
@@ -48,7 +62,14 @@
         "Breathe polluted air.",
         "Stop doing morning  exercises."
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "Never take care of your  health.",
+        "Stop eating healthy food.",
+        "Eat a lot of fruit and vegetables.",
+        "Breathe polluted air.",
+        "Stop doing morning  exercises."
+      ]
     },
     {
       "id": "q_4",
@@ -62,7 +83,14 @@
         "Help those who need your help.",
         "Never follow your parents’ useful advice."
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "Never apologize for your fault",
+        "Hurt your friend’s  feelings .",
+        "Do harm to everybody.",
+        "Help those who need your help.",
+        "Never follow your parents’ useful advice."
+      ]
     },
     {
       "id": "q_5",
@@ -76,7 +104,14 @@
         "I haven’t had much work.",
         "I have had a sleepless night."
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "Everybody helped me with my work.",
+        "I haven’t trained much.",
+        "I have had a good rest.",
+        "I haven’t had much work.",
+        "I have had a sleepless night."
+      ]
     },
     {
       "id": "q_6",
@@ -90,7 +125,14 @@
         "He was awarded.",
         "He promoted to a manager."
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "He couldn’t apply for the job.",
+        "He succeeded in  business.",
+        "He achieved his goal.",
+        "He was awarded.",
+        "He promoted to a manager."
+      ]
     },
     {
       "id": "q_7",
@@ -104,7 +146,14 @@
         "to miss the plane.",
         "Not to miss the train."
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "as we had a lot of time.",
+        "Though we were in a hurry.",
+        "Not to catch the train .",
+        "to miss the plane.",
+        "Not to miss the train."
+      ]
     },
     {
       "id": "q_8",
@@ -118,7 +167,14 @@
         "Of course, I could hardly read it",
         "Yes, I think it is one of his best novels."
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "Yes, I didn’t enjoy it.",
+        "Yes, I couldn’t read it to the end",
+        "Certainly, it was so dull.",
+        "Of course, I could hardly read it",
+        "Yes, I think it is one of his best novels."
+      ]
     },
     {
       "id": "q_9",
@@ -132,7 +188,14 @@
         "He’ s as sweet as honey",
         "All his friends like Mathew."
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "He looks like his father",
+        "Watching films.",
+        "Plump and fair",
+        "He’ s as sweet as honey",
+        "All his friends like Mathew."
+      ]
     },
     {
       "id": "q_10",
@@ -146,7 +209,14 @@
         "he was a young strong man of 20.",
         "he wasn’t so weak."
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "he was a good swimmer",
+        "the water was flowing too fast.",
+        "the river was very calm .",
+        "he was a young strong man of 20.",
+        "he wasn’t so weak."
+      ]
     },
     {
       "id": "q_11",
@@ -160,7 +230,14 @@
         "it did not take her long to our place.",
         "we were very close neighbors."
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "it took her very little time to get to our place",
+        "we saw  each other very often.",
+        "we met quite by chance .",
+        "it did not take her long to our place.",
+        "we were very close neighbors."
+      ]
     },
     {
       "id": "q_12",
@@ -174,7 +251,14 @@
         "it’s in  a noisy  street.",
         "the rent isn’t high."
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "the landlord is  friendly.",
+        "it is light and comfortable.",
+        "the  neighbours  are so nice.",
+        "it’s in  a noisy  street.",
+        "the rent isn’t high."
+      ]
     },
     {
       "id": "q_13",
@@ -188,7 +272,14 @@
         "the explorers weren’t able to reach the mountains.",
         "the children went out to play."
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "the boys stayed at home.",
+        "she felt very bad.",
+        "they met a lot of difficulties during  their journey.",
+        "the explorers weren’t able to reach the mountains.",
+        "the children went out to play."
+      ]
     },
     {
       "id": "q_14",
@@ -202,7 +293,14 @@
         "A friend in need is a friend indeed.",
         "Honesty is the best policy."
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "Hunger breaks stone  walls.",
+        "Never put off till tomorrow what you can do today",
+        "There is no place like home.",
+        "A friend in need is a friend indeed.",
+        "Honesty is the best policy."
+      ]
     },
     {
       "id": "q_15",
@@ -216,7 +314,14 @@
         "spent the day on the beach.",
         "went for a walk  in the field."
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "couldn’t go to the forest.",
+        "could sleep in the open air.",
+        "had a good time outdoors.",
+        "spent the day on the beach.",
+        "went for a walk  in the field."
+      ]
     },
     {
       "id": "q_16",
@@ -230,7 +335,14 @@
         "you have broken your leg.",
         "we have met again."
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "you haven’t won the match.",
+        "you have lost your money.",
+        "you are ill.",
+        "you have broken your leg.",
+        "we have met again."
+      ]
     },
     {
       "id": "q_17",
@@ -244,7 +356,14 @@
         "we began to hurt",
         "soon we became great friends"
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "we stopped communicating with each other..",
+        "we began to hate each other.",
+        "we quarreled very  often.",
+        "we began to hurt",
+        "soon we became great friends"
+      ]
     },
     {
       "id": "q_18",
@@ -258,7 +377,14 @@
         "I had a high temperature.",
         "I could hardly walk."
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "I was able to finish the work in time.",
+        "I felt upset.",
+        "I started crying.",
+        "I had a high temperature.",
+        "I could hardly walk."
+      ]
     },
     {
       "id": "q_19",
@@ -272,7 +398,14 @@
         "it made us feel happy.",
         "though it was good news."
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "we were glad to hear it.",
+        "everybody felt sorry.",
+        "we started enjoying ourselves.",
+        "it made us feel happy.",
+        "though it was good news."
+      ]
     },
     {
       "id": "q_20",
@@ -286,7 +419,14 @@
         "he suggests leaving the town.",
         "it is a boring place."
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "there are no places of interest there.",
+        "he recommends us to visit the town .",
+        "he prefers visiting other places to this town.",
+        "he suggests leaving the town.",
+        "it is a boring place."
+      ]
     },
     {
       "id": "q_21",
@@ -300,7 +440,14 @@
         "he stopped keeping his bad habits.",
         "he refused to stop his bad habits ."
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "he didn’t admit his bad habits.",
+        "he went on keeping his bad habits.",
+        "his bad habits annoyed us .",
+        "he stopped keeping his bad habits.",
+        "he refused to stop his bad habits ."
+      ]
     },
     {
       "id": "q_22",
@@ -314,7 +461,14 @@
         "he never respects the law.",
         "he doesn’t follow the law."
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "he always  keeps  to the law.",
+        "he hardly obeys the law.",
+        "he always acts against the law .",
+        "he never respects the law.",
+        "he doesn’t follow the law."
+      ]
     },
     {
       "id": "q_23",
@@ -328,7 +482,14 @@
         "to cause problems or difficulties.",
         "to trouble others."
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "to pretend all the time.",
+        "to argue with people very often .",
+        "to treat people kindly.",
+        "to cause problems or difficulties.",
+        "to trouble others."
+      ]
     },
     {
       "id": "q_24",
@@ -342,7 +503,14 @@
         "to encourage people .",
         "to support friends in a difficult situation ."
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "to interrupt somebody while speaking.",
+        "to be frank with others.",
+        "to respect  the old.",
+        "to encourage people .",
+        "to support friends in a difficult situation ."
+      ]
     },
     {
       "id": "q_25",
@@ -356,7 +524,14 @@
         "he isn’t brave",
         "he’s extremely anxious."
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "he’s fearful about his  future.",
+        "he’s naturally curious.",
+        "he’s very courageous.",
+        "he isn’t brave",
+        "he’s extremely anxious."
+      ]
     },
     {
       "id": "q_26",
@@ -370,7 +545,14 @@
         "all refused to taste her cooking.",
         "all were delighted with her cooking."
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "everyone was displeased with her  cooking.",
+        "no one was pleased with her cooking.",
+        "everyone disliked her cooking .",
+        "all refused to taste her cooking.",
+        "all were delighted with her cooking."
+      ]
     },
     {
       "id": "q_27",
@@ -384,7 +566,14 @@
         "let’s pay for them.",
         "I’ll buy them with pleasure"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "give me  a size larger, please.",
+        "give me a size smaller ,please.",
+        "they are not tight on me,",
+        "let’s pay for them.",
+        "I’ll buy them with pleasure"
+      ]
     },
     {
       "id": "q_28",
@@ -398,7 +587,14 @@
         "we wanted to be late.",
         "we didn’t want to be in time."
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "we had a lot of time.",
+        "we wanted to miss  the train.",
+        "we were in a hurry.",
+        "we wanted to be late.",
+        "we didn’t want to be in time."
+      ]
     },
     {
       "id": "q_29",
@@ -412,7 +608,14 @@
         "2.,4",
         "1.2"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "1.3",
+        "1.4",
+        "2.3",
+        "2.,4",
+        "1.2"
+      ]
     },
     {
       "id": "q_30",
@@ -426,7 +629,14 @@
         "2,4",
         "1,2"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "1,3",
+        "1,4",
+        "2,3",
+        "2,4",
+        "1,2"
+      ]
     },
     {
       "id": "q_31",
@@ -440,7 +650,14 @@
         "He had expected it impatiently.",
         "He had a lot of free time."
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "We’re great friends.",
+        "He was eager to see everyone.",
+        "He didn’t feel well.",
+        "He had expected it impatiently.",
+        "He had a lot of free time."
+      ]
     },
     {
       "id": "q_32",
@@ -454,7 +671,14 @@
         "few students could pass.",
         "a lot of students got good marks."
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "a lot of students passed.",
+        "few students failed.",
+        "only a few students failed.",
+        "few students could pass.",
+        "a lot of students got good marks."
+      ]
     },
     {
       "id": "q_33",
@@ -468,7 +692,14 @@
         "I’ll join you with pleasure",
         "I don’t   think it is a good idea."
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "No ,I don’t  think so",
+        "I’m  against going there",
+        "I don’t  agree at all",
+        "I’ll join you with pleasure",
+        "I don’t   think it is a good idea."
+      ]
     },
     {
       "id": "q_34",
@@ -482,7 +713,14 @@
         "I don’t think you are right.",
         "That’s a splendid idea."
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "I’m against your suggestion.",
+        "I don’t agree with you.",
+        "I don’t  think so.",
+        "I don’t think you are right.",
+        "That’s a splendid idea."
+      ]
     },
     {
       "id": "q_35",
@@ -496,7 +734,14 @@
         "It’s not surprising at all.",
         "With pleasure"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "What  a surprise",
+        "Never mind .",
+        "That’s such a common thing.",
+        "It’s not surprising at all.",
+        "With pleasure"
+      ]
     },
     {
       "id": "q_36",
@@ -510,7 +755,14 @@
         "We are both right.",
         "That’s true"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "That’s what I say.",
+        "No doubt",
+        "That’s impossible",
+        "We are both right.",
+        "That’s true"
+      ]
     },
     {
       "id": "q_37",
@@ -524,7 +776,14 @@
         "That’s what I think.",
         "I suppose you are mistaken"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "I don’t  think  so.",
+        "That’s impossible.",
+        "I’m afraid you’re not right.",
+        "That’s what I think.",
+        "I suppose you are mistaken"
+      ]
     },
     {
       "id": "q_38",
@@ -538,7 +797,14 @@
         "leave  you alone in a difficult situation.",
         "never trust you."
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "never betray you.",
+        "always get you into trouble.",
+        "never support you.",
+        "leave  you alone in a difficult situation.",
+        "never trust you."
+      ]
     },
     {
       "id": "q_39",
@@ -552,7 +818,14 @@
         "who always betrays you",
         "you can always trust."
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "who is not honest.",
+        "who  enjoys  doing harm  to you .",
+        "who is never truthful.",
+        "who always betrays you",
+        "you can always trust."
+      ]
     },
     {
       "id": "q_40",
@@ -566,7 +839,14 @@
         "2,3,4",
         "1,2,4"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "1,3",
+        "1,2",
+        "3,4",
+        "2,3,4",
+        "1,2,4"
+      ]
     },
     {
       "id": "q_41",
@@ -580,7 +860,14 @@
         "to invite",
         "to apologize"
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "to refuse",
+        "to thank",
+        "to offer",
+        "to invite",
+        "to apologize"
+      ]
     },
     {
       "id": "q_42",
@@ -594,7 +881,14 @@
         "1,3",
         "2,4"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "1,4",
+        "2,3",
+        "3,4",
+        "1,3",
+        "2,4"
+      ]
     },
     {
       "id": "q_43",
@@ -608,7 +902,14 @@
         "1,3",
         "3,4"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "2,3",
+        "1,4",
+        "2,4",
+        "1,3",
+        "3,4"
+      ]
     },
     {
       "id": "q_44",
@@ -622,7 +923,14 @@
         "I think so",
         "That’s right"
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "Sure",
+        "I’m against of it",
+        "Certainly",
+        "I think so",
+        "That’s right"
+      ]
     },
     {
       "id": "q_45",
@@ -636,7 +944,14 @@
         "should pollute the streets",
         "has to follow the laws"
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "has to commit crime",
+        "has to pay no taxes",
+        "must break the laws",
+        "should pollute the streets",
+        "has to follow the laws"
+      ]
     },
     {
       "id": "q_46",
@@ -650,7 +965,14 @@
         "we didn’t want to hear him",
         "his speech was very dull"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "he was speaking very boringly",
+        "we didn’t listen to him with interest",
+        "he was speaking very interestingly",
+        "we didn’t want to hear him",
+        "his speech was very dull"
+      ]
     },
     {
       "id": "q_47",
@@ -664,7 +986,14 @@
         "their neighbours helped them",
         "their parents fed them"
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "they had everything they want",
+        "they had found nothing to eat",
+        "they could buy bread from the shop",
+        "their neighbours helped them",
+        "their parents fed them"
+      ]
     },
     {
       "id": "q_48",
@@ -678,7 +1007,14 @@
         "passport",
         "house"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "mother",
+        "car",
+        "job",
+        "passport",
+        "house"
+      ]
     },
     {
       "id": "q_49",
@@ -692,7 +1028,14 @@
         "3",
         "-"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "2",
+        "4",
+        "5",
+        "3",
+        "-"
+      ]
     },
     {
       "id": "q_50",
@@ -706,7 +1049,14 @@
         "useless",
         "helpless"
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "endless",
+        "painless",
+        "hopeless",
+        "useless",
+        "helpless"
+      ]
     },
     {
       "id": "q_51",
@@ -720,7 +1070,14 @@
         "The students mustn’t study hard to enter the University.",
         "The students studied hard to go to the University."
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "The students study hard to go to the University.",
+        "The students must study hard to enter the University.",
+        "The students goes to the University to study hard.",
+        "The students mustn’t study hard to enter the University.",
+        "The students studied hard to go to the University."
+      ]
     },
     {
       "id": "q_52",
@@ -734,7 +1091,14 @@
         "There have a few new information about it in the internet.",
         "There was many new information about it in the internet."
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "There are a lot of new information about it in the internet.",
+        "There is a lot of new information about it in the internet.",
+        "There is much new informations about it in the internet .",
+        "There have a few new information about it in the internet.",
+        "There was many new information about it in the internet."
+      ]
     },
     {
       "id": "q_53",
@@ -748,7 +1112,14 @@
         "Learning grammar rules without examples isn’t difficult.",
         "Grammar rules without examples is difficult to learn."
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "It is difficult to learn grammar.",
+        "Learning grammar rules without examples is difficult.",
+        "Learning grammar rules with examples is difficult.",
+        "Learning grammar rules without examples isn’t difficult.",
+        "Grammar rules without examples is difficult to learn."
+      ]
     },
     {
       "id": "q_54",
@@ -762,7 +1133,14 @@
         "To hear his student to sing so nicely was very pleasant for the teacher.",
         "To hear student his sings so nicely was pleasant for the teacher."
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "Hearing his student sang so nicely was very pleasant for the teacher.",
+        "It was very pleasant for the teacher to hear his student singing so nicely.",
+        "It is very pleasant for the teacher to hear his student sing so nicely.",
+        "To hear his student to sing so nicely was very pleasant for the teacher.",
+        "To hear student his sings so nicely was pleasant for the teacher."
+      ]
     },
     {
       "id": "q_55",
@@ -776,7 +1154,14 @@
         "He was happy. He had good friends.",
         "He is very happy. Because he has got good friends."
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "He is very happy. Because he have got friends.",
+        "He isn’t happy. Because he doesn’t have friends.",
+        "He is very happy. Because he are having good friends.",
+        "He was happy. He had good friends.",
+        "He is very happy. Because he has got good friends."
+      ]
     },
     {
       "id": "q_56",
@@ -790,7 +1175,14 @@
         "When I came to home my mother was cooking.",
         "When I am coming to home my mother was cooking."
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "When I come to home, my mother was cooking.",
+        "When I come home, my mother was cooking.",
+        "When I came home my mother was cooking.",
+        "When I came to home my mother was cooking.",
+        "When I am coming to home my mother was cooking."
+      ]
     },
     {
       "id": "q_57",
@@ -804,7 +1196,14 @@
         "There will be a lot of orange juice and a cup on the table.",
         "There were a lot of orange juice and a cup on the table."
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "There is a lot of orange juice and a cup on the table.",
+        "There was a lot of orange juice and a cup on the table.",
+        "There are a lot of orange juice and a cup on the table.",
+        "There will be a lot of orange juice and a cup on the table.",
+        "There were a lot of orange juice and a cup on the table."
+      ]
     },
     {
       "id": "q_58",
@@ -818,7 +1217,14 @@
         "Only 3 girls were passed the exam.",
         "Even 3 girls could pass the exam."
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "Even 3 girls have passed the exam.",
+        "Only 3 girls has passed the exam.",
+        "Only 3 girls have passed the exam.",
+        "Only 3 girls were passed the exam.",
+        "Even 3 girls could pass the exam."
+      ]
     },
     {
       "id": "q_59",
@@ -832,7 +1238,14 @@
         "Some people like getting up late.",
         "Some people like getting up early."
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "Some people liked getting up early.",
+        "Some people likes getting up early.",
+        "Some people like to getting up early.",
+        "Some people like getting up late.",
+        "Some people like getting up early."
+      ]
     },
     {
       "id": "q_60",
@@ -846,7 +1259,14 @@
         "That little girls couldn’t brush their hair.",
         "That a little girl can’t brush her own hair."
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "That little girl can’t brush her own hair.",
+        "This little girl can’t brush her own hair.",
+        "That little girl can’t brush her own hairs.",
+        "That little girls couldn’t brush their hair.",
+        "That a little girl can’t brush her own hair."
+      ]
     },
     {
       "id": "q_61",
@@ -860,7 +1280,14 @@
         "I was going to bed early but I wasn’t tired.",
         "I went to bed early and I wasn’t tired."
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "I went to bed early but I were not tired.",
+        "I went to bed early but I wasn’t tired.",
+        "I went to bed late but I wasn’t tired.",
+        "I was going to bed early but I wasn’t tired.",
+        "I went to bed early and I wasn’t tired."
+      ]
     },
     {
       "id": "q_62",
@@ -874,7 +1301,14 @@
         "What is the best unusual thing you have never done?",
         "What is the most unusual thing you have never done?"
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "What is more unusual thing you have ever done?",
+        "What is the most unusual thing you have ever done?",
+        "What is an unusual thing you have ever done?",
+        "What is the best unusual thing you have never done?",
+        "What is the most unusual thing you have never done?"
+      ]
     },
     {
       "id": "q_63",
@@ -888,7 +1322,14 @@
         "I have got some money to buy a car.",
         "My money is enough to buy a car."
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "I had got some money but not enough to buy a car.",
+        "I have got some money but it is not enough to buy a car.",
+        "I have get some money but not enough to buy a car.",
+        "I have got some money to buy a car.",
+        "My money is enough to buy a car."
+      ]
     },
     {
       "id": "q_64",
@@ -902,7 +1343,14 @@
         "Tom starts his new job this week.",
         "Tom started his new job last week."
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "Tom was starting his new job last week.",
+        "Tom has started his new job last week.",
+        "Tom started his new job next week.",
+        "Tom starts his new job this week.",
+        "Tom started his new job last week."
+      ]
     },
     {
       "id": "q_65",
@@ -915,7 +1363,13 @@
         "Before you cross the road usually look both the ways.",
         "After  you cross the road always look both the ways."
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "Before you cross the road always look both the ways.",
+        "Before you crossed the road always look both the ways.",
+        "Before you cross the road usually look both the ways.",
+        "After  you cross the road always look both the ways."
+      ]
     },
     {
       "id": "q_66",
@@ -929,7 +1383,14 @@
         "I always go to sleep when I watch television.",
         "I try to go to sleep when I am watching television."
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "I am always going to sleep when I am watching television.",
+        "I always went to sleep when I watch television.",
+        "I often go to sleep when I am watching  television.",
+        "I always go to sleep when I watch television.",
+        "I try to go to sleep when I am watching television."
+      ]
     },
     {
       "id": "q_67",
@@ -943,7 +1404,14 @@
         "Don’t you angry with me for my being late.",
         "Not angry to me for my being late."
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "Not be angry with me for my being early.",
+        "Don’t be angry with me for my being late.",
+        "Don’t be hungry with me for my being late.",
+        "Don’t you angry with me for my being late.",
+        "Not angry to me for my being late."
+      ]
     },
     {
       "id": "q_68",
@@ -957,7 +1425,14 @@
         "Can you get me a newspaper when you will go out?",
         "Must you get me a newspaper when you go out?"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "Can you got me a newspaper when you go out?",
+        "Get me a newspaper when you go out?",
+        "Can you get me a newspaper when you go out?",
+        "Can you get me a newspaper when you will go out?",
+        "Must you get me a newspaper when you go out?"
+      ]
     },
     {
       "id": "q_69",
@@ -971,7 +1446,14 @@
         "He read the letter and then puts it back into the envelope.",
         "He read the letter and then put it back into the envelope."
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "He read the letter and then took it out of  the envelope.",
+        "He reads the letter and then puts it back into the envelope.",
+        "He read the letters and then put them back into the envelope.",
+        "He read the letter and then puts it back into the envelope.",
+        "He read the letter and then put it back into the envelope."
+      ]
     },
     {
       "id": "q_70",
@@ -985,7 +1467,14 @@
         "Somebody were trying to break into the shop so I called the police.",
         "Nobody was trying to break into the shop so I called the police."
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "Somebody was trying to break into the shop so I called the police.",
+        "Anybody was trying to break into the shop so I called the police.",
+        "Somebody was trying to break into the shop so I called a police.",
+        "Somebody were trying to break into the shop so I called the police.",
+        "Nobody was trying to break into the shop so I called the police."
+      ]
     },
     {
       "id": "q_71",
@@ -999,7 +1488,14 @@
         "That woman with the red umbrella is waiting to see you since 8 o’clock.",
         "That woman with the red umbrella has been waiting to see you for  8 o’clock."
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "That woman with the red umbrella have been waiting to see you since 8 o’clock.",
+        "This woman with the red umbrella has been waiting to see you since 8 o’clock.",
+        "That woman with the red umbrella has been waiting to see you since 8 o’clock.",
+        "That woman with the red umbrella is waiting to see you since 8 o’clock.",
+        "That woman with the red umbrella has been waiting to see you for  8 o’clock."
+      ]
     },
     {
       "id": "q_72",
@@ -1013,7 +1509,14 @@
         "Your mother speaks me that you don’t like reading books.",
         "Your mother tells me that you don’t like reading books."
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "Your mother tells me that she doesn’t like reading books.",
+        "Your mother talks me that you don’t like reading books.",
+        "Your mother says me that you don’t like reading books.",
+        "Your mother speaks me that you don’t like reading books.",
+        "Your mother tells me that you don’t like reading books."
+      ]
     },
     {
       "id": "q_73",
@@ -1027,7 +1530,14 @@
         "Whenever we visited them, they were playing cheese.",
         "Whenever we visited them, they were playing chess."
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "Whenever we visited them, they are playing chess.",
+        "Whenever we visited they, they were playing chess.",
+        "Every time we visited them, they was playing chess.",
+        "Whenever we visited them, they were playing cheese.",
+        "Whenever we visited them, they were playing chess."
+      ]
     },
     {
       "id": "q_74",
@@ -1041,7 +1551,14 @@
         "There was many money on the table.",
         "There are a lot of money on the table."
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "There were a lot of money on the table.",
+        "There is much money on the table.",
+        "There was a lot of money on the table.",
+        "There was many money on the table.",
+        "There are a lot of money on the table."
+      ]
     },
     {
       "id": "q_75",
@@ -1055,7 +1572,14 @@
         "You has to follow him wherever he goes.",
         "You mustn’t follow him wherever he goes."
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "You must follow him wherever he goes.",
+        "You can follow him wherever he goes.",
+        "You must follow him wherever he went.",
+        "You has to follow him wherever he goes.",
+        "You mustn’t follow him wherever he goes."
+      ]
     },
     {
       "id": "q_76",
@@ -1069,7 +1593,14 @@
         "If he knew the address, he would give it to you.",
         "If he knows the address, he will give it to you."
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "If he’s known the address  he will give it to you.",
+        "If he will know the address, he will give it to you.",
+        "If he know the address, he will give it to you.",
+        "If he knew the address, he would give it to you.",
+        "If he knows the address, he will give it to you."
+      ]
     },
     {
       "id": "q_77",
@@ -1083,7 +1614,14 @@
         "You must give the book with the red cover to the teacher!",
         "Give the book with the red cover to the teacher!"
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "Don’t give the book with the red cover to the teacher!",
+        "Take the book with the red cover to the teacher!",
+        "To give the book with the red cover to the teacher!",
+        "You must give the book with the red cover to the teacher!",
+        "Give the book with the red cover to the teacher!"
+      ]
     },
     {
       "id": "q_78",
@@ -1097,7 +1635,14 @@
         "The book whom he wants is in the library.",
         "The book is in the library."
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "The book which he want is in the library.",
+        "The book which he wants is in the library.",
+        "A book which he wants is in the library.",
+        "The book whom he wants is in the library.",
+        "The book is in the library."
+      ]
     },
     {
       "id": "q_79",
@@ -1111,7 +1656,14 @@
         "Most people hope to give their children a good education.",
         "Some people hope to give their children a good education."
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "Most people hoped to give our children a good education.",
+        "Most people hopes to give their children a good education.",
+        "More people hopes to give their children a good education.",
+        "Most people hope to give their children a good education.",
+        "Some people hope to give their children a good education."
+      ]
     },
     {
       "id": "q_80",
@@ -1125,7 +1677,14 @@
         "Neither animals nor people were able to survive.",
         "Neither animals or people was able to survive."
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "Either animals nor people were able to survive.",
+        "Neither animals or people were able to survive.",
+        "Either animals or people were able to survive.",
+        "Neither animals nor people were able to survive.",
+        "Neither animals or people was able to survive."
+      ]
     },
     {
       "id": "q_81",
@@ -1139,7 +1698,14 @@
         "wrecked",
         "protected"
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "inhabited",
+        "destroyed",
+        "ruined",
+        "wrecked",
+        "protected"
+      ]
     },
     {
       "id": "q_82",
@@ -1153,7 +1719,14 @@
         "1, 2",
         "1, 3"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "3, 4",
+        "2, 4",
+        "1, 4",
+        "1, 2",
+        "1, 3"
+      ]
     },
     {
       "id": "q_83",
@@ -1167,7 +1740,14 @@
         "3, 1, 4, 2, 5",
         "1, 3, 5, 4, 2"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "1, 3, 5, 2, 4",
+        "1, 3, 4, 5, 2",
+        "3, 1, 2, 5, 4",
+        "3, 1, 4, 2, 5",
+        "1, 3, 5, 4, 2"
+      ]
     },
     {
       "id": "q_84",
@@ -1179,12 +1759,16 @@
         "1 – b; 2 – a; 3 – c",
         "1 – c; 2 – a; 3 – b",
         "1 – b; 2 – c; 3 – a",
-        "1 – a; 2 – c; 3 – b",
-        "",
-        "",
-        ""
+        "1 – a; 2 – c; 3 – b"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "1 – a; 2 – b; 3 – c",
+        "1 – b; 2 – a; 3 – c",
+        "1 – c; 2 – a; 3 – b",
+        "1 – b; 2 – c; 3 – a",
+        "1 – a; 2 – c; 3 – b"
+      ]
     },
     {
       "id": "q_85",
@@ -1198,7 +1782,14 @@
         "1, 2",
         "1, 3"
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "2, 3",
+        "3, 4",
+        "1, 4",
+        "1, 2",
+        "1, 3"
+      ]
     },
     {
       "id": "q_86",
@@ -1212,7 +1803,14 @@
         "1, 3, 4",
         "2, 3, 4"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "1, 2",
+        "2, 3",
+        "2, 4",
+        "1, 3, 4",
+        "2, 3, 4"
+      ]
     },
     {
       "id": "q_87",
@@ -1226,7 +1824,14 @@
         "3, 5, 1, 2, 4",
         "3, 1, 2, 4, 5"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "3, 5, 4, 1, 2",
+        "5, 3, 4, 1, 2",
+        "2, 4, 1, 5, 3",
+        "3, 5, 1, 2, 4",
+        "3, 1, 2, 4, 5"
+      ]
     },
     {
       "id": "q_88",
@@ -1240,7 +1845,14 @@
         "1, 6, 2, 3, 5, 4",
         "4, 5, 3, 2, 6, 1"
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "3, 1, 4, 6, 5, 2",
+        "4, 3, 2, 1, 5, 6",
+        "1, 2, 4, 6, 3, 5",
+        "1, 6, 2, 3, 5, 4",
+        "4, 5, 3, 2, 6, 1"
+      ]
     },
     {
       "id": "q_89",
@@ -1254,7 +1866,14 @@
         "to contain",
         "to realize"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "to research",
+        "to increase",
+        "to declare",
+        "to contain",
+        "to realize"
+      ]
     },
     {
       "id": "q_90",
@@ -1268,7 +1887,14 @@
         "The workers will build the houses after the companies sign the contract.",
         "The companies will begin to sign the contract when the workers build the houses."
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "As soon as the workers sign the agreement, the companies will begin to build the houses.",
+        "As soon as the companies sign the contract, the workers will begin to build the houses.",
+        "The companies will build the houses when the workers begin to sign the agreement.",
+        "The workers will build the houses after the companies sign the contract.",
+        "The companies will begin to sign the contract when the workers build the houses."
+      ]
     },
     {
       "id": "q_91",
@@ -1282,7 +1908,14 @@
         "He told me that I was going to give him that book.",
         "He told me that he was going to give me the book."
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "He said me that he was going to give me this book.",
+        "He told to me that he was going to give me that book.",
+        "He asked me that he was going to give me that book.",
+        "He told me that I was going to give him that book.",
+        "He told me that he was going to give me the book."
+      ]
     },
     {
       "id": "q_92",
@@ -1296,7 +1929,14 @@
         "The examination was such hard that no one could pass.",
         "The examination wasn’t hard, so everybody could pass."
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "The examination was so easy that everybody could pass.",
+        "The examination were so hard that no could pass.",
+        "The examination was so hard that no one could pass.",
+        "The examination was such hard that no one could pass.",
+        "The examination wasn’t hard, so everybody could pass."
+      ]
     },
     {
       "id": "q_93",
@@ -1310,7 +1950,14 @@
         "When I wake up yesterday morning, the sun is shining and everything looked so beautiful.",
         "When I was woken up yesterday morning, the sun was shine and everything looked so beautiful."
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "When I woke up yesterday morning, the sun was shining and everything looked so beautiful.",
+        "When I waked up yesterday morning, the sun is shining and everything is looking so beautiful.",
+        "When I woken up yesterday morning, the sun was shining and everything looked so beautiful.",
+        "When I wake up yesterday morning, the sun is shining and everything looked so beautiful.",
+        "When I was woken up yesterday morning, the sun was shine and everything looked so beautiful."
+      ]
     },
     {
       "id": "q_94",
@@ -1324,7 +1971,14 @@
         "Do you know what I see when I look in the mirror?",
         "Do you know when I look in the mirror what did I see?"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "Do you know what do I see when I look in the mirror?",
+        "Do you know which I saw when I look in the mirror?",
+        "Do you know that I see when I look in the mirror?",
+        "Do you know what I see when I look in the mirror?",
+        "Do you know when I look in the mirror what did I see?"
+      ]
     },
     {
       "id": "q_95",
@@ -1338,7 +1992,14 @@
         "The commonest name in the world is Mohammad.",
         "Mohammad is the more common name than other names in the world."
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "Most common name in the world is Mohammad.",
+        "The more common name in the world is Mohammad.",
+        "The most common name in the world is Mohammad.",
+        "The commonest name in the world is Mohammad.",
+        "Mohammad is the more common name than other names in the world."
+      ]
     },
     {
       "id": "q_96",
@@ -1352,7 +2013,14 @@
         "Ice is not so hard as concrete.",
         "Ice has the same hardness as concrete."
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "Ice is  harder as concrete.",
+        "Ice has the same hard as concrete.",
+        "Ice is hardly the same as concrete.",
+        "Ice is not so hard as concrete.",
+        "Ice has the same hardness as concrete."
+      ]
     },
     {
       "id": "q_97",
@@ -1366,7 +2034,14 @@
         "Metric system is never used by anybody nowadays.",
         "Metric system are used by population all over the world."
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "Over 90% of the world’s population now make the metric system.",
+        "Over 90% of the world’s population now use the metric system.",
+        "Over 90% of the world’s population have no idea about  the metric system.",
+        "Metric system is never used by anybody nowadays.",
+        "Metric system are used by population all over the world."
+      ]
     },
     {
       "id": "q_98",
@@ -1380,7 +2055,14 @@
         "John likes Swiss cheese besides other cheese.",
         "According to John, there is no better cheese than Swiss cheese."
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "John thinks Swiss cheese is as good as other cheese.",
+        "John likes all cheese except Swiss cheese.",
+        "John never liked cheese at all.",
+        "John likes Swiss cheese besides other cheese.",
+        "According to John, there is no better cheese than Swiss cheese."
+      ]
     },
     {
       "id": "q_99",
@@ -1394,7 +2076,14 @@
         "My father likes nothing but hot days.",
         "My father thinks everything is better than fishing on a hot summer day."
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "My father likes hot summer days.",
+        "My father likes everything except fishing.",
+        "My father likes nothing better than fishing on a hot summer days.",
+        "My father likes nothing but hot days.",
+        "My father thinks everything is better than fishing on a hot summer day."
+      ]
     },
     {
       "id": "q_100",
@@ -1408,7 +2097,14 @@
         "He was put his whole soul and all his strength into this work.",
         "He has put his whole soul and all his strength into this work."
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "He had  put his  soul or  strength into this work.",
+        "He will put his whole soul and all his strength into this work.",
+        "He puts his whole soul and all his strength into this work.",
+        "He was put his whole soul and all his strength into this work.",
+        "He has put his whole soul and all his strength into this work."
+      ]
     },
     {
       "id": "q_101",
@@ -1422,7 +2118,14 @@
         "because she finished the school unsuccessfully",
         "because she hadn’t made progress in her lessons"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "because she couldn’t answer all the questions",
+        "as she had lost all the games",
+        "because she had won the last game",
+        "because she finished the school unsuccessfully",
+        "because she hadn’t made progress in her lessons"
+      ]
     },
     {
       "id": "q_102",
@@ -1436,7 +2139,14 @@
         "he hardly drank anything",
         "he drank a few glasses of water"
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "he didn’t drink any water",
+        "he wanted to drink nothing",
+        "he refused to drink water",
+        "he hardly drank anything",
+        "he drank a few glasses of water"
+      ]
     },
     {
       "id": "q_103",
@@ -1450,7 +2160,14 @@
         "3,4",
         "2,4"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "2,5",
+        "1,5",
+        "1,3",
+        "3,4",
+        "2,4"
+      ]
     },
     {
       "id": "q_104",
@@ -1464,7 +2181,14 @@
         "she scolded him",
         "she didn’t praise him"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "she decided to punish him",
+        "she got angry with him",
+        "she decided to thank his teachers",
+        "she scolded him",
+        "she didn’t praise him"
+      ]
     },
     {
       "id": "q_105",
@@ -1478,7 +2202,14 @@
         "to talk with your mouth full",
         "to arrive in time for an appointment"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "to keep promises",
+        "to be grateful to those who help you",
+        "to be devoted to your friends",
+        "to talk with your mouth full",
+        "to arrive in time for an appointment"
+      ]
     },
     {
       "id": "q_106",
@@ -1492,7 +2223,14 @@
         "firework, accomplishment, subculture",
         "painkiller, opportunity, housekeeper"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "lawsuit, shipbuilding, haircut",
+        "surveillance, wrestler, sunset",
+        "leadership, footprint, boredom",
+        "firework, accomplishment, subculture",
+        "painkiller, opportunity, housekeeper"
+      ]
     },
     {
       "id": "q_107",
@@ -1506,7 +2244,14 @@
         "1, 3, 5",
         "2, 4, 5"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "1, 2",
+        "2, 3",
+        "1, 4",
+        "1, 3, 5",
+        "2, 4, 5"
+      ]
     },
     {
       "id": "q_108",
@@ -1520,7 +2265,14 @@
         "The, the, the",
         "-, the, -"
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "The, -, -",
+        "The, -, the",
+        "An, the, the",
+        "The, the, the",
+        "-, the, -"
+      ]
     },
     {
       "id": "q_109",
@@ -1534,7 +2286,14 @@
         "everyone, that",
         "everyone, these"
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "nobody, this",
+        "all, other",
+        "all, these",
+        "everyone, that",
+        "everyone, these"
+      ]
     },
     {
       "id": "q_110",
@@ -1548,7 +2307,14 @@
         "about, for",
         "-, with"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "with, without",
+        "about, to",
+        "with, to",
+        "about, for",
+        "-, with"
+      ]
     },
     {
       "id": "q_111",
@@ -1562,7 +2328,14 @@
         "1, 5",
         "1, 3"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "1, 4",
+        "1, 2, 4",
+        "2, 3, 5",
+        "1, 5",
+        "1, 3"
+      ]
     },
     {
       "id": "q_112",
@@ -1576,7 +2349,14 @@
         "2, 3",
         "2, 4"
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "3, 4",
+        "1, 4",
+        "1, 3",
+        "2, 3",
+        "2, 4"
+      ]
     },
     {
       "id": "q_113",
@@ -1590,7 +2370,14 @@
         "2, 4, 5",
         "1, 3, 4"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "2, 5",
+        "2, 3",
+        "1, 3",
+        "2, 4, 5",
+        "1, 3, 4"
+      ]
     },
     {
       "id": "q_114",
@@ -1604,7 +2391,14 @@
         "2, 4",
         "3, 4"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "1, 2, 5",
+        "2, 3, 4",
+        "1, 3, 5",
+        "2, 4",
+        "3, 4"
+      ]
     },
     {
       "id": "q_115",
@@ -1618,7 +2412,14 @@
         "2, 4",
         "2, 3"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "1, 2",
+        "3, 4",
+        "1, 3",
+        "2, 4",
+        "2, 3"
+      ]
     },
     {
       "id": "q_116",
@@ -1632,7 +2433,14 @@
         "to invite",
         "to refuse"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "to offer",
+        "to apologize",
+        "to thank",
+        "to invite",
+        "to refuse"
+      ]
     },
     {
       "id": "q_117",
@@ -1646,7 +2454,14 @@
         "Yes, it doesn’t look like rain",
         "No, the sky is quite cloudless"
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "No, the sky is getting darker",
+        "Yes , there are hardly any clouds in the sky.",
+        "No, the sky is full of clouds",
+        "Yes, it doesn’t look like rain",
+        "No, the sky is quite cloudless"
+      ]
     },
     {
       "id": "q_118",
@@ -1660,7 +2475,14 @@
         "2,3,4",
         "2,4"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "1,2,4",
+        "1,3,4",
+        "1,4",
+        "2,3,4",
+        "2,4"
+      ]
     },
     {
       "id": "q_119",
@@ -1674,7 +2496,14 @@
         "1,2,4",
         "3,4"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "2,3,4",
+        "2,3",
+        "1,3",
+        "1,2,4",
+        "3,4"
+      ]
     },
     {
       "id": "q_120",
@@ -1688,7 +2517,14 @@
         "1,4",
         "1,3"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "3,4",
+        "1,2",
+        "2,4",
+        "1,4",
+        "1,3"
+      ]
     },
     {
       "id": "q_121",
@@ -1702,7 +2538,14 @@
         "1,4",
         "1,2"
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "1,3",
+        "2,3",
+        "2,4",
+        "1,4",
+        "1,2"
+      ]
     },
     {
       "id": "q_122",
@@ -1716,7 +2559,14 @@
         "1,2",
         "2,4"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "1,3",
+        "2,3",
+        "1,4",
+        "1,2",
+        "2,4"
+      ]
     },
     {
       "id": "q_123",
@@ -1730,7 +2580,14 @@
         "2,4",
         "3,4"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "2,3",
+        "1,3",
+        "1,4",
+        "2,4",
+        "3,4"
+      ]
     },
     {
       "id": "q_124",
@@ -1744,7 +2601,14 @@
         "1,3",
         "2,3"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "1,2",
+        "2,4",
+        "3,4",
+        "1,3",
+        "2,3"
+      ]
     },
     {
       "id": "q_125",
@@ -1758,7 +2622,14 @@
         "brave",
         "honest"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "fearless",
+        "patriotic",
+        "fearful",
+        "brave",
+        "honest"
+      ]
     },
     {
       "id": "q_126",
@@ -1772,7 +2643,14 @@
         "middle-aged, grown-up, young",
         "little, attractive, healthy"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "young, middle-aged, amusing",
+        "old, grown-up, polite",
+        "brave, old, alike",
+        "middle-aged, grown-up, young",
+        "little, attractive, healthy"
+      ]
     },
     {
       "id": "q_127",
@@ -1786,7 +2664,14 @@
         "were",
         "hasn’t been"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "has been",
+        "is",
+        "was",
+        "were",
+        "hasn’t been"
+      ]
     },
     {
       "id": "q_128",
@@ -1800,7 +2685,14 @@
         "How do you do?",
         "Very well."
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "Fine, thank you.",
+        "It’s very kind of you.",
+        "Well, not so bad.",
+        "How do you do?",
+        "Very well."
+      ]
     },
     {
       "id": "q_129",
@@ -1814,7 +2706,14 @@
         "she has no difficulty speaking the language.",
         "her knowledge of English is perfect."
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "she has had enough speech practice.",
+        "her vocabulary is not rich enough.",
+        "it is the language she knows best.",
+        "she has no difficulty speaking the language.",
+        "her knowledge of English is perfect."
+      ]
     },
     {
       "id": "q_130",
@@ -1828,7 +2727,14 @@
         "1,2",
         "3,4"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "1,3",
+        "2,3",
+        "2,4",
+        "1,2",
+        "3,4"
+      ]
     },
     {
       "id": "q_131",
@@ -1842,7 +2748,14 @@
         "narrow, a wide ones",
         "tight, a bigger pair"
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "tight, a smaller pairs",
+        "loose,another ones",
+        "close,a larger ones",
+        "narrow, a wide ones",
+        "tight, a bigger pair"
+      ]
     },
     {
       "id": "q_132",
@@ -1856,7 +2769,14 @@
         "a splendid",
         "a noble"
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "an amazing",
+        "a wonderful",
+        "an attractive",
+        "a splendid",
+        "a noble"
+      ]
     },
     {
       "id": "q_133",
@@ -1870,7 +2790,14 @@
         "I am sad.",
         "Very bad."
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "It’s very kind of you.",
+        "Fine, thank you.",
+        "How do you do?",
+        "I am sad.",
+        "Very bad."
+      ]
     },
     {
       "id": "q_134",
@@ -1884,7 +2811,14 @@
         "kind, funny, selfish",
         "gentle, serious, unjust"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "helpful, close, devoted",
+        "cruel, polite, angry",
+        "rude, strict, nervous",
+        "kind, funny, selfish",
+        "gentle, serious, unjust"
+      ]
     },
     {
       "id": "q_135",
@@ -1898,7 +2832,14 @@
         "cap",
         "duster"
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "tie",
+        "rubber",
+        "towel",
+        "cap",
+        "duster"
+      ]
     },
     {
       "id": "q_136",
@@ -1910,10 +2851,16 @@
         "noble, impolite",
         "cowardly,difficult",
         "brave, dangerous",
-        "wise, stupid",
-        ""
+        "wise, stupid"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "kind, cruel",
+        "noble, impolite",
+        "cowardly,difficult",
+        "brave, dangerous",
+        "wise, stupid"
+      ]
     },
     {
       "id": "q_137",
@@ -1927,7 +2874,14 @@
         "work hard",
         "do their best"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "waste their time.",
+        "not be tired of learning",
+        "be diligent",
+        "work hard",
+        "do their best"
+      ]
     },
     {
       "id": "q_138",
@@ -1941,7 +2895,14 @@
         "luckily",
         "hopeless"
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "unlucky",
+        "lucky",
+        "unhappy",
+        "luckily",
+        "hopeless"
+      ]
     },
     {
       "id": "q_139",
@@ -1955,7 +2916,14 @@
         "he never does what he promises",
         "he never shows courage"
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "I cannot trust him",
+        "he is never afraid to say what he feels",
+        "I never try to be fair to him",
+        "he never does what he promises",
+        "he never shows courage"
+      ]
     },
     {
       "id": "q_140",
@@ -1969,7 +2937,14 @@
         "educated, honest, tidy",
         "wise, careless, shy"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "greedy, serious, polite",
+        "lazy, gentle, pleasant",
+        "noble, attractive, stupid",
+        "educated, honest, tidy",
+        "wise, careless, shy"
+      ]
     },
     {
       "id": "q_141",
@@ -1983,7 +2958,14 @@
         "Awful!",
         "Not at all!"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "Excellent!",
+        "What a shame!",
+        "What a pity!",
+        "Awful!",
+        "Not at all!"
+      ]
     },
     {
       "id": "q_142",
@@ -1997,7 +2979,14 @@
         "Little",
         "Many"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "optionsHtml": [
+        "Few",
+        "Much",
+        "A lot",
+        "Little",
+        "Many"
+      ]
     },
     {
       "id": "q_143",
@@ -2011,7 +3000,14 @@
         "1,3",
         "1,4"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "1,2",
+        "2,3",
+        "3,4",
+        "1,3",
+        "1,4"
+      ]
     },
     {
       "id": "q_144",
@@ -2025,7 +3021,14 @@
         "1",
         "5"
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "4",
+        "2",
+        "3",
+        "1",
+        "5"
+      ]
     },
     {
       "id": "q_145",
@@ -2039,7 +3042,14 @@
         "-",
         "1"
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "optionsHtml": [
+        "4",
+        "2",
+        "3",
+        "-",
+        "1"
+      ]
     },
     {
       "id": "q_146",
@@ -2053,7 +3063,14 @@
         "Why",
         "Who"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "When",
+        "Whose",
+        "What",
+        "Why",
+        "Who"
+      ]
     },
     {
       "id": "q_147",
@@ -2067,7 +3084,14 @@
         "Convenient",
         "Splendid"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "optionsHtml": [
+        "Marvelous",
+        "Suitable",
+        "Uncomfortable",
+        "Convenient",
+        "Splendid"
+      ]
     },
     {
       "id": "q_148",
@@ -2081,7 +3105,14 @@
         "Rude and cruel",
         "Honest and patient"
       ],
-      "correctIndex": 4
+      "correctIndex": 4,
+      "optionsHtml": [
+        "Dishonest and impatient",
+        "Irresponsible and lazy",
+        "Unkind and impolite",
+        "Rude and cruel",
+        "Honest and patient"
+      ]
     },
     {
       "id": "q_149",
@@ -2095,7 +3126,14 @@
         "Laziness",
         "Carelessness"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "Hospitality",
+        "Dishonesty",
+        "Rudeness",
+        "Laziness",
+        "Carelessness"
+      ]
     },
     {
       "id": "q_150",
@@ -2109,9 +3147,16 @@
         "2, 3",
         "1, 4"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "optionsHtml": [
+        "1, 2",
+        "2, 4",
+        "1, 3",
+        "2, 3",
+        "1, 4"
+      ]
     }
   ],
-  "createdAt": "2026-12-11T15:39:30.292Z",
-  "updatedAt": "2026-12-11T15:39:30.292Z"
+  "createdAt": "2026-12-11T16:58:28.476Z",
+  "updatedAt": "2026-12-11T16:58:28.476Z"
 }
