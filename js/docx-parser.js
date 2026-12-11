@@ -1,10 +1,11 @@
 /**
- * Полноценный клиентский парсер .docx документов:
+ * Полноценный клиентский парсер .docx документов (v2):
  * - Распаковка ZIP в браузере (через встроенный DecompressionStream или JSZip)
- * - Извлечение форматирования (жирный шрифт, шрифт Aptos, чёрный цвет, стили и списки Word)
- * - Извлечение встроенных изображений из word/media/*
- * - Парсинг закрытых тестов (А-вариант и Перемешанный вариант с жирным Aptos)
- * - Парсинг открытых экзаменов (по билетам и общим списком вопросов с эталонными ответами и картинками)
+ * - Строгое распознавание закрытых тестов: нумерация вопросов 1., 2., 3... и варианты исключительно A, B, C, D, E
+ *   (без чувствительности к регистру, без пустых «висячих» 6-7 вариантов и без путаницы с 1), 2))
+ * - Извлечение форматирования (жирный, подчёркнутый, курсив, верхний/нижний индекс, чёрный жирный Aptos)
+ * - Конвертация математических формул Word Equation (<m:oMath>: интегралы, суммы, дроби, степени, корни, пределы, матрицы)
+ * - Сохранение точного порядка инлайн-картинок («термин — картинка, термин — картинка») в открытых ответах и вопросах
  */
 
 (function (global) {
@@ -44,7 +45,6 @@
     const view = new DataView(arrayBuffer);
     const decoder = new TextDecoder("utf-8");
 
-    // Ищем End of Central Directory (0x06054b50)
     let eocdOffset = -1;
     const minSearch = Math.max(0, bytes.length - 65557);
     for (let i = bytes.length - 22; i >= minSearch; i--) {
@@ -79,8 +79,8 @@
       ptr += 46 + fileNameLen + extraLen + commentLen;
 
       if (fileName.endsWith("/")) continue;
-
       if (view.getUint32(localHeaderOffset, true) !== 0x04034b50) continue;
+
       const localNameLen = view.getUint16(localHeaderOffset + 26, true);
       const localExtraLen = view.getUint16(localHeaderOffset + 28, true);
       const dataStart = localHeaderOffset + 30 + localNameLen + localExtraLen;
@@ -131,7 +131,16 @@
     return await readZipEntriesNative(arrayBuffer);
   }
 
-  // ==================== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ XML И КАРТИНОК ====================
+  // ==================== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ XML, HTML И КАРТИНОК ====================
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
   function uint8ToBase64(uint8) {
     let binary = "";
@@ -161,15 +170,14 @@
     if (typeof document === "undefined" || typeof Image === "undefined") {
       return dataUrl;
     }
-    // Не трогаем SVG и совсем маленькие изображения (< 180 KB)
-    if (mimeType === "image/svg+xml" || (dataUrl.length < 240000 && mimeType !== "image/bmp")) {
+    if (mimeType === "image/svg+xml" || (dataUrl.length < 220000 && mimeType !== "image/bmp")) {
       return dataUrl;
     }
     return new Promise((resolve) => {
       const img = new Image();
       img.onload = () => {
         try {
-          const maxDim = 1280;
+          const maxDim = 1200;
           let { width, height } = img;
           if (width > maxDim || height > maxDim) {
             const ratio = Math.min(maxDim / width, maxDim / height);
@@ -203,7 +211,12 @@
     if (!el || !el.attributes) return null;
     for (let i = 0; i < el.attributes.length; i++) {
       const attr = el.attributes[i];
-      if (attr.localName === localName || attr.name === localName || attr.name === `w:${localName}`) {
+      if (
+        attr.localName === localName ||
+        attr.name === localName ||
+        attr.name === `w:${localName}` ||
+        attr.name === `m:${localName}`
+      ) {
         return attr.value;
       }
     }
@@ -217,6 +230,16 @@
       if (n.nodeType === 1 && n.localName === localName) return n;
     }
     return null;
+  }
+
+  function findChildren(parent, localName) {
+    const out = [];
+    if (!parent || !parent.childNodes) return out;
+    for (let i = 0; i < parent.childNodes.length; i++) {
+      const n = parent.childNodes[i];
+      if (n.nodeType === 1 && n.localName === localName) out.push(n);
+    }
+    return out;
   }
 
   function findDescendants(root, localName, out = []) {
@@ -239,11 +262,16 @@
     return norm !== "0" && norm !== "false" && norm !== "off" && norm !== "none";
   }
 
+  function parseUnderlineProp(uEl) {
+    if (!uEl) return false;
+    const val = (getAttr(uEl, "val") || "single").toLowerCase();
+    return val !== "none" && val !== "0" && val !== "false";
+  }
+
   function isBlackColor(colorVal) {
     if (!colorVal) return true;
     const c = colorVal.trim().toLowerCase().replace(/^#/, "");
     if (c === "auto" || c === "000000" || c === "000") return true;
-    // Допускаем очень тёмные оттенки чёрного/серого из тем Word (например, 0d0d0d, 111111, 222222, 262626)
     if (/^[0-9a-f]{6}$/.test(c)) {
       const r = parseInt(c.slice(0, 2), 16);
       const g = parseInt(c.slice(2, 4), 16);
@@ -258,7 +286,191 @@
     return f.includes("aptos");
   }
 
-  // ==================== ЧТЕНИЕ СТИЛЕЙ, ТЕМЫ, СПИСКОВ И СВЯЗЕЙ DOCX ====================
+  // ==================== КОНВЕРТЕР МАТЕМАТИЧЕСКИХ ФОРМУЛ WORD (OMML -> HTML + TEXT) ====================
+
+  function convertOmmlNode(node) {
+    if (!node) return { text: "", html: "" };
+    if (node.nodeType === 3) {
+      const t = node.nodeValue || "";
+      return { text: t, html: escapeHtml(t) };
+    }
+    if (node.nodeType !== 1) return { text: "", html: "" };
+
+    const tag = node.localName;
+
+    const convertChildren = (parent, skipProps = true) => {
+      let tOut = "";
+      let hOut = "";
+      if (!parent || !parent.childNodes) return { text: "", html: "" };
+      for (let i = 0; i < parent.childNodes.length; i++) {
+        const ch = parent.childNodes[i];
+        if (ch.nodeType === 1 && skipProps && ch.localName.endsWith("Pr")) continue;
+        const res = convertOmmlNode(ch);
+        tOut += res.text;
+        hOut += res.html;
+      }
+      return { text: tOut, html: hOut };
+    };
+
+    if (tag === "t") {
+      const txt = node.textContent || "";
+      return { text: txt, html: escapeHtml(txt) };
+    }
+
+    if (tag === "f") {
+      // Дробь <m:f><m:num>...</m:num><m:den>...</m:den></m:f>
+      const num = convertChildren(findChild(node, "num"));
+      const den = convertChildren(findChild(node, "den"));
+      return {
+        text: `(${num.text})/(${den.text})`,
+        html: `<span class="math-frac"><span class="math-frac-num">${num.html}</span><span class="math-frac-den">${den.html}</span></span>`
+      };
+    }
+
+    if (tag === "sSup") {
+      const base = convertChildren(findChild(node, "e"));
+      const sup = convertChildren(findChild(node, "sup"));
+      return {
+        text: `${base.text}^(${sup.text})`,
+        html: `${base.html}<sup>${sup.html}</sup>`
+      };
+    }
+
+    if (tag === "sSub") {
+      const base = convertChildren(findChild(node, "e"));
+      const sub = convertChildren(findChild(node, "sub"));
+      return {
+        text: `${base.text}_(${sub.text})`,
+        html: `${base.html}<sub>${sub.html}</sub>`
+      };
+    }
+
+    if (tag === "sSubSup") {
+      const base = convertChildren(findChild(node, "e"));
+      const sub = convertChildren(findChild(node, "sub"));
+      const sup = convertChildren(findChild(node, "sup"));
+      return {
+        text: `${base.text}_(${sub.text})^(${sup.text})`,
+        html: `${base.html}<sub>${sub.html}</sub><sup>${sup.html}</sup>`
+      };
+    }
+
+    if (tag === "sPre") {
+      const sub = convertChildren(findChild(node, "sub"));
+      const sup = convertChildren(findChild(node, "sup"));
+      const base = convertChildren(findChild(node, "e"));
+      return {
+        text: `${sub.text ? `_(${sub.text})` : ""}${sup.text ? `^(${sup.text})` : ""}${base.text}`,
+        html: `${sub.html ? `<sub>${sub.html}</sub>` : ""}${sup.html ? `<sup>${sup.html}</sup>` : ""}${base.html}`
+      };
+    }
+
+    if (tag === "rad") {
+      const degEl = findChild(node, "deg");
+      const deg = degEl ? convertChildren(degEl) : { text: "", html: "" };
+      const expr = convertChildren(findChild(node, "e"));
+      return {
+        text: deg.text ? `root(${deg.text}, ${expr.text})` : `√(${expr.text})`,
+        html: `${deg.html ? `<sup>${deg.html}</sup>` : ""}√(${expr.html})`
+      };
+    }
+
+    if (tag === "nary") {
+      // Интеграл, сумма, произведение (по умолчанию в Word символ = ∫)
+      const naryPr = findChild(node, "naryPr");
+      const chrEl = naryPr ? findChild(naryPr, "chr") : null;
+      const sym = (chrEl && getAttr(chrEl, "val")) || "∫";
+      const sub = convertChildren(findChild(node, "sub"));
+      const sup = convertChildren(findChild(node, "sup"));
+      const expr = convertChildren(findChild(node, "e"));
+      const subText = sub.text ? `_(${sub.text})` : "";
+      const supText = sup.text ? `^(${sup.text})` : "";
+      const subHtml = sub.html ? `<sub>${sub.html}</sub>` : "";
+      const supHtml = sup.html ? `<sup>${sup.html}</sup>` : "";
+      return {
+        text: `${sym}${subText}${supText}(${expr.text})`,
+        html: `${escapeHtml(sym)}${subHtml}${supHtml} ${expr.html}`
+      };
+    }
+
+    if (tag === "limLow") {
+      const expr = convertChildren(findChild(node, "e"));
+      const lim = convertChildren(findChild(node, "lim"));
+      return {
+        text: `${expr.text}_(${lim.text})`,
+        html: `${expr.html}<sub>${lim.html}</sub>`
+      };
+    }
+
+    if (tag === "limUpp") {
+      const expr = convertChildren(findChild(node, "e"));
+      const lim = convertChildren(findChild(node, "lim"));
+      return {
+        text: `${expr.text}^(${lim.text})`,
+        html: `${expr.html}<sup>${lim.html}</sup>`
+      };
+    }
+
+    if (tag === "d") {
+      // Скобки, модуль, норма <m:d>
+      const dPr = findChild(node, "dPr");
+      const beg = (dPr && getAttr(findChild(dPr, "begChr"), "val")) ?? "(";
+      const end = (dPr && getAttr(findChild(dPr, "endChr"), "val")) ?? ")";
+      const sep = (dPr && getAttr(findChild(dPr, "sepChr"), "val")) ?? ", ";
+      const elems = findChildren(node, "e").map((e) => convertChildren(e));
+      return {
+        text: `${beg}${elems.map((x) => x.text).join(sep)}${end}`,
+        html: `${escapeHtml(beg)}${elems.map((x) => x.html).join(escapeHtml(sep))}${escapeHtml(end)}`
+      };
+    }
+
+    if (tag === "acc") {
+      // Вектор, крышка, черта сверху <m:acc>
+      const accPr = findChild(node, "accPr");
+      const chr = (accPr && getAttr(findChild(accPr, "chr"), "val")) || "\u20D7";
+      const expr = convertChildren(findChild(node, "e"));
+      return {
+        text: `${expr.text}${chr}`,
+        html: `${expr.html}${escapeHtml(chr)}`
+      };
+    }
+
+    if (tag === "bar") {
+      const expr = convertChildren(findChild(node, "e"));
+      return {
+        text: `${expr.text}\u0305`,
+        html: `<span style="text-decoration:overline;">${expr.html}</span>`
+      };
+    }
+
+    if (tag === "m") {
+      // Матрица
+      const rows = findChildren(node, "mr").map((mr) => {
+        const cells = findChildren(mr, "e").map((c) => convertChildren(c));
+        return {
+          text: cells.map((c) => c.text).join(", "),
+          html: cells.map((c) => c.html).join(" &nbsp; ")
+        };
+      });
+      return {
+        text: `[${rows.map((r) => r.text).join("; ")}]`,
+        html: `[ ${rows.map((r) => r.html).join(" ; ")} ]`
+      };
+    }
+
+    if (tag === "eqArr") {
+      // Система уравнений
+      const eqs = findChildren(node, "e").map((e) => convertChildren(e));
+      return {
+        text: `{ ${eqs.map((e) => e.text).join("; ")} }`,
+        html: `{ ${eqs.map((e) => e.html).join(" ; ")} }`
+      };
+    }
+
+    return convertChildren(node);
+  }
+
+  // ==================== СТИЛИ, ТЕМА, СПИСКИ И ИЗОБРАЖЕНИЯ DOCX ====================
 
   async function extractThemeDefaultFont(archive) {
     const themeXml = await archive.getText("word/theme/theme1.xml");
@@ -303,6 +515,8 @@
 
       const rPr = findChild(st, "rPr");
       const bProp = rPr ? parseBoolProp(findChild(rPr, "b")) : null;
+      const iProp = rPr ? parseBoolProp(findChild(rPr, "i")) : null;
+      const uProp = rPr ? parseUnderlineProp(findChild(rPr, "u")) : false;
       const rFonts = rPr ? findChild(rPr, "rFonts") : null;
       const font = rFonts
         ? getAttr(rFonts, "ascii") || getAttr(rFonts, "hAnsi") || ""
@@ -315,6 +529,8 @@
         styleName,
         basedOn,
         isBold: bProp,
+        isItalic: iProp,
+        isUnderline: uProp,
         font,
         color,
         isHeading: /heading|заголовок/i.test(styleName) || /^Heading\d/i.test(styleId)
@@ -326,16 +542,18 @@
 
   function resolveStyleInfo(styleId, stylesMap, visited = new Set()) {
     if (!styleId || !stylesMap.has(styleId) || visited.has(styleId)) {
-      return { isBold: false, font: "", color: null, isHeading: false };
+      return { isBold: false, isItalic: false, isUnderline: false, font: "", color: null, isHeading: false };
     }
     visited.add(styleId);
     const st = stylesMap.get(styleId);
     const parent = st.basedOn
       ? resolveStyleInfo(st.basedOn, stylesMap, visited)
-      : { isBold: false, font: "", color: null, isHeading: false };
+      : { isBold: false, isItalic: false, isUnderline: false, font: "", color: null, isHeading: false };
 
     return {
       isBold: st.isBold !== null ? st.isBold : parent.isBold,
+      isItalic: st.isItalic !== null ? st.isItalic : parent.isItalic,
+      isUnderline: st.isUnderline || parent.isUnderline,
       font: st.font || parent.font,
       color: st.color || parent.color,
       isHeading: st.isHeading || parent.isHeading
@@ -343,7 +561,6 @@
   }
 
   async function extractNumberingMap(archive) {
-    // Возвращает функцию getListPrefix(numId, ilvl), которая генерирует "1. " или "A) " для авто-списков Word
     const numXml = await archive.getText("word/numbering.xml");
     if (!numXml) return () => null;
 
@@ -379,7 +596,6 @@
       const lvlInfo = levels.get(String(ilvl)) || levels.get("0");
       if (!lvlInfo) return null;
 
-      // Сбрасываем вложенные уровни при увеличении родительского
       const lvlNum = parseInt(ilvl, 10) || 0;
       for (const key of Array.from(counters.keys())) {
         const [kNum, kLvl] = key.split(":");
@@ -399,14 +615,6 @@
       if (fmt === "upperLetter" || fmt === "lowerLetter") {
         const letter = String.fromCharCode(64 + ((current - 1) % 26) + 1);
         return { kind: "letter", index: current, letter, prefix: `${letter}) ` };
-      }
-      if (fmt === "russianUpper" || fmt === "russianLower") {
-        const rus = "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ";
-        const letter = rus[(current - 1) % rus.length] || "А";
-        return { kind: "letter", index: current, letter, prefix: `${letter}) ` };
-      }
-      if (fmt === "bullet") {
-        return { kind: "bullet", index: current, prefix: "• " };
       }
       return null;
     };
@@ -457,7 +665,52 @@
     return relsMap;
   }
 
-  // ==================== ИЗВЛЕЧЕНИЕ СТРОК ДОКУМЕНТА С МЕТАДАННЫМИ ====================
+  // ==================== ИЗВЛЕЧЕНИЕ СТРОК ДОКУМЕНТА С RICH HTML И СЕГМЕНТАМИ ====================
+
+  function formatSegmentHtml(seg) {
+    if (seg.isImage && seg.imageSrc) {
+      return `<img src="${seg.imageSrc}" class="inline-rich-img js-zoomable-img" alt="Изображение" />`;
+    }
+    if (seg.rawHtml) {
+      return seg.rawHtml;
+    }
+    let h = escapeHtml(seg.text || "");
+    if (!h) return "";
+    if (seg.vertAlign === "superscript") h = `<sup>${h}</sup>`;
+    else if (seg.vertAlign === "subscript") h = `<sub>${h}</sub>`;
+    if (seg.isUnderline) h = `<u>${h}</u>`;
+    if (seg.isItalic) h = `<i>${h}</i>`;
+    if (seg.isBold) h = `<b>${h}</b>`;
+    return h;
+  }
+
+  function segmentsToRichHtml(segments, skipPrefixChars = 0) {
+    let out = "";
+    let seenChars = 0;
+    for (const seg of segments) {
+      if (seg.isImage) {
+        out += formatSegmentHtml(seg);
+        continue;
+      }
+      if (seg.rawHtml) {
+        if (seenChars >= skipPrefixChars) {
+          out += seg.rawHtml;
+        }
+        seenChars += (seg.text || "").length;
+        continue;
+      }
+      const txt = seg.text || "";
+      if (seenChars + txt.length <= skipPrefixChars) {
+        seenChars += txt.length;
+        continue;
+      }
+      const sliceFrom = Math.max(0, skipPrefixChars - seenChars);
+      seenChars += txt.length;
+      const subSeg = sliceFrom > 0 ? { ...seg, text: txt.slice(sliceFrom) } : seg;
+      out += formatSegmentHtml(subSeg);
+    }
+    return out.trim();
+  }
 
   async function extractDocumentLines(arrayBuffer) {
     const archive = await openDocxArchive(arrayBuffer);
@@ -483,28 +736,40 @@
       const pStyleId = pPr ? getAttr(findChild(pPr, "pStyle"), "val") : null;
       const pStyleInfo = resolveStyleInfo(pStyleId, styles);
 
-      // Проверяем нумерованный список Word (<w:numPr>)
-      let listMarker = null;
-      const numPr = pPr ? findChild(pPr, "numPr") : null;
-      if (numPr) {
-        const numId = getAttr(findChild(numPr, "numId"), "val");
-        const ilvl = getAttr(findChild(numPr, "ilvl"), "val") || "0";
-        if (numId && numId !== "0") {
-          listMarker = nextListMarker(numId, ilvl);
-        }
-      }
-
-      // На уровне параграфа rPr может задавать базовый жирный стиль (но это редко определяет весь текст)
+      // Важно: нумерацию списка <w:numPr> активируем ТОЛЬКО если в параграфе реально есть текст или картинка!
+      // Пустые параграфы с унаследованным <w:numPr> иначе порождали пустые фантомные варианты F), G)!
       let currentSegments = [];
       let currentImages = [];
 
+      const getListMarkerIfNonEmpty = () => {
+        const numPr = pPr ? findChild(pPr, "numPr") : null;
+        if (!numPr) return null;
+        const numId = getAttr(findChild(numPr, "numId"), "val");
+        const ilvl = getAttr(findChild(numPr, "ilvl"), "val") || "0";
+        if (numId && numId !== "0") {
+          return nextListMarker(numId, ilvl);
+        }
+        return null;
+      };
+
+      let listMarkerResolved = false;
+      let listMarker = null;
+
       const flushSubLine = (isFirstInParagraph) => {
-        const fullText = currentSegments.map((s) => s.text).join("").replace(/\u00A0/g, " ");
+        const fullText = currentSegments
+          .map((s) => (s.isImage ? "" : s.text || ""))
+          .join("")
+          .replace(/\u00A0/g, " ");
         const trimmed = fullText.trim();
         if (trimmed || currentImages.length > 0) {
+          if (isFirstInParagraph && !listMarkerResolved) {
+            listMarker = getListMarkerIfNonEmpty();
+            listMarkerResolved = true;
+          }
           lines.push({
             text: trimmed,
             rawText: fullText,
+            html: segmentsToRichHtml(currentSegments, 0),
             segments: currentSegments,
             images: currentImages,
             listMarker: isFirstInParagraph ? listMarker : null,
@@ -522,7 +787,6 @@
         for (let i = 0; i < node.childNodes.length; i++) {
           const child = node.childNodes[i];
           if (child.nodeType !== 1) continue;
-
           if (child.localName === "pPr") continue;
 
           if (child.localName === "r") {
@@ -538,6 +802,16 @@
                 : bCs !== null
                 ? bCs
                 : rStyleInfo.isBold || pStyleInfo.isBold;
+
+            const iDirect = rPr ? parseBoolProp(findChild(rPr, "i")) : null;
+            const isItalic = iDirect !== null ? iDirect : rStyleInfo.isItalic || pStyleInfo.isItalic;
+            const isUnderline =
+              (rPr && parseUnderlineProp(findChild(rPr, "u"))) ||
+              rStyleInfo.isUnderline ||
+              pStyleInfo.isUnderline;
+
+            const vertAlignEl = rPr ? findChild(rPr, "vertAlign") : null;
+            const vertAlign = vertAlignEl ? getAttr(vertAlignEl, "val") : null;
 
             const rFonts = rPr ? findChild(rPr, "rFonts") : null;
             const runFont =
@@ -556,18 +830,19 @@
               pStyleInfo.color ||
               "auto";
 
-            // Обходим содержимое run: текст, табы, переносы строк, картинки
             for (let j = 0; j < child.childNodes.length; j++) {
               const rc = child.childNodes[j];
               if (rc.nodeType !== 1) continue;
 
-              if (rc.localName === "t" || rc.localName === "delText") {
-                if (rc.localName === "delText") continue;
-                const txt = rc.textContent || "";
+              if (rc.localName === "t") {
+                const txt = (rc.textContent || "").replace(/\u00A0/g, " ");
                 if (txt) {
                   currentSegments.push({
                     text: txt,
                     isBold: Boolean(isBold),
+                    isItalic: Boolean(isItalic),
+                    isUnderline: Boolean(isUnderline),
+                    vertAlign,
                     font: runFont,
                     color: runColor,
                     isBlack: isBlackColor(runColor),
@@ -578,6 +853,9 @@
                 currentSegments.push({
                   text: " ",
                   isBold: Boolean(isBold),
+                  isItalic: false,
+                  isUnderline: false,
+                  vertAlign: null,
                   font: runFont,
                   color: runColor,
                   isBlack: true,
@@ -591,25 +869,28 @@
                 for (const blip of blips) {
                   const embedId = getAttr(blip, "embed") || getAttr(blip, "link");
                   if (embedId && mediaRels.has(embedId)) {
-                    currentImages.push(mediaRels.get(embedId));
+                    const src = mediaRels.get(embedId);
+                    currentImages.push(src);
+                    currentSegments.push({ isImage: true, imageSrc: src, text: "" });
                   }
                 }
                 const imgDatas = findDescendants(rc, "imagedata");
                 for (const idata of imgDatas) {
                   const rid = getAttr(idata, "id");
                   if (rid && mediaRels.has(rid)) {
-                    currentImages.push(mediaRels.get(rid));
+                    const src = mediaRels.get(rid);
+                    currentImages.push(src);
+                    currentSegments.push({ isImage: true, imageSrc: src, text: "" });
                   }
                 }
               }
             }
           } else if (child.localName === "oMath" || child.localName === "oMathPara") {
-            // Математические формулы Word
-            const mTexts = findDescendants(child, "t");
-            const formula = mTexts.map((t) => t.textContent || "").join("");
-            if (formula) {
+            const converted = convertOmmlNode(child);
+            if (converted.text || converted.html) {
               currentSegments.push({
-                text: formula,
+                text: converted.text,
+                rawHtml: `<span class="math-expr">${converted.html}</span>`,
                 isBold: pStyleInfo.isBold,
                 font: defaultFont,
                 color: "auto",
@@ -618,7 +899,6 @@
               });
             }
           } else {
-            // Вложенные контейнеры: hyperlink, ins, smartTag, sdtContent и др.
             walkParagraphNode(child);
           }
         }
@@ -641,8 +921,10 @@
     let seenRaw = 0;
 
     for (const seg of segments) {
-      for (let i = 0; i < seg.text.length; i++) {
-        const ch = seg.text[i];
+      if (seg.isImage) continue;
+      const txt = seg.text || "";
+      for (let i = 0; i < txt.length; i++) {
+        const ch = txt[i];
         seenRaw++;
         if (seenRaw <= skipPrefixChars) continue;
         if (/\s/.test(ch)) continue;
@@ -660,12 +942,7 @@
     }
 
     if (totalChars === 0) {
-      return {
-        totalChars: 0,
-        boldRatio: 0,
-        boldBlackRatio: 0,
-        boldBlackAptosRatio: 0
-      };
+      return { totalChars: 0, boldRatio: 0, boldBlackRatio: 0, boldBlackAptosRatio: 0 };
     }
 
     return {
@@ -676,9 +953,36 @@
     };
   }
 
-  // Разрезает одну физическую строку, если несколько вариантов (например "A) Да   B) Нет   C) Иногда") записаны в одной строке
-  function expandInlineOptionsIfPresent(lines) {
-    const inlineRegex = /(?:^|\s{2,})([A-EАБВГДЕСa-eабвгдес])\s*[.)\]]\s+/g;
+  // ==================== СТРОГИЙ ПАРСИНГ ЗАКРЫТЫХ ТЕСТОВ (1., 2., 3... и ТОЛЬКО A, B, C, D, E) ====================
+
+  // Строго буквы A, B, C, D, E без чувствительности к регистру (плюс визуальные двойники А, В, С, Е с русской раскладки)
+  const STRICT_OPTION_RE = /^\s*([A-Ea-eАВСЕавсе])\s*[.)\]]\s*(.*)$/;
+  const STRICT_QUESTION_NUM_RE = /^\s*(?:Вопрос\s*|Тест\s*|Задание\s*|№\s*)?(\d{1,4})\s*[.)]\s*(.*)$/i;
+
+  function mapOptionLetterToSlot(ch) {
+    switch ((ch || "").toUpperCase()) {
+      case "A":
+      case "А":
+        return 0;
+      case "B":
+      case "В":
+        return 1;
+      case "C":
+      case "С":
+        return 2;
+      case "D":
+        return 3;
+      case "E":
+      case "Е":
+        return 4;
+      default:
+        return -1;
+    }
+  }
+
+  // Разрезает строку только если в ней действительно подряд идут последовательные варианты A) ... B) ... C) ...
+  function expandInlineOptionsStrict(lines) {
+    const inlineRegex = /(?:^|\s{2,})([A-Ea-eАВСЕавсе])\s*[.)\]]\s+/g;
     const expanded = [];
 
     for (const line of lines) {
@@ -688,31 +992,43 @@
       inlineRegex.lastIndex = 0;
       while ((m = inlineRegex.exec(txt)) !== null) {
         const letterOffset = m.index + m[0].indexOf(m[1]);
-        matches.push({ offset: letterOffset, letter: m[1] });
+        const slot = mapOptionLetterToSlot(m[1]);
+        if (slot >= 0) {
+          matches.push({ offset: letterOffset, letter: m[1], slot });
+        }
       }
 
-      if (matches.length <= 1) {
+      // Проверяем, что найденные маркеры образуют строго возрастающую последовательность вариантов (например A->B или A->B->C->D->E)
+      let isSequential = matches.length >= 2;
+      for (let k = 1; k < matches.length; k++) {
+        if (matches[k].slot !== matches[k - 1].slot + 1) {
+          isSequential = false;
+          break;
+        }
+      }
+
+      if (!isSequential) {
         expanded.push(line);
         continue;
       }
 
-      // Нарезаем segments по символьным границам matches
       const sliceSegments = (startIdx, endIdx) => {
         const out = [];
         let cursor = 0;
         for (const seg of line.segments) {
+          if (seg.isImage) continue;
+          const len = (seg.text || "").length;
           const segStart = cursor;
-          const segEnd = cursor + seg.text.length;
+          const segEnd = cursor + len;
           cursor = segEnd;
           if (segEnd <= startIdx || segStart >= endIdx) continue;
           const subStart = Math.max(0, startIdx - segStart);
-          const subEnd = Math.min(seg.text.length, endIdx - segStart);
-          out.push({ ...seg, text: seg.text.slice(subStart, subEnd) });
+          const subEnd = Math.min(len, endIdx - segStart);
+          out.push({ ...seg, text: seg.text.slice(subStart, subEnd), rawHtml: undefined });
         }
         return out;
       };
 
-      // Если перед первым вариантом A) на этой же строке был текст вопроса
       if (matches[0].offset > 0) {
         const qSegs = sliceSegments(0, matches[0].offset);
         const qText = qSegs.map((s) => s.text).join("").trim();
@@ -720,6 +1036,7 @@
           expanded.push({
             text: qText,
             rawText: qText,
+            html: segmentsToRichHtml(qSegs, 0),
             segments: qSegs,
             images: line.images,
             listMarker: line.listMarker,
@@ -737,6 +1054,7 @@
           expanded.push({
             text: oText,
             rawText: oText,
+            html: segmentsToRichHtml(oSegs, 0),
             segments: oSegs,
             images: idx === 0 && matches[0].offset === 0 ? line.images : [],
             listMarker: null,
@@ -749,26 +1067,12 @@
     return expanded;
   }
 
-  // ==================== ПАРСИНГ ЗАКРЫТЫХ ТЕСТОВ ====================
-
-  const QUESTION_NUM_RE = /^\s*(?:Вопрос\s*|Тест\s*|Задание\s*|№\s*)?(\d{1,4})\s*[.)\-:]\s*(.*)$/i;
-  const OPTION_PREFIX_RE = /^\s*([A-EАБВГДЕСa-eабвгдес])\s*[.)\]]\s*(.*)$/;
-
-  function isFirstOptionLetter(ch) {
-    const u = (ch || "").toUpperCase();
-    return u === "A" || u === "А";
-  }
-
   function detectCorrectOptionInMixed(options) {
     if (!options.length) return -1;
 
-    // Считаем метрики форматирования текста каждого варианта БЕЗ префикса "A) "
     const scored = options.map((opt, idx) => {
       const bodyStats = computeLineStyleStats(opt._segments || [], opt._prefixLen || 0);
       const fullStats = computeLineStyleStats(opt._segments || [], 0);
-      // Приоритет 1: Чёрный жирный шрифт Aptos в теле ответа
-      // Приоритет 2: Чёрный жирный шрифт (если Aptos унаследован от темы)
-      // Приоритет 3: Жирный шрифт (включая случай, когда жирным выделена только буква варианта)
       const score =
         bodyStats.boldBlackAptosRatio * 100 +
         bodyStats.boldBlackRatio * 40 +
@@ -788,41 +1092,37 @@
     const best = scored[0];
     const second = scored[1] || { score: 0, bodyBold: 0 };
 
-    // Должно быть явное выделение жирным у лидера по сравнению с остальными вариантами
-    if (best.bodyBold >= 0.35 && best.score > second.score + 5) {
-      return best.idx;
-    }
-    if (best.fullBold > 0.15 && second.fullBold === 0) {
-      return best.idx;
-    }
-    if (best.score > 10 && best.score > second.score * 1.8) {
-      return best.idx;
-    }
+    if (best.bodyBold >= 0.35 && best.score > second.score + 5) return best.idx;
+    if (best.fullBold > 0.15 && second.fullBold === 0) return best.idx;
+    if (best.score > 10 && best.score > second.score * 1.8) return best.idx;
     return -1;
   }
 
   async function parseClosedTestDocx(arrayBuffer, variantMode = "A") {
     const { lines: rawLines } = await extractDocumentLines(arrayBuffer);
-    const lines = expandInlineOptionsIfPresent(rawLines);
+    const lines = expandInlineOptionsStrict(rawLines);
 
     const questions = [];
     let currentQ = null;
 
     const finalizeCurrentQuestion = () => {
       if (!currentQ) return;
-      if (currentQ.options.length >= 2) {
-        let correctIndex = 0;
-        if (variantMode === "A") {
-          correctIndex = 0;
-        } else {
-          correctIndex = detectCorrectOptionInMixed(currentQ.options);
-        }
+      // Удаляем любые пустые варианты ответа (чтобы никогда не висели пустые 6-7 варианты!)
+      const validOptions = currentQ.options.filter(
+        (o) => (o.text && o.text.trim().length > 0) || (o.html && o.html.includes("<img"))
+      );
+      if (validOptions.length >= 2) {
+        const correctIndex =
+          variantMode === "A" ? 0 : detectCorrectOptionInMixed(validOptions);
+
         questions.push({
           id: `q_${questions.length + 1}`,
           number: questions.length + 1,
-          text: currentQ.text.trim(),
+          text: currentQ.textParts.join("\n").trim(),
+          textHtml: currentQ.htmlParts.join("<br>").trim(),
           images: currentQ.images,
-          options: currentQ.options.map((o) => o.text.trim()),
+          options: validOptions.map((o) => o.text.trim()),
+          optionsHtml: validOptions.map((o) => o.html.trim()),
           correctIndex
         });
       }
@@ -832,82 +1132,125 @@
     for (const line of lines) {
       const txt = line.text;
 
-      // 1. Проверяем, не вариант ли это ответа (A), B), C), D), E) или авто-список буквами)
-      const optMatch = txt.match(OPTION_PREFIX_RE);
-      const isAutoLetter = !optMatch && line.listMarker && line.listMarker.kind === "letter";
+      // 1. Проверяем вариант ответа: строго A, B, C, D, E (без чувствительности к регистру, никаких 1), 2)!)
+      const optMatch = txt.match(STRICT_OPTION_RE);
+      const autoLetterSlot =
+        !optMatch && line.listMarker && line.listMarker.kind === "letter"
+          ? mapOptionLetterToSlot(line.listMarker.letter)
+          : -1;
+      const optSlot = optMatch ? mapOptionLetterToSlot(optMatch[1]) : autoLetterSlot;
 
-      if ((optMatch || isAutoLetter) && currentQ) {
-        const letter = optMatch ? optMatch[1] : line.listMarker.letter;
-        const optBody = optMatch ? optMatch[2] : txt;
-        const rawMatchPrefix = line.rawText.match(/^\s*[A-EАБВГДЕСa-eабвгдес]\s*[.)\]]\s*/);
-        const prefixLen = rawMatchPrefix ? rawMatchPrefix[0].length : 0;
+      if (optSlot >= 0 && currentQ) {
+        const optBody = (optMatch ? optMatch[2] : txt).trim();
+        const hasImg = line.images.length > 0;
 
-        // Если у текущего вопроса уже набралось >= 4 вариантов и снова встретилась буква A),
-        // а следующий вопрос был без номера — закрываем предыдущий вопрос
-        if (currentQ.options.length >= 4 && isFirstOptionLetter(letter)) {
+        // Пустую строку вроде голой "F)" или пустого пункта списка игнорируем
+        if (!optBody && !hasImg) {
+          continue;
+        }
+
+        const lastSlot =
+          currentQ.options.length > 0
+            ? currentQ.options[currentQ.options.length - 1]._slot
+            : -1;
+
+        // Если уже было >= 2 вариантов и снова встретился вариант A (slot 0), а вопрос перед ним не имел номера
+        if (currentQ.options.length >= 2 && optSlot === 0 && lastSlot >= 1) {
           finalizeCurrentQuestion();
-        } else {
+        } else if (
+          (currentQ.options.length === 0 && optSlot === 0) ||
+          (currentQ.options.length > 0 && optSlot > lastSlot && optSlot <= 4 && currentQ.options.length < 5)
+        ) {
+          const rawPrefixMatch = line.rawText.match(/^\s*[A-Ea-eАВСЕавсе]\s*[.)\]]\s*/);
+          const prefixLen = rawPrefixMatch ? rawPrefixMatch[0].length : 0;
+          const optHtml = segmentsToRichHtml(line.segments, prefixLen) || escapeHtml(optBody);
+
           currentQ.options.push({
-            text: optBody || letter,
+            _slot: optSlot,
+            text: optBody,
+            html: optHtml,
             _segments: line.segments,
             _prefixLen: prefixLen
           });
-          if (line.images.length > 0) {
-            currentQ.images.push(...line.images);
-          }
           continue;
         }
       }
 
-      // 2. Проверяем начало нового вопроса с номером ("1. ...", "2) ..." или авто-нумерация Word)
-      const qMatch = txt.match(QUESTION_NUM_RE);
-      const isAutoNumber = !qMatch && line.listMarker && line.listMarker.kind === "number";
+      // 2. Проверяем нумерацию вопроса 1., 2., 3... (как явным текстом, так и авто-нумерацией Word decimal)
+      const qMatch = txt.match(STRICT_QUESTION_NUM_RE);
+      const isAutoDecimal = !qMatch && line.listMarker && line.listMarker.kind === "number";
 
-      if (qMatch || isAutoNumber) {
+      if (qMatch || isAutoDecimal) {
+        const qNum = qMatch ? parseInt(qMatch[1], 10) : line.listMarker.index;
+        const qBody = (qMatch ? qMatch[2] : txt).trim();
+        const rawNumPrefix = qMatch ? line.rawText.match(/^\s*(?:Вопрос\s*|Тест\s*|Задание\s*|№\s*)?\d{1,4}\s*[.)]\s*/i) : null;
+        const prefixLen = rawNumPrefix ? rawNumPrefix[0].length : 0;
+        const qHtml = segmentsToRichHtml(line.segments, prefixLen) || escapeHtml(qBody);
+
+        // Если текущий вопрос ещё НЕ имеет вариантов ответа:
+        // - Если currentQ был ненумерованным заголовком документа ("Тесты по предмету..."), а сейчас пошёл "1. ..." — заменяем заголовок на вопрос №1!
+        // - Если currentQ уже имел номер (например "15. Установите соответствие:"), а внутри условия до варианта a) идут подпункты "1. ...", "2. ..." — оставляем их частью условия вопроса №15!
+        if (currentQ && currentQ.options.length === 0) {
+          if (currentQ.explicitNum === null && qNum === 1) {
+            currentQ = {
+              explicitNum: qNum,
+              textParts: qBody ? [qBody] : [],
+              htmlParts: qHtml ? [qHtml] : [],
+              images: [...line.images],
+              options: []
+            };
+          } else {
+            currentQ.textParts.push(txt);
+            currentQ.htmlParts.push(line.html || escapeHtml(txt));
+            if (line.images.length > 0) currentQ.images.push(...line.images);
+          }
+          continue;
+        }
+
+        // Иначе закрываем предыдущий вопрос и начинаем новый
         finalizeCurrentQuestion();
-        const qBody = qMatch ? qMatch[2] : txt;
         currentQ = {
-          text: qBody || "",
+          explicitNum: qNum,
+          textParts: qBody ? [qBody] : [],
+          htmlParts: qHtml ? [qHtml] : [],
           images: [...line.images],
           options: []
         };
         continue;
       }
 
-      // 3. Обычная строка (продолжение текста вопроса, картинка к вопросу, либо вопрос без номера)
+      // 3. Обычная строка без номера и без буквы A-E
       if (!currentQ) {
         if (txt || line.images.length > 0) {
           currentQ = {
-            text: txt,
+            explicitNum: null,
+            textParts: txt ? [txt] : [],
+            htmlParts: line.html ? [line.html] : [],
             images: [...line.images],
             options: []
           };
         }
       } else if (currentQ.options.length === 0) {
-        // Ещё не начались варианты ответов — дополняем формулировку вопроса и картинки
-        if (txt) {
-          currentQ.text = currentQ.text ? `${currentQ.text}\n${txt}` : txt;
-        }
-        if (line.images.length > 0) {
-          currentQ.images.push(...line.images);
-        }
+        if (txt) currentQ.textParts.push(txt);
+        if (line.html) currentQ.htmlParts.push(line.html);
+        if (line.images.length > 0) currentQ.images.push(...line.images);
       } else if (currentQ.options.length >= 5 && txt) {
-        // Уже есть 5 вариантов ответа, а дальше идёт текст нового ненумерованного вопроса
+        // Уже собраны все 5 вариантов A-E, значит пошёл следующий вопрос без номера
         finalizeCurrentQuestion();
         currentQ = {
-          text: txt,
+          explicitNum: null,
+          textParts: [txt],
+          htmlParts: [line.html || escapeHtml(txt)],
           images: [...line.images],
           options: []
         };
-      } else {
-        // Продолжение последнего варианта ответа на следующей строке
+      } else if (currentQ.options.length > 0) {
+        // Многострочное продолжение текущего варианта ответа
         const lastOpt = currentQ.options[currentQ.options.length - 1];
         if (txt) {
           lastOpt.text = `${lastOpt.text} ${txt}`.trim();
+          lastOpt.html = `${lastOpt.html} ${line.html || escapeHtml(txt)}`.trim();
           lastOpt._segments = [...lastOpt._segments, ...line.segments];
-        }
-        if (line.images.length > 0) {
-          currentQ.images.push(...line.images);
         }
       }
     }
@@ -921,19 +1264,18 @@
     };
   }
 
-  // ==================== ПАРСИНГ ОТКРЫТЫХ ТЕСТОВ (БИЛЕТЫ И ВОПРОСЫ) ====================
+  // ==================== ПАРСИНГ ОТКРЫТЫХ ТЕСТОВ (С ИНЛАЙН-КАРТИНКАМИ И ФОРМУЛАМИ) ====================
 
   const TICKET_HEADER_RE = /^\s*(?:Экзаменационный\s+)?(?:Билет|Bilet)\s*(?:№|#|-|:)?\s*(\d{1,4})\s*[.:)]?\s*$/i;
   const ANSWER_PREFIX_RE = /^\s*(?:Ответ|Эталонный\s+ответ|Решение|Пояснение)\s*[:.\-]\s*(.*)$/i;
   const EXPLICIT_QUESTION_WORD_RE = /^\s*(?:Вопрос|Задание)\s*(?:№|#)?\s*(\d{1,4})\s*[.):\-]\s*(.*)$/i;
+  const OPEN_QUESTION_NUM_RE = /^\s*(\d{1,4})\s*[.):\-]\s*(.*)$/;
 
   async function parseOpenTestDocx(arrayBuffer, options = {}) {
     const questionsPerTicket = Number(options.questionsPerTicket) || 5;
     const { lines } = await extractDocumentLines(arrayBuffer);
 
-    // Предварительный анализ документа: есть ли жирные заголовки вопросов и нумерация
     let boldNumberedCount = 0;
-    let anyNumberedCount = 0;
     let boldLinesCount = 0;
     let nonBoldTextLinesCount = 0;
 
@@ -941,21 +1283,17 @@
       if (!line.text || TICKET_HEADER_RE.test(line.text)) continue;
       const stats = computeLineStyleStats(line.segments, 0);
       const isBoldLine = line.isHeading || stats.boldRatio >= 0.6;
-      const isNum = QUESTION_NUM_RE.test(line.text) || (line.listMarker && line.listMarker.kind === "number");
+      const isNum =
+        OPEN_QUESTION_NUM_RE.test(line.text) ||
+        EXPLICIT_QUESTION_WORD_RE.test(line.text) ||
+        (line.listMarker && line.listMarker.kind === "number");
 
       if (isBoldLine) boldLinesCount++;
       else nonBoldTextLinesCount++;
 
-      if (isNum) {
-        anyNumberedCount++;
-        if (isBoldLine) boldNumberedCount++;
-      }
+      if (isNum && isBoldLine) boldNumberedCount++;
     }
 
-    // Выбираем оптимальную эвристику разделения вопросов и эталонных ответов:
-    // 1) "bold_numbered": вопросы пронумерованы И выделены жирным (защищает от списков 1), 2) внутри ответов!)
-    // 2) "bold": вопросы выделены жирным (даже без номеров), ответы обычным шрифтом
-    // 3) "numbered": жирности нет вообще — делим по нумерации 1., 2., 3...
     let strategy = options.splitStrategy || "auto";
     if (strategy === "auto") {
       if (boldNumberedCount >= 3 && nonBoldTextLinesCount >= boldNumberedCount) {
@@ -974,15 +1312,19 @@
 
     const pushCurrent = () => {
       if (!currentItem) return;
-      const qText = currentItem.question.trim();
-      if (qText || currentItem.images.length > 0) {
+      const qText = currentItem.questionTextParts.join("\n").trim();
+      const qHtml = currentItem.questionHtmlParts.join("<br>").trim();
+      if (qText || currentItem.questionImages.length > 0 || qHtml.includes("<img")) {
         items.push({
           id: `oq_${items.length + 1}`,
           number: items.length + 1,
           ticketHint: currentItem.ticketHint,
           question: qText || `Вопрос ${items.length + 1} (см. изображение)`,
-          referenceAnswer: currentItem.answerLines.join("\n\n").trim(),
-          images: currentItem.images
+          questionHtml: qHtml || escapeHtml(qText),
+          referenceAnswer: currentItem.answerTextLines.join("\n\n").trim(),
+          // Сохраняем точное чередование «термин — картинка, термин — картинка» в referenceAnswerHtml!
+          referenceAnswerHtml: currentItem.answerHtmlBlocks.join("").trim(),
+          images: currentItem.questionImages
         });
       }
       currentItem = null;
@@ -992,7 +1334,6 @@
     for (const line of lines) {
       const txt = line.text;
 
-      // Проверяем заголовок "Билет № 1"
       const ticketMatch = txt.match(TICKET_HEADER_RE);
       if (ticketMatch) {
         pushCurrent();
@@ -1000,23 +1341,22 @@
         continue;
       }
 
-      // Явный префикс "Ответ: ..." всегда относится к ответу текущего вопроса
       const ansPrefix = txt.match(ANSWER_PREFIX_RE);
       if (ansPrefix && currentItem) {
         answerStarted = true;
-        if (ansPrefix[1].trim()) {
-          currentItem.answerLines.push(ansPrefix[1].trim());
-        }
-        if (line.images.length > 0) {
-          currentItem.images.push(...line.images);
-        }
+        const bodyTxt = ansPrefix[1].trim();
+        const rawPrefix = line.rawText.match(/^\s*(?:Ответ|Эталонный\s+ответ|Решение|Пояснение)\s*[:.\-]\s*/i);
+        const pLen = rawPrefix ? rawPrefix[0].length : 0;
+        const cleanHtml = segmentsToRichHtml(line.segments, pLen);
+        if (bodyTxt) currentItem.answerTextLines.push(bodyTxt);
+        if (cleanHtml) currentItem.answerHtmlBlocks.push(`<div>${cleanHtml}</div>`);
         continue;
       }
 
       const stats = computeLineStyleStats(line.segments, 0);
       const isBoldLine = line.isHeading || stats.boldRatio >= 0.6;
       const explicitQ = txt.match(EXPLICIT_QUESTION_WORD_RE);
-      const qNumMatch = txt.match(QUESTION_NUM_RE);
+      const qNumMatch = txt.match(OPEN_QUESTION_NUM_RE);
       const isAutoNum = !qNumMatch && line.listMarker && line.listMarker.kind === "number";
       const hasNumber = Boolean(explicitQ || qNumMatch || isAutoNum);
 
@@ -1027,7 +1367,6 @@
         } else if (strategy === "bold_numbered") {
           isNewQuestion = isBoldLine && hasNumber;
         } else if (strategy === "bold") {
-          // Если вопрос в 2 жирные строки подряд до начала ответа — склеим, иначе новый вопрос
           isNewQuestion = isBoldLine && (!currentItem || answerStarted || hasNumber);
         } else if (strategy === "numbered") {
           isNewQuestion = hasNumber;
@@ -1037,28 +1376,38 @@
       if (isNewQuestion) {
         pushCurrent();
         let cleanQ = txt;
+        let prefixLen = 0;
         if (explicitQ) {
           cleanQ = explicitQ[2];
+          const m = line.rawText.match(/^\s*(?:Вопрос|Задание)\s*(?:№|#)?\s*\d{1,4}\s*[.):\-]\s*/i);
+          prefixLen = m ? m[0].length : 0;
         } else if (qNumMatch) {
           cleanQ = qNumMatch[2];
+          const m = line.rawText.match(/^\s*\d{1,4}\s*[.):\-]\s*/);
+          prefixLen = m ? m[0].length : 0;
         }
+        const qHtml = segmentsToRichHtml(line.segments, prefixLen) || escapeHtml(cleanQ || txt);
+
         currentItem = {
-          question: cleanQ || txt,
-          answerLines: [],
-          images: [...line.images],
+          questionTextParts: [cleanQ || txt],
+          questionHtmlParts: [qHtml],
+          questionImages: [...line.images],
+          answerTextLines: [],
+          answerHtmlBlocks: [],
           ticketHint: detectedExplicitTicketNumber
         };
         answerStarted = false;
         continue;
       }
 
-      // Если ещё не создан первый вопрос, но есть содержательная строка
       if (!currentItem) {
         if (txt || line.images.length > 0) {
           currentItem = {
-            question: txt,
-            answerLines: [],
-            images: [...line.images],
+            questionTextParts: txt ? [txt] : [],
+            questionHtmlParts: line.html ? [line.html] : [],
+            questionImages: [...line.images],
+            answerTextLines: [],
+            answerHtmlBlocks: [],
             ticketHint: detectedExplicitTicketNumber
           };
           answerStarted = false;
@@ -1066,25 +1415,32 @@
         continue;
       }
 
-      // Если строка с картинкой без текста или жирная строка до начала ответа
+      // Если картинка стоит СРАЗУ под заголовком вопроса (до начала текста ответа) — она относится к самому вопросу!
+      // А если текст ответа УЖЕ начался (answerStarted === true) — картинка вставляется ИНЛАЙН прямо внутрь ответа
+      // (идеально сохраняя структуру «термин 1 — картинка 1, термин 2 — картинка 2»)!
       if (!txt && line.images.length > 0) {
-        currentItem.images.push(...line.images);
+        if (!answerStarted) {
+          currentItem.questionImages.push(...line.images);
+          currentItem.questionHtmlParts.push(line.html);
+        } else {
+          currentItem.answerHtmlBlocks.push(`<div>${line.html}</div>`);
+        }
         continue;
       }
 
       if (!answerStarted && isBoldLine && strategy === "bold" && !hasNumber) {
-        currentItem.question = `${currentItem.question}\n${txt}`.trim();
-        if (line.images.length > 0) currentItem.images.push(...line.images);
+        if (txt) currentItem.questionTextParts.push(txt);
+        if (line.html) currentItem.questionHtmlParts.push(line.html);
+        if (line.images.length > 0) currentItem.questionImages.push(...line.images);
       } else {
         answerStarted = true;
-        if (txt) currentItem.answerLines.push(txt);
-        if (line.images.length > 0) currentItem.images.push(...line.images);
+        if (txt) currentItem.answerTextLines.push(txt);
+        if (line.html) currentItem.answerHtmlBlocks.push(`<div>${line.html}</div>`);
       }
     }
 
     pushCurrent();
 
-    // Назначаем номера билетов (либо по явным заголовкам "Билет №X", либо подряд по questionsPerTicket штук)
     const hasAllExplicitTickets =
       items.length > 0 && items.every((it) => Number.isInteger(it.ticketHint) && it.ticketHint > 0);
 

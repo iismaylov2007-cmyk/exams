@@ -1,7 +1,10 @@
 /**
- * Основное приложение ExamPrep:
- * - Режим просмотра (закрытые и открытые тесты, мини-странички, мгновенная проверка, сдача билетов ИИ)
- * - Режим создателя (пароль "ghrdmbd", сканер .docx, редактор вопросов и картинок, публикация в GitHub)
+ * Основное приложение ExamPrep (v2):
+ * - Режим просмотра: закрытые и открытые тесты, мини-странички, мгновенная проверка,
+ *   отображение жирного/подчёркнутого текста, формул, математических символов и инлайн-картинок («термин — картинка»),
+ *   ввод ответов студентом с мат. символами и вставкой фото схем/решений через Ctrl+V для проверки ИИ.
+ * - Режим создателя (пароль "ghrdmbd"): сканер .docx, визуальный мини-редактор, добавление/удаление вариантов ответа,
+ *   очистка пустых вариантов в 1 клик, вставка картинок из буфера обмена и публикация в GitHub.
  */
 
 (function () {
@@ -9,8 +12,8 @@
 
   const CREATOR_PASSWORD = "ghrdmbd";
   const MINI_PAGE_SIZE = 25;
-  const EDITOR_PAGE_SIZE = 15;
-  const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H"];
+  const EDITOR_PAGE_SIZE = 12;
+  const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
 
   const state = {
     mode: "viewer", // 'viewer' | 'creator'
@@ -29,13 +32,13 @@
 
     // Текущий открытый тест в режиме просмотра
     activeTest: null,
-    viewerSubscreen: "home", // 'home' | 'closed_hub' | 'closed_read' | 'closed_quiz' | 'closed_result' | 'open_hub' | 'open_read_tickets' | 'open_read_questions' | 'open_exam' | 'open_result'
+    viewerSubscreen: "home",
 
     // Закрытый тест — чтение и тренировка
     readPage: 0,
     readSearch: "",
     shuffleOptionsInQuiz: true,
-    quizQuestions: [], // [{ originalNumber, text, images, options: [{text, isCorrect}], selectedIdx: null }]
+    quizQuestions: [],
     quizCurrentIdx: 0,
     quizMiniPage: 0,
 
@@ -43,7 +46,7 @@
     openReadTicketIdx: 0,
     openHideAnswers: false,
     openExamTitle: "",
-    openExamQuestions: [], // [{ originalNumber, question, referenceAnswer, images, studentAnswer }]
+    openExamQuestions: [],
     openGradingInProgress: false,
     openGradingReport: null
   };
@@ -53,9 +56,9 @@
       id: null,
       subject: "",
       title: "",
-      type: "closed", // 'closed' | 'open'
-      closedVariant: "A", // 'A' | 'mixed'
-      openVariant: "tickets", // 'tickets' | 'questions'
+      type: "closed",
+      closedVariant: "A",
+      openVariant: "tickets",
       pointsPerQuestion: 1,
       questionsPerTicket: 5,
       splitStrategy: "auto",
@@ -63,7 +66,7 @@
     };
   }
 
-  // ==================== УТИЛИТЫ ====================
+  // ==================== УТИЛИТЫ И РЕНДЕР RICH-КОНТЕНТА ====================
 
   function escapeHtml(str) {
     return String(str ?? "")
@@ -103,24 +106,14 @@
   function openImageZoom(src) {
     const modal = document.getElementById("imageZoomModal");
     const img = document.getElementById("zoomedImageEl");
-    if (modal && img) {
+    if (modal && img && src) {
       img.src = src;
       modal.classList.remove("hidden");
     }
   }
 
-  function renderImagesHtml(images, extraClass = "") {
-    if (!Array.isArray(images) || images.length === 0) return "";
-    return `
-      <div class="question-images ${extraClass}">
-        ${images
-          .map(
-            (src, idx) =>
-              `<img src="${src}" alt="Рисунок ${idx + 1}" class="question-img-thumb js-zoomable-img" />`
-          )
-          .join("")}
-      </div>
-    `;
+  function renderRichDisplay(htmlVal, plainFallback, legacyImages = []) {
+    return window.RichEditor.toDisplayHtml(htmlVal, plainFallback, legacyImages);
   }
 
   async function refreshSummaries() {
@@ -467,7 +460,6 @@
         </button>
       </div>
 
-      <!-- Панель настройки индивидуального количества -->
       <div class="card hidden" id="customCountPanel" style="margin-top: 18px;">
         <h3 style="margin-bottom: 12px;">🎯 Настройка индивидуальной тренировки</h3>
         <div class="form-grid">
@@ -611,16 +603,18 @@
                 <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
                   <span class="badge badge-closed">Вопрос №${q._origNum}</span>
                 </div>
-                <div class="question-text-box" style="font-size:1.02rem; margin-bottom:12px;">${escapeHtml(q.text)}</div>
-                ${renderImagesHtml(q.images)}
+                <div class="question-text-box rich-content-display" style="font-size:1.02rem; margin-bottom:12px;">
+                  ${renderRichDisplay(q.textHtml, q.text, q.images)}
+                </div>
                 <div class="options-list">
                   ${(q.options || [])
                     .map((optText, oIdx) => {
                       const isRight = oIdx === q.correctIndex;
+                      const optHtml = q.optionsHtml?.[oIdx];
                       return `
                         <div class="option-btn ${isRight ? "correct" : ""}" style="cursor:default;">
                           <span class="option-letter">${LETTERS[oIdx] || oIdx + 1}</span>
-                          <span style="flex:1;">${escapeHtml(optText)}</span>
+                          <span class="rich-content-display" style="flex:1;">${renderRichDisplay(optHtml, optText)}</span>
                           ${isRight ? `<strong style="color:var(--success);">✓ Правильный</strong>` : ""}
                         </div>
                       `;
@@ -685,6 +679,7 @@
     state.quizQuestions = ordered.map((q, idx) => {
       const rawOpts = (q.options || []).map((optText, oIdx) => ({
         text: optText,
+        html: q.optionsHtml?.[oIdx] || "",
         isCorrect: oIdx === (q.correctIndex >= 0 ? q.correctIndex : 0)
       }));
       const preparedOpts = state.shuffleOptionsInQuiz ? shuffleArray(rawOpts) : rawOpts;
@@ -692,6 +687,7 @@
         quizNum: idx + 1,
         originalNumber: q.number || idx + 1,
         text: q.text,
+        textHtml: q.textHtml || "",
         images: q.images || [],
         options: preparedOpts,
         selectedIdx: null
@@ -718,7 +714,6 @@
     ).length;
     const currentPoints = correctCount * ptsPerQ;
 
-    // Мини-странички навигации по 25 вопросов
     const totalMiniPages = Math.ceil(total / MINI_PAGE_SIZE);
     if (state.quizMiniPage >= totalMiniPages) state.quizMiniPage = 0;
     const mpStart = state.quizMiniPage * MINI_PAGE_SIZE;
@@ -743,7 +738,6 @@
         </div>
       </div>
 
-      <!-- Панель мини-страничек для массивных тестов (100-300 вопросов) -->
       <div class="card" style="padding: 16px; margin-bottom: 18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
           <span style="font-size:0.84rem; font-weight:700; color:var(--text-secondary);">
@@ -779,7 +773,6 @@
         </div>
       </div>
 
-      <!-- Карточка текущего вопроса -->
       <div class="card">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 12px; flex-wrap:wrap; gap:8px;">
           <span class="badge badge-closed">
@@ -789,8 +782,9 @@
           <span class="muted-text" style="font-size:0.84rem;">Стоимость: ${formatScore(ptsPerQ)} б.</span>
         </div>
 
-        <div class="question-text-box">${escapeHtml(cur.text)}</div>
-        ${renderImagesHtml(cur.images)}
+        <div class="question-text-box rich-content-display">
+          ${renderRichDisplay(cur.textHtml, cur.text, cur.images)}
+        </div>
 
         <div class="options-list">
           ${cur.options
@@ -814,7 +808,7 @@
                   ${isAnswered ? "disabled" : ""}
                 >
                   <span class="option-letter">${LETTERS[oIdx] || oIdx + 1}</span>
-                  <span style="flex:1;">${escapeHtml(opt.text)}</span>
+                  <span class="rich-content-display" style="flex:1;">${renderRichDisplay(opt.html, opt.text)}</span>
                   ${statusTag}
                 </button>
               `;
@@ -978,13 +972,14 @@
                   return `
                     <div style="padding:14px 0; border-bottom:1px solid var(--border);">
                       <div class="badge badge-closed" style="margin-bottom:6px;">Вопрос №${q.originalNumber}</div>
-                      <div style="font-weight:600; margin-bottom:10px; white-space:pre-line;">${escapeHtml(q.text)}</div>
-                      ${renderImagesHtml(q.images)}
+                      <div class="rich-content-display" style="font-weight:600; margin-bottom:10px;">
+                        ${renderRichDisplay(q.textHtml, q.text, q.images)}
+                      </div>
                       <div style="font-size:0.92rem; color:var(--danger); margin-bottom:4px;">
-                        ✕ Ваш ответ: <strong>${escapeHtml(chosenOpt?.text || "—")}</strong>
+                        ✕ Ваш ответ: <strong class="rich-content-display">${renderRichDisplay(chosenOpt?.html, chosenOpt?.text || "—")}</strong>
                       </div>
                       <div style="font-size:0.92rem; color:var(--success);">
-                        ✓ Правильный ответ: <strong>${escapeHtml(rightOpt?.text || "—")}</strong>
+                        ✓ Правильный ответ: <strong class="rich-content-display">${renderRichDisplay(rightOpt?.html, rightOpt?.text || "—")}</strong>
                       </div>
                     </div>
                   `;
@@ -1006,8 +1001,10 @@
         return {
           number: q.originalNumber,
           text: q.text,
+          textHtml: q.textHtml,
           images: q.images,
           options: q.options.map((o) => o.text),
+          optionsHtml: q.options.map((o) => o.html),
           correctIndex
         };
       });
@@ -1020,8 +1017,10 @@
         return {
           number: q.originalNumber,
           text: q.text,
+          textHtml: q.textHtml,
           images: q.images,
           options: q.options.map((o) => o.text),
+          optionsHtml: q.options.map((o) => o.html),
           correctIndex
         };
       });
@@ -1078,18 +1077,17 @@
       ${
         isTicketsMode
           ? `
-            <!-- 4 режима для открытого теста С БИЛЕТАМИ -->
             <div class="mode-options-grid">
               <button type="button" class="action-tile" id="btnOpenReadTickets">
                 <span class="action-tile-icon">📚</span>
                 <span class="action-tile-title">Читать все билеты подряд</span>
-                <span class="action-tile-desc">Чтение билетов с эталонными ответами и картинками с удобным переключением между билетами.</span>
+                <span class="action-tile-desc">Чтение билетов с эталонными ответами, формулами и инлайн-картинками с переключением между билетами.</span>
               </button>
 
               <button type="button" class="action-tile" id="btnOpenRandomTicket">
                 <span class="action-tile-icon">🎲</span>
                 <span class="action-tile-title">Работать случайный билет</span>
-                <span class="action-tile-desc">Вам выпадет случайный билет из ${tickets.length}. Запишите ответы в 5 полей, а ИИ-экзаменатор проверит и выставит баллы.</span>
+                <span class="action-tile-desc">Вам выпадет случайный билет из ${tickets.length}. Можно вводить текст, мат. символы (∑) и вставлять фото схем (Ctrl+V).</span>
               </button>
 
               <button type="button" class="action-tile" id="btnOpenTogglePickTicket">
@@ -1101,11 +1099,10 @@
               <button type="button" class="action-tile" id="btnOpenToggleSingleQuestion">
                 <span class="action-tile-icon">💬</span>
                 <span class="action-tile-title">Спросить отдельный вопрос</span>
-                <span class="action-tile-desc">Выбрать любой отдельный вопрос из списка и сдать ответ на проверку ИИ (от 0 до ${formatScore(pts)} баллов).</span>
+                <span class="action-tile-desc">Выбрать любой отдельный вопрос из списка и сдать ответ или фото решения на проверку ИИ (от 0 до ${formatScore(pts)} баллов).</span>
               </button>
             </div>
 
-            <!-- Панель выбора номера билета -->
             <div class="card hidden" id="pickTicketPanel" style="margin-top: 18px;">
               <h3 style="margin-bottom: 12px;">🎟️ Выберите номер билета</h3>
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
@@ -1122,30 +1119,28 @@
             </div>
           `
           : `
-            <!-- 3 режима для открытого теста БЕЗ БИЛЕТОВ -->
             <div class="mode-options-grid">
               <button type="button" class="action-tile" id="btnOpenReadAllQuestions">
                 <span class="action-tile-icon">📚</span>
                 <span class="action-tile-title">Читать все вопросы</span>
-                <span class="action-tile-desc">Просмотр всех ${t.questions.length} вопросов с эталонными ответами, поиском и переключением страниц.</span>
+                <span class="action-tile-desc">Просмотр всех ${t.questions.length} вопросов с эталонными ответами, формулами и переключением страниц.</span>
               </button>
 
               <button type="button" class="action-tile" id="btnOpenRandomFive">
                 <span class="action-tile-icon">🎲</span>
                 <span class="action-tile-title">Работать 5 случайных вопросов</span>
-                <span class="action-tile-desc">Экзаменационная тренировка из 5 случайных вопросов (${formatScore(5 * pts)} баллов) с проверкой ИИ-ботом.</span>
+                <span class="action-tile-desc">Экзаменационная тренировка из 5 случайных вопросов (${formatScore(5 * pts)} баллов) с поддержкой формул и фото-схем.</span>
               </button>
 
               <button type="button" class="action-tile" id="btnOpenToggleSingleQuestion">
                 <span class="action-tile-icon">💬</span>
                 <span class="action-tile-title">Спросить любой отдельный вопрос</span>
-                <span class="action-tile-desc">Выберите интересующий вопрос из списка, напишите ответ и получите разбор и оценку от 0 до ${formatScore(pts)}.</span>
+                <span class="action-tile-desc">Выберите интересующий вопрос из списка, напишите ответ или вставьте фото решения и получите оценку от 0 до ${formatScore(pts)}.</span>
               </button>
             </div>
           `
       }
 
-      <!-- Панель выбора любого отдельного вопроса -->
       <div class="card hidden" id="pickSingleQuestionPanel" style="margin-top: 18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; flex-wrap:wrap;">
           <h3>💬 Выберите вопрос для сдачи ИИ-экзаменатору</h3>
@@ -1162,7 +1157,6 @@
       render();
     });
 
-    // Обработчики для билетов
     document.getElementById("btnOpenReadTickets")?.addEventListener("click", () => {
       state.openReadTicketIdx = 0;
       state.openHideAnswers = false;
@@ -1192,7 +1186,6 @@
       });
     });
 
-    // Обработчики для режима без билетов
     document.getElementById("btnOpenReadAllQuestions")?.addEventListener("click", () => {
       state.readPage = 0;
       state.readSearch = "";
@@ -1208,7 +1201,6 @@
       startOpenExamSession("5 случайных вопросов", picked);
     });
 
-    // Выбор отдельного вопроса (общий для обоих вариантов открытого экзамена)
     document.getElementById("btnOpenToggleSingleQuestion")?.addEventListener("click", () => {
       document.getElementById("pickTicketPanel")?.classList.add("hidden");
       document.getElementById("pickSingleQuestionPanel")?.classList.toggle("hidden");
@@ -1254,17 +1246,20 @@
     }
 
     return matched
-      .map(
-        ({ q, idx }) => `
-        <div class="test-item-card js-pick-single-open-q" data-qidx="${idx}" style="padding:11px 14px;">
-          <div style="font-size:0.93rem;">
-            <strong>№${idx + 1}.</strong> ${escapeHtml(q.question)}
-            ${q.images && q.images.length ? `<span class="badge badge-open" style="margin-left:6px;">🖼️ С картинкой</span>` : ""}
+      .map(({ q, idx }) => {
+        const hasImg =
+          (q.images && q.images.length > 0) ||
+          (q.questionHtml && q.questionHtml.includes("<img"));
+        return `
+          <div class="test-item-card js-pick-single-open-q" data-qidx="${idx}" style="padding:11px 14px;">
+            <div class="rich-content-display" style="font-size:0.93rem;">
+              <strong>№${idx + 1}.</strong> ${renderRichDisplay(q.questionHtml, q.question)}
+              ${hasImg ? `<span class="badge badge-open" style="margin-left:6px;">🖼️ С рисунком</span>` : ""}
+            </div>
+            <span class="btn btn-open btn-sm" style="flex-shrink:0;">Сдать →</span>
           </div>
-          <span class="btn btn-open btn-sm" style="flex-shrink:0;">Сдать →</span>
-        </div>
-      `
-      )
+        `;
+      })
       .join("");
   }
 
@@ -1299,7 +1294,6 @@
         </div>
       </div>
 
-      <!-- Переключатель билетов -->
       <div class="card" style="padding: 14px 16px; margin-bottom: 18px;">
         <div style="font-size:0.84rem; font-weight:700; color:var(--text-secondary); margin-bottom:8px;">
           Переключение между билетами (всего ${tickets.length}):
@@ -1324,25 +1318,29 @@
         </div>
 
         ${currentTicket.questions
-          .map(
-            (q, qIdx) => `
-            <div class="ticket-question-block">
-              <div class="ticket-q-header">
-                <span class="badge badge-open">Вопрос ${qIdx + 1} (в базе №${q._globalNumber})</span>
+          .map((q, qIdx) => {
+            const refHtml =
+              renderRichDisplay(q.referenceAnswerHtml, q.referenceAnswer) ||
+              "<em>Эталонный ответ не указан в документе.</em>";
+            return `
+              <div class="ticket-question-block">
+                <div class="ticket-q-header">
+                  <span class="badge badge-open">Вопрос ${qIdx + 1} (в базе №${q._globalNumber})</span>
+                </div>
+                <div class="rich-content-display" style="font-weight:700; font-size:1.05rem;">
+                  ${renderRichDisplay(q.questionHtml, q.question, q.images)}
+                </div>
+                ${
+                  state.openHideAnswers
+                    ? `<details style="margin-top:10px;">
+                        <summary style="cursor:pointer; font-weight:600; color:var(--open-accent);">Показать эталонный ответ</summary>
+                        <div class="reference-answer-box rich-content-display">${refHtml}</div>
+                      </details>`
+                    : `<div class="reference-answer-box rich-content-display">${refHtml}</div>`
+                }
               </div>
-              <div style="font-weight:700; font-size:1.05rem; white-space:pre-line;">${escapeHtml(q.question)}</div>
-              ${renderImagesHtml(q.images)}
-              ${
-                state.openHideAnswers
-                  ? `<details style="margin-top:10px;">
-                      <summary style="cursor:pointer; font-weight:600; color:var(--open-accent);">Показать эталонный ответ</summary>
-                      <div class="reference-answer-box">${escapeHtml(q.referenceAnswer || "Эталонный ответ не указан в документе.")}</div>
-                    </details>`
-                  : `<div class="reference-answer-box">${escapeHtml(q.referenceAnswer || "Эталонный ответ не указан в документе.")}</div>`
-              }
-            </div>
-          `
-          )
+            `;
+          })
           .join("")}
 
         <div class="quiz-nav-footer">
@@ -1449,28 +1447,32 @@
         slice.length === 0
           ? `<div class="card"><p class="muted-text">По запросу ничего не найдено.</p></div>`
           : slice
-              .map(
-                (q) => `
-              <div class="ticket-question-block">
-                <div class="ticket-q-header">
-                  <span class="badge badge-open">Вопрос №${q._globalNumber}</span>
-                  <button type="button" class="btn btn-open btn-sm js-practice-one-from-read" data-gnum="${q._globalNumber}">
-                    ✍️ Ответить ИИ
-                  </button>
-                </div>
-                <div style="font-weight:700; font-size:1.05rem; white-space:pre-line;">${escapeHtml(q.question)}</div>
-                ${renderImagesHtml(q.images)}
-                ${
-                  state.openHideAnswers
-                    ? `<details style="margin-top:10px;">
-                        <summary style="cursor:pointer; font-weight:600; color:var(--open-accent);">Показать эталонный ответ</summary>
-                        <div class="reference-answer-box">${escapeHtml(q.referenceAnswer || "Эталонный ответ не указан.")}</div>
-                      </details>`
-                    : `<div class="reference-answer-box">${escapeHtml(q.referenceAnswer || "Эталонный ответ не указан.")}</div>`
-                }
-              </div>
-            `
-              )
+              .map((q) => {
+                const refHtml =
+                  renderRichDisplay(q.referenceAnswerHtml, q.referenceAnswer) ||
+                  "<em>Эталонный ответ не указан.</em>";
+                return `
+                  <div class="ticket-question-block">
+                    <div class="ticket-q-header">
+                      <span class="badge badge-open">Вопрос №${q._globalNumber}</span>
+                      <button type="button" class="btn btn-open btn-sm js-practice-one-from-read" data-gnum="${q._globalNumber}">
+                        ✍️ Ответить ИИ
+                      </button>
+                    </div>
+                    <div class="rich-content-display" style="font-weight:700; font-size:1.05rem;">
+                      ${renderRichDisplay(q.questionHtml, q.question, q.images)}
+                    </div>
+                    ${
+                      state.openHideAnswers
+                        ? `<details style="margin-top:10px;">
+                            <summary style="cursor:pointer; font-weight:600; color:var(--open-accent);">Показать эталонный ответ</summary>
+                            <div class="reference-answer-box rich-content-display">${refHtml}</div>
+                          </details>`
+                        : `<div class="reference-answer-box rich-content-display">${refHtml}</div>`
+                    }
+                  </div>
+                `;
+              })
               .join("")
       }
 
@@ -1525,10 +1527,14 @@
       questionNumber: idx + 1,
       globalNumber: q._globalNumber || q.number || idx + 1,
       question: q.question,
+      questionHtml: q.questionHtml || "",
       referenceAnswer: q.referenceAnswer || "",
+      referenceAnswerHtml: q.referenceAnswerHtml || "",
       images: q.images || [],
       maxPoints: pts,
-      studentAnswer: ""
+      studentAnswer: "",
+      studentAnswerHtml: "",
+      studentImages: []
     }));
     state.openGradingInProgress = false;
     state.openGradingReport = null;
@@ -1547,8 +1553,8 @@
         <div class="card loading-state" style="padding: 64px 24px;">
           <div class="spinner"></div>
           <h2>🤖 Строгий экзаменатор проверяет ваши ответы...</h2>
-          <p class="muted-text" style="max-width: 520px;">
-            Модель <code>gemini-3.5-flash-lite</code> внимательно читает каждый ответ до конца, проверяет фактическую точность, даты, определения и выставляет объективные баллы.
+          <p class="muted-text" style="max-width: 540px;">
+            Модель <code>gemini-3.5-flash-lite</code> внимательно читает каждый ответ и прикреплённые схемы/фото решений, проверяет формулы, определения и даты и выставляет баллы.
           </p>
         </div>
       `;
@@ -1566,12 +1572,11 @@
             <span class="badge badge-open">Максимум: ${formatScore(maxTotal)} баллов</span>
           </div>
           <p class="page-desc">
-            Запишите развёрнутые ответы в поля ниже. Дословного совпадения с конспектом не требуется — главное точно передать смысл, ключевые определения, даты, имена и термины.
+            Запишите ответы ниже. Доступна панель математических символов (<strong>∑ Символы</strong>), степени (<strong>x²</strong>), а также вставка фото нарисованной на бумаге схемы или рукописного решения прямо в поле ответа через <strong>Ctrl+V</strong> или кнопку <strong>📷 Картинка</strong>!
           </p>
         </div>
       </div>
 
-      <!-- Список вопросов билета + поля для ввода ответа -->
       ${qs
         .map(
           (q, idx) => `
@@ -1585,18 +1590,22 @@
               </span>
             </div>
 
-            <div style="font-size:1.08rem; font-weight:700; margin-bottom: 12px; white-space:pre-line;">${escapeHtml(q.question)}</div>
-            ${renderImagesHtml(q.images)}
+            <div class="rich-content-display" style="font-size:1.08rem; font-weight:700; margin-bottom: 12px;">
+              ${renderRichDisplay(q.questionHtml, q.question, q.images)}
+            </div>
 
             <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label" for="openAnsInput_${idx}">Ваш ответ на вопрос №${idx + 1}:</label>
-              <textarea
-                id="openAnsInput_${idx}"
-                class="textarea-control js-open-answer-textarea"
-                data-idx="${idx}"
-                rows="6"
-                placeholder="Введите ваш подробный ответ (определения, ключевые тезисы, даты, имена, примеры)..."
-              >${escapeHtml(q.studentAnswer)}</textarea>
+              <label class="form-label">Ваш ответ на вопрос №${idx + 1}:</label>
+              ${window.RichEditor.renderRichEditorHtml({
+                id: `openAnsRich_${idx}`,
+                initialHtml: q.studentAnswerHtml || escapeHtml(q.studentAnswer || ""),
+                placeholder:
+                  "Введите ваш ответ... Для математических знаков нажмите «∑ Символы», для вставки скриншота/фото схемы с листа — нажмите Ctrl+V или «📷 Картинка».",
+                minHeight: 140,
+                allowImages: true,
+                extraClass: "js-student-open-rich",
+                dataAttrs: `data-idx="${idx}"`
+              })}
             </div>
           </div>
         `
@@ -1605,7 +1614,7 @@
 
       <div class="card" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
         <div class="muted-text">
-          Проверьте, что ответили на все вопросы перед завершением.
+          ИИ проверит как набранный текст и формулы, так и вставленные вами в ответ фотографии схем/решений.
         </div>
         <button type="button" class="btn btn-open btn-lg" id="submitOpenExamToAiBtn">
           🤖 Завершить и отправить на проверку ИИ
@@ -1614,19 +1623,23 @@
     `;
 
     document.getElementById("exitOpenExamBtn")?.addEventListener("click", () => {
-      const hasTyped = qs.some((q) => q.studentAnswer.trim().length > 0);
-      if (hasTyped && !confirm("Выйти? Введённые ответы не будут сохранены.")) return;
+      const hasContent = qs.some(
+        (q) => q.studentAnswer.trim().length > 0 || (q.studentImages && q.studentImages.length > 0)
+      );
+      if (hasContent && !confirm("Выйти? Введённые ответы не будут сохранены.")) return;
       state.viewerSubscreen = "open_hub";
       render();
     });
 
-    root.querySelectorAll(".js-open-answer-textarea").forEach((ta) => {
-      ta.addEventListener("input", () => {
-        const idx = parseInt(ta.getAttribute("data-idx"), 10) || 0;
+    window.RichEditor.bindRichEditors(root, (editorEl, cleanHtml, plainText, images) => {
+      if (editorEl.classList.contains("js-student-open-rich")) {
+        const idx = parseInt(editorEl.getAttribute("data-idx"), 10) || 0;
         if (state.openExamQuestions[idx]) {
-          state.openExamQuestions[idx].studentAnswer = ta.value;
+          state.openExamQuestions[idx].studentAnswerHtml = cleanHtml;
+          state.openExamQuestions[idx].studentAnswer = plainText;
+          state.openExamQuestions[idx].studentImages = images;
         }
-      });
+      }
     });
 
     document.getElementById("submitOpenExamToAiBtn")?.addEventListener("click", async () => {
@@ -1705,6 +1718,15 @@
               ? "badge-warning"
               : "badge-danger";
 
+          const studentHtmlRendered = renderRichDisplay(
+            item.studentAnswerHtml,
+            item.studentAnswer
+          );
+          const refHtmlRendered = renderRichDisplay(
+            item.referenceAnswerHtml,
+            item.referenceAnswer
+          );
+
           return `
             <div class="card">
               <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
@@ -1717,15 +1739,14 @@
                 </div>
               </div>
 
-              <div style="font-weight:700; font-size:1.05rem; margin-bottom:10px; white-space:pre-line;">${escapeHtml(item.question)}</div>
-              ${renderImagesHtml(item.images)}
+              <div class="rich-content-display" style="font-weight:700; font-size:1.05rem; margin-bottom:10px;">
+                ${renderRichDisplay(item.questionHtml, item.question, item.images)}
+              </div>
 
               <div style="padding:12px 14px; border-radius:8px; background:var(--bg-subtle); margin-bottom:12px;">
                 <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); margin-bottom:4px;">ВАШ ОТВЕТ:</div>
-                <div style="white-space:pre-line; font-size:0.93rem;">${
-                  item.studentAnswer && item.studentAnswer.trim()
-                    ? escapeHtml(item.studentAnswer)
-                    : "<em>(Ответ не был записан)</em>"
+                <div class="rich-content-display" style="font-size:0.94rem;">${
+                  studentHtmlRendered || "<em>(Ответ не был записан)</em>"
                 }</div>
               </div>
 
@@ -1736,7 +1757,7 @@
                 </div>
 
                 <div class="feedback-panel missed">
-                  <div class="feedback-panel-title">⚠️ Что упущено (определения, даты, имена, термины):</div>
+                  <div class="feedback-panel-title">⚠️ Что упущено (определения, формулы, даты, имена, термины):</div>
                   <div>${escapeHtml(item.missedDetails)}</div>
                 </div>
 
@@ -1756,12 +1777,12 @@
               </div>
 
               ${
-                item.referenceAnswer
+                refHtmlRendered
                   ? `<details style="margin-top: 14px;">
                       <summary style="cursor:pointer; font-weight:700; color:var(--open-accent);">
                         📖 Сверить с эталонным ответом из конспекта
                       </summary>
-                      <div class="reference-answer-box">${escapeHtml(item.referenceAnswer)}</div>
+                      <div class="reference-answer-box rich-content-display">${refHtmlRendered}</div>
                     </details>`
                   : ""
               }
@@ -1813,7 +1834,7 @@
       <div class="page-header">
         <div>
           <h1 class="page-title">🛠️ Панель создателя</h1>
-          <p class="page-desc">Добавляйте закрытые и открытые тесты из <code>.docx</code>, редактируйте вопросы и публикуйте их для одногруппников.</p>
+          <p class="page-desc">Добавляйте закрытые и открытые тесты из <code>.docx</code>, форматируйте текст, формулы и картинки и публикуйте для одногруппников.</p>
         </div>
         <button type="button" class="btn btn-secondary btn-sm" id="logoutCreatorBtn">
           🔒 Выйти из режима создателя
@@ -1861,13 +1882,68 @@
     }
   }
 
+  function countEmptyOptionsInDraft(draft) {
+    if (draft.type !== "closed") return 0;
+    let count = 0;
+    for (const q of draft.questions) {
+      (q.options || []).forEach((optText, idx) => {
+        const html = q.optionsHtml?.[idx] || "";
+        if (!(optText || "").trim() && !html.includes("<img")) {
+          count++;
+        }
+      });
+    }
+    return count;
+  }
+
+  function cleanAllEmptyOptionsInDraft(draft) {
+    let removedTotal = 0;
+    for (const q of draft.questions) {
+      const opts = q.options || [];
+      const optsHtml = q.optionsHtml || [];
+      const newOpts = [];
+      const newOptsHtml = [];
+      let newCorrect = q.correctIndex;
+
+      for (let i = 0; i < opts.length; i++) {
+        const txt = (opts[i] || "").trim();
+        const html = (optsHtml[i] || "").trim();
+        const isEmpty = !txt && !html.includes("<img");
+
+        // Оставляем минимум 2 варианта, остальные пустые вычищаем
+        if (isEmpty && opts.length - removedInQCount(opts, optsHtml, i, newOpts.length) > 2) {
+          removedTotal++;
+          if (i === q.correctIndex) {
+            newCorrect = 0;
+          } else if (i < q.correctIndex) {
+            newCorrect = Math.max(0, newCorrect - 1);
+          }
+        } else {
+          newOpts.push(opts[i] || "");
+          newOptsHtml.push(optsHtml[i] || escapeHtml(opts[i] || ""));
+        }
+      }
+
+      if (newCorrect >= newOpts.length) newCorrect = 0;
+      q.options = newOpts;
+      q.optionsHtml = newOptsHtml;
+      q.correctIndex = newCorrect;
+    }
+    return removedTotal;
+  }
+
+  function removedInQCount(opts, optsHtml, curIdx, keptSoFar) {
+    const remainingAfter = opts.length - curIdx - 1;
+    return opts.length - (keptSoFar + 1 + remainingAfter);
+  }
+
   function renderCreatorEditorTab(container) {
     const d = state.draftTest;
     const existingSubjects = Array.from(new Set(state.summaries.map((s) => s.subject)));
     const unresolvedQuestions =
       d.type === "closed" ? d.questions.filter((q) => q.correctIndex < 0) : [];
+    const emptyOptsCount = countEmptyOptionsInDraft(d);
 
-    // Фильтруем список вопросов в редакторе
     const indexedQuestions = d.questions
       .map((q, realIdx) => ({ q, realIdx }))
       .filter(({ q }) => {
@@ -1905,7 +1981,7 @@
               id="draftSubjectInput"
               list="existingSubjectsDatalist"
               class="input-control"
-              placeholder="Например: Мультикультурализм"
+              placeholder="Например: Математический анализ"
               value="${escapeHtml(d.subject)}"
             />
             <datalist id="existingSubjectsDatalist">
@@ -1919,7 +1995,7 @@
               type="text"
               id="draftTitleInput"
               class="input-control"
-              placeholder="Например: Сессия 2026 / Коллоквиум"
+              placeholder="Например: Сессия / Экзамен"
               value="${escapeHtml(d.title)}"
             />
           </div>
@@ -1930,11 +2006,11 @@
           <div class="radio-cards">
             <div class="radio-card ${d.type === "closed" ? "selected" : ""}" id="pickTypeClosed">
               <div class="radio-card-title">📝 Закрытый тест</div>
-              <div class="radio-card-desc">Вопросы с вариантами ответов (A, B, C, D, E) и мгновенной проверкой.</div>
+              <div class="radio-card-desc">Вопросы с нумерацией 1., 2., 3... и вариантами A, B, C, D, E.</div>
             </div>
             <div class="radio-card ${d.type === "open" ? "selected" : ""}" id="pickTypeOpen">
               <div class="radio-card-title">🎤 Открытый экзамен (с ИИ)</div>
-              <div class="radio-card-desc">Экзаменационные билеты или устные вопросы с письменным вводом и проверкой ИИ-экзаменатором.</div>
+              <div class="radio-card-desc">Билеты или устные вопросы с формулами, инлайн-картинками и проверкой ИИ-экзаменатором.</div>
             </div>
           </div>
         </div>
@@ -1947,7 +2023,7 @@
                 <div class="radio-cards">
                   <div class="radio-card ${d.closedVariant === "A" ? "selected" : ""}" id="pickClosedVarA">
                     <div class="radio-card-title">🅰️ А-вариант</div>
-                    <div class="radio-card-desc">У каждого вопроса 5 вариантов ответа, и правильным ответом в исходном документе везде является вариант A.</div>
+                    <div class="radio-card-desc">У каждого вопроса варианты A–E, и правильным в исходном документе везде является вариант A.</div>
                   </div>
                   <div class="radio-card ${d.closedVariant === "mixed" ? "selected" : ""}" id="pickClosedVarMixed">
                     <div class="radio-card-title">🔀 Перемешанный (чёрный жирный Aptos)</div>
@@ -2025,7 +2101,6 @@
             `
         }
 
-        <!-- Загрузка файла .docx -->
         <div class="form-group" style="margin-top: 8px;">
           <label class="form-label">2. Сканирование документа Word (.docx)</label>
           <div class="dropzone" id="docxDropzone">
@@ -2036,10 +2111,8 @@
             <p class="muted-text" style="margin-top: 4px;">
               ${
                 d.type === "closed"
-                  ? d.closedVariant === "A"
-                    ? "Будут считаны вопросы 1, 2, 3... и варианты A–E (вариант A автоматически отметится правильным)."
-                    : "Будут считаны вопросы 1, 2, 3..., варианты A–E, картинки и найден правильный ответ с чёрным жирным шрифтом Aptos."
-                  : "Будут считаны вопросы, эталонные ответы под ними и встроенные в документ картинки."
+                  ? "Считываются вопросы 1., 2., 3..., варианты строго A–E (любой регистр), математические формулы Word и картинки."
+                  : "Считываются вопросы, эталонные ответы, формулы Word и точное чередование «термин — картинка» прямо внутри текста."
               }
             </p>
             ${
@@ -2065,11 +2138,14 @@
         </div>
       </div>
 
-      <!-- Предпросмотр и редактор распознанных вопросов -->
+      <!-- Предпросмотр и визуальный редактор вопросов -->
       <div class="card">
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
           <div>
             <h3>3. Предпросмотр и редактор вопросов (${d.questions.length})</h3>
+            <p class="muted-text" style="font-size:0.84rem;">
+              В любом поле можно выделять слова <b>жирным</b> / <u>подчёркнутым</u>, вставлять знаки <b>∑ Символы</b> и вставлять картинки из буфера через <b>Ctrl+V</b> прямо в место курсора!
+            </p>
             ${
               d.type === "open" && d.openVariant === "tickets" && d.questions.length > 0
                 ? `<p class="muted-text">Автоматически сформировано билетов: <strong>${Math.ceil(d.questions.length / (Number(d.questionsPerTicket) || 5))}</strong> (по ${d.questionsPerTicket} вопр.)</p>`
@@ -2077,7 +2153,14 @@
             }
           </div>
 
-          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            ${
+              d.type === "closed" && emptyOptsCount > 0
+                ? `<button type="button" class="btn btn-secondary btn-sm" id="cleanEmptyOptsBtn" title="Удалить пустые лишние варианты ответов во всех вопросах">
+                    🧹 Убрать пустые варианты (${emptyOptsCount})
+                  </button>`
+                : ""
+            }
             ${
               d.type === "closed" && unresolvedQuestions.length > 0
                 ? `<button type="button" class="btn btn-danger btn-sm" id="toggleUnresolvedFilterBtn">
@@ -2117,7 +2200,6 @@
       </div>
     `;
 
-    // Привязка полей формы
     document.getElementById("draftSubjectInput")?.addEventListener("input", (e) => {
       d.subject = e.target.value;
     });
@@ -2131,6 +2213,12 @@
       state.lastUploadedFileName = "";
       state.editorPage = 0;
       state.editorFilterUnresolved = false;
+      renderCreatorEditorTab(container);
+    });
+
+    document.getElementById("cleanEmptyOptsBtn")?.addEventListener("click", () => {
+      const removed = cleanAllEmptyOptionsInDraft(d);
+      showToast(`Удалено пустых вариантов ответа: ${removed}`, "success");
       renderCreatorEditorTab(container);
     });
 
@@ -2156,7 +2244,6 @@
 
     document.getElementById("pickClosedVarA")?.addEventListener("click", () => {
       d.closedVariant = "A";
-      // Если вопросы уже загружены, можем сразу проставить A
       if (d.questions.length > 0 && state.lastUploadedBuffer) {
         handleDocxBufferScan(state.lastUploadedBuffer, state.lastUploadedFileName, container);
       } else {
@@ -2201,7 +2288,6 @@
       }
     });
 
-    // Dropzone & File Input
     const dropzone = document.getElementById("docxDropzone");
     const fileInput = document.getElementById("docxFileInput");
 
@@ -2235,8 +2321,10 @@
           id: `q_${Date.now()}`,
           number: d.questions.length + 1,
           text: "",
+          textHtml: "",
           images: [],
           options: ["", "", "", "", ""],
+          optionsHtml: ["", "", "", "", ""],
           correctIndex: 0
         });
       } else {
@@ -2245,7 +2333,9 @@
           number: d.questions.length + 1,
           ticketNumber: Math.floor(d.questions.length / (Number(d.questionsPerTicket) || 5)) + 1,
           question: "",
+          questionHtml: "",
           referenceAnswer: "",
+          referenceAnswerHtml: "",
           images: []
         });
       }
@@ -2269,7 +2359,7 @@
     bindQuestionEditorControls(container, d);
 
     document.getElementById("saveDraftTestBtn")?.addEventListener("click", async () => {
-      await saveCurrentDraftTest(container);
+      await saveCurrentDraftTest();
     });
   }
 
@@ -2283,59 +2373,97 @@
 
   function renderEditorQuestionItemHtml(draft, q, realIdx) {
     if (draft.type === "closed") {
+      const initialQHtml = window.RichEditor.toDisplayHtml(q.textHtml, q.text, q.images);
+      const opts = q.options || [];
+
       return `
         <div class="ticket-question-block" data-qidx="${realIdx}">
           <div class="ticket-q-header">
-            <div style="display:flex; align-items:center; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <span class="badge badge-closed">Вопрос №${realIdx + 1}</span>
               ${
                 q.correctIndex < 0
                   ? `<span class="badge badge-danger">⚠️ Выберите правильный ответ</span>`
                   : `<span class="badge badge-success">Правильный: ${LETTERS[q.correctIndex] || q.correctIndex + 1}</span>`
               }
+              <span class="muted-text" style="font-size:0.8rem;">Вариантов: ${opts.length}</span>
             </div>
-            <div style="display:flex; gap:8px;">
-              <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
-                🖼️ + Картинка
-                <input type="file" accept="image/*" class="hidden js-attach-q-img" data-qidx="${realIdx}" />
-              </label>
-              <button type="button" class="btn btn-danger btn-sm js-delete-q" data-qidx="${realIdx}">🗑️</button>
-            </div>
+            <button type="button" class="btn btn-danger btn-sm js-delete-q" data-qidx="${realIdx}" title="Удалить весь вопрос">🗑️ Удалить вопрос</button>
           </div>
 
           <div class="form-group">
-            <textarea class="textarea-control js-edit-closed-text" data-qidx="${realIdx}" rows="2" placeholder="Текст вопроса...">${escapeHtml(q.text)}</textarea>
+            <label class="form-label">Текст вопроса (поддерживает B, U, ∑ символы и Ctrl+V картинок)</label>
+            ${window.RichEditor.renderRichEditorHtml({
+              id: `edClosedQ_${realIdx}`,
+              initialHtml: initialQHtml,
+              placeholder: "Текст вопроса... (вставляйте картинки прямо через Ctrl+V)",
+              minHeight: 72,
+              allowImages: true,
+              extraClass: "js-rich-closed-q",
+              dataAttrs: `data-qidx="${realIdx}"`
+            })}
           </div>
 
-          ${renderEditorImagesHtml(q.images, realIdx)}
-
+          <div class="form-label" style="margin-bottom:8px;">Варианты ответов (нажмите на букву слева, чтобы отметить правильный):</div>
           <div style="display:flex; flex-direction:column; gap:8px;">
-            ${(q.options || [])
-              .map(
-                (optText, oIdx) => `
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <button
-                    type="button"
-                    class="btn btn-sm ${q.correctIndex === oIdx ? "btn-success" : "btn-secondary"} js-set-correct-opt"
-                    data-qidx="${realIdx}"
-                    data-oidx="${oIdx}"
-                    title="Сделать этот вариант правильным"
-                    style="min-width: 42px;"
-                  >
-                    ${LETTERS[oIdx] || oIdx + 1} ${q.correctIndex === oIdx ? "✓" : ""}
-                  </button>
-                  <input
-                    type="text"
-                    class="input-control js-edit-opt-text"
-                    data-qidx="${realIdx}"
-                    data-oidx="${oIdx}"
-                    value="${escapeHtml(optText)}"
-                    placeholder="Вариант ${LETTERS[oIdx] || oIdx + 1}..."
-                  />
-                </div>
-              `
-              )
+            ${opts
+              .map((optText, oIdx) => {
+                const optInitHtml = window.RichEditor.toDisplayHtml(
+                  q.optionsHtml?.[oIdx],
+                  optText
+                );
+                return `
+                  <div style="display:flex; align-items:flex-start; gap:8px;">
+                    <button
+                      type="button"
+                      class="btn btn-sm ${q.correctIndex === oIdx ? "btn-success" : "btn-secondary"} js-set-correct-opt"
+                      data-qidx="${realIdx}"
+                      data-oidx="${oIdx}"
+                      title="Сделать вариант ${LETTERS[oIdx] || oIdx + 1} правильным"
+                      style="min-width: 46px; height: 38px; flex-shrink:0;"
+                    >
+                      ${LETTERS[oIdx] || oIdx + 1} ${q.correctIndex === oIdx ? "✓" : ""}
+                    </button>
+
+                    <div class="rich-editor-wrap" style="flex:1;" data-editor-id="edOpt_${realIdx}_${oIdx}">
+                      <div
+                        id="edOpt_${realIdx}_${oIdx}"
+                        class="rich-editable js-rich-closed-opt"
+                        contenteditable="true"
+                        data-qidx="${realIdx}"
+                        data-oidx="${oIdx}"
+                        data-placeholder="Вариант ${LETTERS[oIdx] || oIdx + 1}... (Ctrl+B жирный, Ctrl+U подчёрк., Ctrl+V фото)"
+                        style="min-height: 38px; padding: 7px 11px;"
+                      >${optInitHtml}</div>
+                    </div>
+
+                    <button
+                      type="button"
+                      class="btn btn-secondary btn-sm js-opt-math-btn"
+                      data-target="edOpt_${realIdx}_${oIdx}"
+                      title="Вставить математический символ в этот вариант"
+                      style="height: 38px; flex-shrink:0;"
+                    >∑</button>
+
+                    <button
+                      type="button"
+                      class="btn btn-danger btn-sm js-delete-opt"
+                      data-qidx="${realIdx}"
+                      data-oidx="${oIdx}"
+                      title="Удалить этот вариант ответа"
+                      style="height: 38px; flex-shrink:0;"
+                      ${opts.length <= 2 ? "disabled" : ""}
+                    >✕</button>
+                  </div>
+                `;
+              })
               .join("")}
+          </div>
+
+          <div style="margin-top: 10px;">
+            <button type="button" class="btn btn-secondary btn-sm js-add-opt" data-qidx="${realIdx}">
+              ➕ Добавить вариант ответа
+            </button>
           </div>
         </div>
       `;
@@ -2347,6 +2475,13 @@
         ? `<span class="badge badge-open">Билет №${q.ticketNumber || Math.floor(realIdx / (draft.questionsPerTicket || 5)) + 1}</span>`
         : "";
 
+    const initOpenQHtml = window.RichEditor.toDisplayHtml(q.questionHtml, q.question, q.images);
+    const initOpenRefHtml = window.RichEditor.toDisplayHtml(
+      q.referenceAnswerHtml,
+      q.referenceAnswer,
+      []
+    );
+
     return `
       <div class="ticket-question-block" data-qidx="${realIdx}">
         <div class="ticket-q-header">
@@ -2354,71 +2489,80 @@
             <span class="badge badge-open">Вопрос №${realIdx + 1}</span>
             ${ticketBadge}
           </div>
-          <div style="display:flex; gap:8px;">
-            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
-              🖼️ + Картинка
-              <input type="file" accept="image/*" class="hidden js-attach-q-img" data-qidx="${realIdx}" />
-            </label>
-            <button type="button" class="btn btn-danger btn-sm js-delete-q" data-qidx="${realIdx}">🗑️</button>
-          </div>
+          <button type="button" class="btn btn-danger btn-sm js-delete-q" data-qidx="${realIdx}">🗑️ Удалить вопрос</button>
         </div>
 
         <div class="form-group">
           <label class="form-label">Формулировка вопроса</label>
-          <textarea class="textarea-control js-edit-open-q" data-qidx="${realIdx}" rows="2" placeholder="Текст вопроса билета...">${escapeHtml(q.question)}</textarea>
+          ${window.RichEditor.renderRichEditorHtml({
+            id: `edOpenQ_${realIdx}`,
+            initialHtml: initOpenQHtml,
+            placeholder: "Текст вопроса билета... (можно вставлять формулы ∑ и картинки через Ctrl+V)",
+            minHeight: 76,
+            allowImages: true,
+            extraClass: "js-rich-open-q",
+            dataAttrs: `data-qidx="${realIdx}"`
+          })}
         </div>
-
-        ${renderEditorImagesHtml(q.images, realIdx)}
 
         <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label">Эталонный ответ (для чтения студентами и ориентира ИИ-экзаменатора)</label>
-          <textarea class="textarea-control js-edit-open-ref" data-qidx="${realIdx}" rows="4" placeholder="Эталонный ответ из лекций / учебника...">${escapeHtml(q.referenceAnswer)}</textarea>
+          <label class="form-label">Эталонный ответ (поддерживает чередование «термин — картинка (Ctrl+V), термин — картинка»)</label>
+          ${window.RichEditor.renderRichEditorHtml({
+            id: `edOpenRef_${realIdx}`,
+            initialHtml: initOpenRefHtml,
+            placeholder:
+              "Эталонный ответ... Поставьте курсор после нужного термина и нажмите Ctrl+V, чтобы вставить картинку ровно под этим термином!",
+            minHeight: 135,
+            allowImages: true,
+            extraClass: "js-rich-open-ref",
+            dataAttrs: `data-qidx="${realIdx}"`
+          })}
         </div>
-      </div>
-    `;
-  }
-
-  function renderEditorImagesHtml(images, qIdx) {
-    if (!Array.isArray(images) || !images.length) return "";
-    return `
-      <div class="question-images">
-        ${images
-          .map(
-            (src, imgIdx) => `
-            <div style="position:relative; display:inline-block;">
-              <img src="${src}" class="question-img-thumb js-zoomable-img" style="max-height:160px;" alt="Изображение" />
-              <button
-                type="button"
-                class="btn btn-danger btn-sm js-remove-q-img"
-                data-qidx="${qIdx}"
-                data-imgidx="${imgIdx}"
-                style="position:absolute; top:6px; right:6px; padding:2px 8px;"
-                title="Удалить картинку"
-              >✕</button>
-            </div>
-          `
-          )
-          .join("")}
       </div>
     `;
   }
 
   function bindQuestionEditorControls(container, draft) {
-    container.querySelectorAll(".js-edit-closed-text").forEach((el) => {
-      el.addEventListener("input", () => {
-        const idx = parseInt(el.getAttribute("data-qidx"), 10);
-        if (draft.questions[idx]) draft.questions[idx].text = el.value;
+    // Подключаем все RichEditor-поля (вопросы, варианты, эталонные ответы)
+    window.RichEditor.bindRichEditors(container, (editorEl, cleanHtml, plainText) => {
+      const qIdx = parseInt(editorEl.getAttribute("data-qidx"), 10);
+      const item = draft.questions[qIdx];
+      if (!item) return;
+
+      if (editorEl.classList.contains("js-rich-closed-q")) {
+        item.textHtml = cleanHtml;
+        item.text = plainText;
+        item.images = []; // Все изображения теперь хранятся прямо инлайн в textHtml
+      } else if (editorEl.classList.contains("js-rich-closed-opt")) {
+        const oIdx = parseInt(editorEl.getAttribute("data-oidx"), 10);
+        if (!Array.isArray(item.optionsHtml)) {
+          item.optionsHtml = (item.options || []).map((t) => escapeHtml(t));
+        }
+        item.options[oIdx] = plainText;
+        item.optionsHtml[oIdx] = cleanHtml;
+      } else if (editorEl.classList.contains("js-rich-open-q")) {
+        item.questionHtml = cleanHtml;
+        item.question = plainText;
+        item.images = [];
+      } else if (editorEl.classList.contains("js-rich-open-ref")) {
+        item.referenceAnswerHtml = cleanHtml;
+        item.referenceAnswer = plainText;
+      }
+    });
+
+    // Кнопка ∑ для вариантов ответа закрытого теста
+    container.querySelectorAll(".js-opt-math-btn").forEach((btn) => {
+      btn.addEventListener("mousedown", (e) => e.preventDefault());
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-target");
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          window.RichEditor.openMathPalette(btn, targetEl);
+        }
       });
     });
 
-    container.querySelectorAll(".js-edit-opt-text").forEach((el) => {
-      el.addEventListener("input", () => {
-        const qIdx = parseInt(el.getAttribute("data-qidx"), 10);
-        const oIdx = parseInt(el.getAttribute("data-oidx"), 10);
-        if (draft.questions[qIdx]) draft.questions[qIdx].options[oIdx] = el.value;
-      });
-    });
-
+    // Выбор правильного варианта ответа
     container.querySelectorAll(".js-set-correct-opt").forEach((btn) => {
       btn.addEventListener("click", () => {
         const qIdx = parseInt(btn.getAttribute("data-qidx"), 10);
@@ -2430,54 +2574,55 @@
       });
     });
 
-    container.querySelectorAll(".js-edit-open-q").forEach((el) => {
-      el.addEventListener("input", () => {
-        const idx = parseInt(el.getAttribute("data-qidx"), 10);
-        if (draft.questions[idx]) draft.questions[idx].question = el.value;
+    // Удаление конкретного варианта ответа
+    container.querySelectorAll(".js-delete-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qIdx = parseInt(btn.getAttribute("data-qidx"), 10);
+        const oIdx = parseInt(btn.getAttribute("data-oidx"), 10);
+        const q = draft.questions[qIdx];
+        if (!q || !Array.isArray(q.options)) return;
+        if (q.options.length <= 2) {
+          showToast("В закрытом вопросе должно оставаться минимум 2 варианта ответа.", "error");
+          return;
+        }
+        if (!Array.isArray(q.optionsHtml)) {
+          q.optionsHtml = q.options.map((t) => escapeHtml(t));
+        }
+        q.options.splice(oIdx, 1);
+        q.optionsHtml.splice(oIdx, 1);
+
+        if (q.correctIndex === oIdx) {
+          q.correctIndex = 0;
+        } else if (oIdx < q.correctIndex) {
+          q.correctIndex = Math.max(0, q.correctIndex - 1);
+        }
+        renderCreatorEditorTab(container);
       });
     });
 
-    container.querySelectorAll(".js-edit-open-ref").forEach((el) => {
-      el.addEventListener("input", () => {
-        const idx = parseInt(el.getAttribute("data-qidx"), 10);
-        if (draft.questions[idx]) draft.questions[idx].referenceAnswer = el.value;
+    // Добавление нового варианта ответа
+    container.querySelectorAll(".js-add-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qIdx = parseInt(btn.getAttribute("data-qidx"), 10);
+        const q = draft.questions[qIdx];
+        if (!q) return;
+        q.options = q.options || [];
+        if (!Array.isArray(q.optionsHtml)) {
+          q.optionsHtml = q.options.map((t) => escapeHtml(t));
+        }
+        q.options.push("");
+        q.optionsHtml.push("");
+        renderCreatorEditorTab(container);
       });
     });
 
+    // Удаление вопроса целиком
     container.querySelectorAll(".js-delete-q").forEach((btn) => {
       btn.addEventListener("click", () => {
         const idx = parseInt(btn.getAttribute("data-qidx"), 10);
         draft.questions.splice(idx, 1);
         recalculateTicketNumbers(draft);
         renderCreatorEditorTab(container);
-      });
-    });
-
-    container.querySelectorAll(".js-remove-q-img").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const qIdx = parseInt(btn.getAttribute("data-qidx"), 10);
-        const imgIdx = parseInt(btn.getAttribute("data-imgidx"), 10);
-        if (draft.questions[qIdx]?.images) {
-          draft.questions[qIdx].images.splice(imgIdx, 1);
-          renderCreatorEditorTab(container);
-        }
-      });
-    });
-
-    container.querySelectorAll(".js-attach-q-img").forEach((input) => {
-      input.addEventListener("change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const qIdx = parseInt(input.getAttribute("data-qidx"), 10);
-        const reader = new FileReader();
-        reader.onload = () => {
-          if (draft.questions[qIdx]) {
-            draft.questions[qIdx].images = draft.questions[qIdx].images || [];
-            draft.questions[qIdx].images.push(reader.result);
-            renderCreatorEditorTab(container);
-          }
-        };
-        reader.readAsDataURL(file);
       });
     });
   }
@@ -2492,7 +2637,6 @@
       state.lastUploadedBuffer = buffer;
       state.lastUploadedFileName = file.name;
 
-      // Если предмет ещё не вписан — аккуратно подставим имя файла без расширения
       if (!state.draftTest.subject.trim()) {
         state.draftTest.subject = file.name.replace(/\.docx$/i, "").trim();
       }
@@ -2514,7 +2658,7 @@
         state.editorPage = 0;
         state.editorFilterUnresolved = false;
         if (questions.length === 0) {
-          showToast("В документе не удалось найти закрытые вопросы с вариантами ответов.", "error");
+          showToast("В документе не удалось найти закрытые вопросы с вариантами A–E.", "error");
         } else if (unresolvedCount > 0) {
           showToast(
             `Распознано ${questions.length} вопр. Проверьте ${unresolvedCount} вопр. без выделенного ответа.`,
@@ -2544,7 +2688,7 @@
     }
   }
 
-  async function saveCurrentDraftTest(container) {
+  async function saveCurrentDraftTest() {
     const d = state.draftTest;
     if (!d.subject.trim()) {
       showToast("Пожалуйста, укажите название предмета!", "error");
@@ -2583,7 +2727,6 @@
       questions: d.questions
     });
 
-    // Тихо обновляем public_tests/ на диске, если сайт запущен через local_server.py
     try {
       await window.ExamStorage.publishToLocalDisk();
     } catch (_) {}
@@ -2729,7 +2872,7 @@
       <div class="card">
         <h3 style="margin-bottom: 8px;">🚀 Публикация тестов для одногруппников (GitHub Pages / Vercel)</h3>
         <p class="muted-text" style="margin-bottom: 16px;">
-          Чтобы тесты, которые вы загрузили в своём браузере, сразу появились по общей ссылке у всех одногруппников на <strong>Vercel</strong> или <strong>GitHub Pages</strong>, нажмите публикацию в ваш GitHub-репозиторий (или скачайте файл <code>tests-data.json</code> и положите его в папку <code>public_tests/</code>).
+          Чтобы тесты и правки, которые вы сохранили в своём браузере, сразу появились по общей ссылке у всех одногруппников на <strong>Vercel</strong> или <strong>GitHub Pages</strong>, нажмите публикацию в ваш GitHub-репозиторий.
         </p>
 
         <div class="form-grid">
@@ -2766,7 +2909,7 @@
       <div class="card">
         <h3 style="margin-bottom: 8px;">🤖 Настройки ИИ-экзаменатора (для открытых билетов)</h3>
         <p class="muted-text" style="margin-bottom: 16px;">
-          Ваш ключ и инструкция строгого университетского экзаменатора уже преднастроены и готовы к работе.
+          Если ключ <code>GEMINI_API_KEY</code> уже задан в настройках Vercel, поле API-ключа ниже можно оставлять пустым.
         </p>
 
         <div class="form-grid">
@@ -2775,8 +2918,8 @@
             <input type="text" id="aiModelInput" class="input-control" value="${escapeHtml(aiModel)}" />
           </div>
           <div class="form-group">
-            <label class="form-label">API Ключ (Vertex AI Express / Gemini API)</label>
-            <input type="password" id="aiKeyInput" class="input-control" value="${escapeHtml(aiKey)}" />
+            <label class="form-label">Локальный API Ключ (необязательно на Vercel)</label>
+            <input type="password" id="aiKeyInput" class="input-control" placeholder="Используется GEMINI_API_KEY с сервера Vercel" value="${escapeHtml(aiKey)}" />
           </div>
         </div>
 
@@ -2918,7 +3061,6 @@
       }
     });
 
-    // Закрытие модалки зума картинки
     const zoomModal = document.getElementById("imageZoomModal");
     document.getElementById("closeImageZoomBtn")?.addEventListener("click", () => {
       zoomModal?.classList.add("hidden");
@@ -2927,18 +3069,28 @@
       if (e.target === zoomModal) zoomModal.classList.add("hidden");
     });
 
-    // Делегирование клика по картинкам для зума
+    // Зум по клику на картинки ТОЛЬКО вне полей редактирования (чтобы в редакторе картинку можно было спокойно выделить/удалить)
     document.body.addEventListener("click", (e) => {
       const target = e.target;
-      if (target && target.classList && target.classList.contains("js-zoomable-img")) {
+      if (
+        target &&
+        target.tagName === "IMG" &&
+        (target.classList.contains("js-zoomable-img") || target.classList.contains("inline-rich-img")) &&
+        !target.closest(".rich-editable")
+      ) {
         openImageZoom(target.getAttribute("src"));
       }
     });
 
-    // Горячие клавиши во время закрытого теста (стрелки влево/вправо и цифры 1-5)
+    // Горячие клавиши во время закрытого теста
     document.addEventListener("keydown", (e) => {
       if (state.mode !== "viewer" || state.viewerSubscreen !== "closed_quiz") return;
-      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+      if (
+        ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName) ||
+        document.activeElement?.isContentEditable
+      ) {
+        return;
+      }
 
       if (e.key === "ArrowRight" && state.quizCurrentIdx < state.quizQuestions.length - 1) {
         goToQuizQuestion(state.quizCurrentIdx + 1);

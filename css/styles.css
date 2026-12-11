@@ -1058,3 +1058,234 @@ body {
     padding: 16px;
   }
 }
+
+
+/* ==================== RICH EDITOR & INLINE IMAGES & MATH PALETTE ==================== */
+.rich-editor-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.rich-editor-wrap:focus-within {
+  border-color: var(--primary);
+}
+
+.rich-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 9px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.rich-tool-btn {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  user-select: none;
+  transition: all 0.12s;
+}
+
+.rich-tool-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.rich-tool-accent {
+  color: var(--open-accent);
+  border-color: rgba(124, 58, 237, 0.35);
+  background: var(--open-soft);
+}
+
+.rich-tool-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 2px;
+}
+
+.rich-editable {
+  padding: 11px 13px;
+  outline: none;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.rich-editable:empty::before {
+  content: attr(data-placeholder);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.rich-editable.drag-target {
+  background: var(--primary-soft);
+}
+
+.inline-rich-img {
+  display: block;
+  max-width: min(100%, 520px);
+  max-height: 340px;
+  margin: 8px 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: #ffffff;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.rich-editable .inline-rich-img {
+  cursor: pointer;
+}
+
+.rich-content-display {
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.rich-content-display p,
+.rich-content-display div {
+  margin-bottom: 6px;
+}
+
+.rich-content-display p:last-child,
+.rich-content-display div:last-child {
+  margin-bottom: 0;
+}
+
+/* Отображение математических дробей из Word OMML */
+.math-expr {
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-size: 1.05em;
+}
+
+.math-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  font-size: 0.92em;
+  line-height: 1.15;
+}
+
+.math-frac-num {
+  border-bottom: 1px solid currentColor;
+  padding: 0 3px 1px;
+}
+
+.math-frac-den {
+  padding: 1px 3px 0;
+}
+
+/* Палитра математических символов */
+.math-palette-popup {
+  position: absolute;
+  z-index: 150;
+  width: min(460px, calc(100vw - 24px));
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 14px;
+}
+
+.math-palette-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 0.93rem;
+}
+
+.math-palette-close {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.math-palette-search-row {
+  margin-bottom: 10px;
+}
+
+.math-palette-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.math-cat-btn {
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.math-cat-btn.active {
+  background: var(--open-accent);
+  color: #ffffff;
+  border-color: var(--open-accent);
+}
+
+.math-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 5px;
+  max-height: 230px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.math-sym-btn {
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-subtle);
+  color: var(--text);
+  font-size: 1.04rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.12s;
+}
+
+.math-sym-btn.wide {
+  grid-column: span 2;
+  font-size: 0.88rem;
+}
+
+.math-sym-btn:hover {
+  border-color: var(--open-accent);
+  background: var(--open-soft);
+  color: var(--open-accent);
+}
+
+.math-palette-hint {
+  margin-top: 9px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}

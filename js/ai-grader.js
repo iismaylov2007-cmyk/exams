@@ -1,7 +1,7 @@
 /**
  * Модуль проверки открытых экзаменационных билетов и вопросов с помощью ИИ (gemini-3.5-flash-lite).
- * Автоматически использует серверный прокси /api/grade (на Vercel и локальном сервере)
- * с прямым клиентским фолбэком для статического хостинга.
+ * Поддерживает проверку как текстовых ответов (включая математические символы и формулы),
+ * так и вставленных студентом фотографий рукописных решений, схем и графиков!
  */
 
 (function (global) {
@@ -9,6 +9,7 @@
 
   const DEFAULT_API_KEY = "";
   const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+  const MAX_TOTAL_IMAGE_CHARS = 3500000; // Защита от лимита 4.5MB на Vercel Serverless
 
   const DEFAULT_SYSTEM_INSTRUCTION = `Ты — строгий экзаменатор университета.
 
@@ -41,11 +42,36 @@
     return { mimeType: m[1], data: m[2].replace(/\s+/g, "") };
   }
 
+  function dedupeImages(list) {
+    const out = [];
+    const seen = new Set();
+    for (const src of list || []) {
+      if (!src || typeof src !== "string") continue;
+      const sig = `${src.length}:${src.slice(0, 80)}:${src.slice(-40)}`;
+      if (!seen.has(sig)) {
+        seen.add(sig);
+        out.push(src);
+      }
+    }
+    return out;
+  }
+
+  function appendDirectImages(parts, urls, label) {
+    if (!Array.isArray(urls) || !urls.length) return;
+    const parsed = urls.map(parseDataUrl).filter(Boolean);
+    if (!parsed.length) return;
+    parts.push({ text: `\n[${label} — изображений: ${parsed.length}]\n` });
+    for (const img of parsed) {
+      parts.push({ inlineData: img });
+    }
+  }
+
   function buildDirectPayload(items, systemInstruction) {
     const parts = [
       {
         text:
-          "Проверь письменные ответы студента на экзаменационные вопросы ниже строго по твоей инструкции.\n" +
+          "Проверь ответы студента на экзаменационные вопросы ниже строго по твоей инструкции.\n" +
+          "Студент может приложить фото нарисованной схемы, графика или рукописного математического решения — обязательно внимательно проверь все прикреплённые студентом изображения!\n" +
           "Верни ответ СТРОГО в формате JSON объекта со структурой:\n" +
           '{\n' +
           '  "results": [\n' +
@@ -54,8 +80,8 @@
           '      "score": <оценка от 0 до maxPoints>,\n' +
           '      "verdict": "<краткий вердикт в 3-7 слов>",\n' +
           '      "correctPoints": "<что в ответе студента раскрыто верно по смыслу>",\n' +
-          '      "missedDetails": "<какие важные определения, даты, имена, факты и термины упущены>",\n' +
-          '      "errorsToFix": "<фактические ошибки/неточности и что конкретно нужно исправить и подучить>",\n' +
+          '      "missedDetails": "<какие важные определения, формулы, даты, имена, факты и термины упущены>",\n' +
+          '      "errorsToFix": "<фактические или математические ошибки/неточности и что конкретно нужно исправить и подучить>",\n' +
           '      "detailedFeedback": "<объективное итоговое объяснение оценки от лица строгого экзаменатора>"\n' +
           '    }\n' +
           '  ],\n' +
@@ -72,29 +98,30 @@
           ? item.referenceAnswer.trim()
           : "(Эталонный ответ в документе отсутствует — проверяй по строгим академическим знаниям университетского курса)";
 
-      let block =
-        `\n--- ВОПРОС (index: ${item.index}, Номер: ${item.questionNumber || item.index + 1}, Максимум баллов: ${maxPts}) ---\n` +
-        `Формулировка вопроса:\n${item.question || ""}\n\n` +
-        `Эталонный ответ (для сверки фактов, дат, имён, определений и смысла):\n${refText}\n\n` +
-        `Ответ студента:\n${item.studentAnswer || ""}\n`;
+      parts.push({
+        text:
+          `\n=== ВОПРОС (index: ${item.index}, Номер: ${item.questionNumber || item.index + 1}, Максимум баллов: ${maxPts}) ===\n` +
+          `Формулировка вопроса:\n${item.question || ""}\n`
+      });
+      appendDirectImages(parts, item.questionImages, "Изображение к условию вопроса");
 
-      const imgs = Array.isArray(item.images) ? item.images : [];
-      if (imgs.length > 0) {
-        block += `(К этому вопросу прикреплено изображений: ${imgs.length})\n`;
-      }
-      parts.push({ text: block });
+      parts.push({
+        text: `\nЭталонный ответ:\n${refText}\n`
+      });
+      appendDirectImages(parts, item.referenceImages, "Изображение из эталонного ответа");
 
-      for (const imgUrl of imgs) {
-        const parsed = parseDataUrl(imgUrl);
-        if (parsed) {
-          parts.push({ inlineData: parsed });
-        }
-      }
+      const stText =
+        item.studentAnswer && item.studentAnswer.trim()
+          ? item.studentAnswer.trim()
+          : "(Студент отправил свой ответ на фото/схеме ниже)";
+      parts.push({
+        text: `\nОтвет СТУДЕНТА:\n${stText}\n`
+      });
+      appendDirectImages(parts, item.studentImages, "ФОТО / СХЕМА ОТВЕТА СТУДЕНТА");
     }
 
     return {
       systemInstruction: {
-        role: "system",
         parts: [{ text: (systemInstruction && systemInstruction.trim()) || DEFAULT_SYSTEM_INSTRUCTION }]
       },
       contents: [{ role: "user", parts }],
@@ -120,15 +147,16 @@
 
   async function callDirectBrowserFallback(items, config) {
     const apiKey = (config.apiKey && config.apiKey.trim()) || DEFAULT_API_KEY;
+    if (!apiKey) {
+      throw new Error("Укажите API-ключ Gemini в настройках Vercel (GEMINI_API_KEY) или в Режиме создателя → Настройки ИИ.");
+    }
     const requestedModel = (config.model && config.model.trim()) || DEFAULT_MODEL;
     const models = [requestedModel, ...FALLBACK_MODELS.filter((m) => m !== requestedModel)];
     const payloadStr = JSON.stringify(buildDirectPayload(items, config.systemInstruction));
 
     let lastErr = null;
     for (const model of models) {
-      const baseUrl = apiKey.startsWith("AIza")
-        ? `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`
-        : `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const baseUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
       try {
         const resp = await fetch(baseUrl, {
@@ -142,8 +170,8 @@
           const parsed = extractJsonText(JSON.parse(text));
           return { modelUsed: model, ...parsed };
         }
-        if (resp.status === 404) {
-          lastErr = new Error(`Модель ${model} не найдена (404)`);
+        if (resp.status === 404 || resp.status === 429) {
+          lastErr = new Error(`Модель ${model} недоступна (${resp.status})`);
           continue;
         }
         let msg = text;
@@ -153,13 +181,6 @@
         throw new Error(`Ошибка API (${resp.status}): ${msg}`);
       } catch (err) {
         lastErr = err;
-        // Если сетевая/CORS ошибка на GitHub Pages, даём понятную подсказку про Vercel
-        if (err instanceof TypeError && /fetch|network/i.test(err.message)) {
-          throw new Error(
-            "Браузер заблокировал прямой CORS-запрос к Vertex AI на статическом хостинге. " +
-              "Для работы ИИ-проверки разверните этот же GitHub-репозиторий на Vercel (там автоматически заработает встроенный серверный прокси /api/grade) или запустите local_server.py."
-          );
-        }
         break;
       }
     }
@@ -176,29 +197,70 @@
 
     const nonEmptyItems = [];
     const resultsByIndex = new Map();
+    let usedImageBudget = 0;
+
+    const takeWithinBudget = (imgs) => {
+      const accepted = [];
+      for (const src of imgs) {
+        if (usedImageBudget + src.length <= MAX_TOTAL_IMAGE_CHARS) {
+          accepted.push(src);
+          usedImageBudget += src.length;
+        }
+      }
+      return accepted;
+    };
 
     submissions.forEach((sub, idx) => {
       const maxPts = Number(sub.maxPoints) || 10;
-      const ans = (sub.studentAnswer || "").trim();
-      if (!ans) {
+
+      // Извлекаем текст и вставленные картинки из Rich HTML ответа студента
+      const parsedStudent = global.RichEditor
+        ? global.RichEditor.extractTextAndImagesFromHtml(sub.studentAnswerHtml || "")
+        : { text: sub.studentAnswer || "", images: [] };
+
+      const ansText = (parsedStudent.text || sub.studentAnswer || "").trim();
+      const studentImgs = dedupeImages([
+        ...(parsedStudent.images || []),
+        ...(sub.studentImages || [])
+      ]);
+
+      // Если нет НИ текста, НИ вставленной студентом картинки/схемы — тогда 0 баллов без расхода токенов
+      if (!ansText && studentImgs.length === 0) {
         resultsByIndex.set(idx, {
           index: idx,
           score: 0,
           maxPoints: maxPts,
           verdict: "Ответ не дан",
           correctPoints: "Поле ответа оставлено пустым.",
-          missedDetails: "Пропущен весь материал по вопросу: ключевые определения, факты, даты и термины.",
+          missedDetails: "Пропущен весь материал по вопросу: ключевые определения, формулы, факты и термины.",
           errorsToFix: "Внимательно изучите эталонный ответ ниже и попробуйте сдать вопрос повторно.",
-          detailedFeedback: "Ответ отсутствует, поэтому строго выставляется 0 баллов."
+          detailedFeedback: "Ответ отсутствует (нет ни текста, ни прикреплённой схемы/решения), поэтому выставляется 0 баллов."
         });
       } else {
+        const parsedQ = global.RichEditor
+          ? global.RichEditor.extractTextAndImagesFromHtml(sub.questionHtml || "")
+          : { text: sub.question || "", images: [] };
+        const parsedRef = global.RichEditor
+          ? global.RichEditor.extractTextAndImagesFromHtml(sub.referenceAnswerHtml || "")
+          : { text: sub.referenceAnswer || "", images: [] };
+
+        const qImgs = dedupeImages([...(sub.images || []), ...(parsedQ.images || [])]);
+        const refImgs = dedupeImages(parsedRef.images || []).slice(0, 3);
+
+        // Приоритет бюджета картинок: 1) Фото ответа студента, 2) Картинки условия вопроса, 3) Картинки эталона
+        const budgetedStudentImgs = takeWithinBudget(studentImgs);
+        const budgetedQuestionImgs = takeWithinBudget(qImgs);
+        const budgetedRefImgs = takeWithinBudget(refImgs);
+
         nonEmptyItems.push({
           index: idx,
           questionNumber: sub.questionNumber || idx + 1,
-          question: sub.question,
-          referenceAnswer: sub.referenceAnswer || "",
-          studentAnswer: ans,
-          images: sub.images || [],
+          question: parsedQ.text || sub.question || "",
+          referenceAnswer: parsedRef.text || sub.referenceAnswer || "",
+          studentAnswer: ansText,
+          questionImages: budgetedQuestionImgs,
+          referenceImages: budgetedRefImgs,
+          studentImages: budgetedStudentImgs,
           maxPoints: maxPts
         });
       }
@@ -233,15 +295,10 @@
           aiResponse = data;
         }
       } catch (err) {
-        if (err instanceof SyntaxError) {
+        if (err instanceof SyntaxError || location.protocol === "file:") {
           shouldFallbackDirect = true;
         } else if (!shouldFallbackDirect) {
-          // Если локально открыт file:// без сервера
-          if (location.protocol === "file:") {
-            shouldFallbackDirect = true;
-          } else {
-            throw err;
-          }
+          throw err;
         }
       }
 
@@ -287,8 +344,11 @@
         ...r,
         questionNumber: sub.questionNumber || idx + 1,
         question: sub.question,
+        questionHtml: sub.questionHtml || "",
         referenceAnswer: sub.referenceAnswer || "",
+        referenceAnswerHtml: sub.referenceAnswerHtml || "",
         studentAnswer: sub.studentAnswer || "",
+        studentAnswerHtml: sub.studentAnswerHtml || "",
         images: sub.images || []
       };
     });

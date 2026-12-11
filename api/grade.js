@@ -32,11 +32,27 @@ function parseDataUrl(dataUrl) {
   return { mimeType: match[1], data: match[2].replace(/\s+/g, "") };
 }
 
+function appendImagesToParts(parts, urls, label) {
+  if (!Array.isArray(urls) || urls.length === 0) return;
+  const valid = urls.map(parseDataUrl).filter(Boolean);
+  if (!valid.length) return;
+  parts.push({ text: `\n[${label} — приложено изображений: ${valid.length}]\n` });
+  for (const img of valid) {
+    parts.push({
+      inlineData: {
+        mimeType: img.mimeType,
+        data: img.data
+      }
+    });
+  }
+}
+
 function buildGeminiPayload(items, systemInstruction, includeSchema = true) {
   const parts = [];
   parts.push({
     text:
-      "Проверь письменные ответы студента на экзаменационные вопросы ниже строго по твоей инструкции.\n" +
+      "Проверь ответы студента на экзаменационные вопросы ниже строго по твоей инструкции.\n" +
+      "Обрати особое внимание: студент может приложить к своему ответу фото нарисованной от руки схемы, графика или рукописного математического решения — обязательно внимательно прочитай и проверь всё содержимое изображений ответа студента (формулы, обозначения, стрелки, вычисления)!\n" +
       "Верни ответ СТРОГО в формате JSON объекта со структурой:\n" +
       '{\n' +
       '  "results": [\n' +
@@ -44,9 +60,9 @@ function buildGeminiPayload(items, systemInstruction, includeSchema = true) {
       '      "index": <число index из вопроса>,\n' +
       '      "score": <оценка от 0 до maxPoints>,\n' +
       '      "verdict": "<краткий вердикт в 3-7 слов>",\n' +
-      '      "correctPoints": "<что в ответе студента раскрыто верно по смыслу>",\n' +
-      '      "missedDetails": "<какие важные определения, даты, имена, факты и термины упущены>",\n' +
-      '      "errorsToFix": "<фактические ошибки/неточности и что конкретно нужно исправить и подучить>",\n' +
+      '      "correctPoints": "<что в ответе (и на схеме/фото студента) раскрыто верно по смыслу>",\n' +
+      '      "missedDetails": "<какие важные определения, формулы, даты, имена, факты и термины упущены>",\n' +
+      '      "errorsToFix": "<фактические или математические ошибки/неточности и что конкретно нужно исправить и подучить>",\n' +
       '      "detailedFeedback": "<объективное итоговое объяснение оценки от лица строгого экзаменатора>"\n' +
       '    }\n' +
       '  ],\n' +
@@ -62,29 +78,38 @@ function buildGeminiPayload(items, systemInstruction, includeSchema = true) {
         ? item.referenceAnswer.trim()
         : "(Эталонный ответ в документе отсутствует — проверяй по строгим академическим знаниям университетского курса)";
 
-    let block =
-      `\n--- ВОПРОС (index: ${item.index}, Номер: ${item.questionNumber || item.index + 1}, Максимум баллов: ${maxPts}) ---\n` +
-      `Формулировка вопроса:\n${item.question || ""}\n\n` +
-      `Эталонный ответ (для сверки фактов, дат, имён, определений и смысла):\n${refText}\n\n` +
-      `Ответ студента:\n${item.studentAnswer || ""}\n`;
-
-    const imgs = Array.isArray(item.images) ? item.images : [];
-    if (imgs.length > 0) {
-      block += `(К этому вопросу прикреплено изображений: ${imgs.length})\n`;
-    }
+    const block =
+      `\n=== ВОПРОС (index: ${item.index}, Номер: ${item.questionNumber || item.index + 1}, Максимум баллов: ${maxPts}) ===\n` +
+      `Формулировка вопроса:\n${item.question || ""}\n`;
     parts.push({ text: block });
 
-    for (const imgUrl of imgs) {
-      const parsed = parseDataUrl(imgUrl);
-      if (parsed) {
-        parts.push({
-          inlineData: {
-            mimeType: parsed.mimeType,
-            data: parsed.data
-          }
-        });
-      }
-    }
+    // 1. Картинки самого условия вопроса
+    const qImages = Array.isArray(item.questionImages)
+      ? item.questionImages
+      : Array.isArray(item.images)
+      ? item.images
+      : [];
+    appendImagesToParts(parts, qImages, "Изображение к УСЛОВИЮ вопроса");
+
+    // 2. Эталонный ответ (+ картинки эталона, если переданы)
+    parts.push({
+      text: `\nЭталонный ответ преподавателя (ориентир по фактам, формулам, терминам, датам и смыслу):\n${refText}\n`
+    });
+    appendImagesToParts(parts, item.referenceImages, "Изображение из ЭТАЛОННОГО ответа преподавателя");
+
+    // 3. Текст ответа студента + фото/схемы, вставленные самим студентом!
+    const studentText =
+      item.studentAnswer && item.studentAnswer.trim()
+        ? item.studentAnswer.trim()
+        : "(Текстовая часть пуста — студент отправил свой ответ в виде прикреплённого фото/схемы ниже)";
+    parts.push({
+      text: `\nОтвет СТУДЕНТА:\n${studentText}\n`
+    });
+    appendImagesToParts(
+      parts,
+      item.studentImages,
+      "ФОТО / СХЕМА / РЕШЕНИЕ, ПРИКРЕПЛЁННОЕ СТУДЕНТОМ В ОТВЕТЕ (проверь его!)"
+    );
   }
 
   const generationConfig = {
@@ -187,8 +212,6 @@ module.exports = async function handler(req, res) {
 
     let lastError = null;
 
-    // Сначала пробуем бесплатный Gemini API (generativelanguage.googleapis.com) по всем моделям,
-    // и только если сам ключ предназначен исключительно для Vertex AI — пробуем aiplatform.googleapis.com
     const providers = [
       (m) => `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,
       (m) => `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(m)}:generateContent`
@@ -231,21 +254,16 @@ module.exports = async function handler(req, res) {
 
           lastError = { status: upstream.status, model, message: errMsg };
 
-          // 404 — пробуем следующее имя модели у этого же провайдера
           if (upstream.status === 404) {
             break;
           }
-          // 400 со схемой — пробуем без строгой схемы
           if (upstream.status === 400 && useSchema) {
             continue;
           }
-          // 429 (квота исчерпана) — сразу возвращаем понятную ошибку
           if (upstream.status === 429) {
-            return res.status(429).json({
-              error: `Превышен лимит запросов API (429): ${errMsg}`
-            });
+            // Если текущая модель упёрлась в минутный/суточный лимит — пробуем следующую резервную Flash-Lite модель!
+            break;
           }
-          // 401/403 — на первом провайдере переключаемся на второй провайдер (на случай чистого Vertex-ключа)
           if (upstream.status === 401 || upstream.status === 403) {
             providerAuthFailed = true;
             break;
