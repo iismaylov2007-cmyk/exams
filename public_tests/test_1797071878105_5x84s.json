@@ -1,0 +1,7054 @@
+{
+  "id": "test_1797071878105_5x84s",
+  "subject": "Мультимедиа",
+  "title": "Мультимедиа",
+  "type": "closed",
+  "closedVariant": "mixed",
+  "openVariant": null,
+  "pointsPerQuestion": 1,
+  "questionsPerTicket": 5,
+  "questions": [
+    {
+      "id": "q_1",
+      "number": 1,
+      "text": "Для чего используется Scene?",
+      "textHtml": "Для чего используется Scene?",
+      "images": [],
+      "options": [
+        "Настройка ActionScript",
+        "Работа со звуком",
+        "Применение фильтров",
+        "Импорт символов",
+        "Разделение проекта на логические части"
+      ],
+      "optionsHtml": [
+        "Настройка ActionScript",
+        "Работа со звуком",
+        "Применение фильтров",
+        "Импорт символов",
+        "Разделение проекта на логические части"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_2",
+      "number": 2,
+      "text": "Где настраивается размер сцены?",
+      "textHtml": "Где настраивается размер сцены?",
+      "images": [],
+      "options": [
+        "View",
+        "Document Properties",
+        "Edit → Layout",
+        "Publish Settings",
+        "Modify → Scene"
+      ],
+      "optionsHtml": [
+        "View",
+        "Document Properties",
+        "Edit → Layout",
+        "Publish Settings",
+        "Modify → Scene"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_3",
+      "number": 3,
+      "text": "Какой тип символа поддерживает скрипты?",
+      "textHtml": "Какой тип символа поддерживает скрипты?",
+      "images": [],
+      "options": [
+        "MovieClip",
+        "Layer",
+        "Shape",
+        "Graphic",
+        "Bitmap"
+      ],
+      "optionsHtml": [
+        "MovieClip",
+        "Layer",
+        "Shape",
+        "Graphic",
+        "Bitmap"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_4",
+      "number": 4,
+      "text": "В каком формате Flash экспортирует видео?",
+      "textHtml": "В каком формате Flash экспортирует видео?",
+      "images": [],
+      "options": [
+        "MOV",
+        "MPEG",
+        "AVI",
+        "FLV",
+        "MKV"
+      ],
+      "optionsHtml": [
+        "MOV",
+        "MPEG",
+        "AVI",
+        "FLV",
+        "MKV"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_5",
+      "number": 5,
+      "text": "Что такое Timeline в Flash?",
+      "textHtml": "Что такое Timeline в Flash?",
+      "images": [],
+      "options": [
+        "Библиотека символов",
+        "Модуль экспорта",
+        "Редактор аудио",
+        "Панель управления анимацией по кадрам",
+        "Панель редактирования кода"
+      ],
+      "optionsHtml": [
+        "Библиотека символов",
+        "Модуль экспорта",
+        "Редактор аудио",
+        "Панель управления анимацией по кадрам",
+        "Панель редактирования кода"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_6",
+      "number": 6,
+      "text": "Что делает Optimize Curves?",
+      "textHtml": "Что делает Optimize Curves?",
+      "images": [],
+      "options": [
+        "Увеличивает яркость",
+        "Удаляет звук",
+        "Добавляет фильтры",
+        "Масштабирует проект",
+        "Упрощает линии и снижает размер файла"
+      ],
+      "optionsHtml": [
+        "Увеличивает яркость",
+        "Удаляет звук",
+        "Добавляет фильтры",
+        "Масштабирует проект",
+        "Упрощает линии и снижает размер файла"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_7",
+      "number": 7,
+      "text": "Где можно включить прозрачный фон при экспорте?",
+      "textHtml": "Где можно включить прозрачный фон при экспорте?",
+      "images": [],
+      "options": [
+        "Actions",
+        "Edit → Document",
+        "Tools",
+        "Publish Settings",
+        "Control → Background"
+      ],
+      "optionsHtml": [
+        "Actions",
+        "Edit → Document",
+        "Tools",
+        "Publish Settings",
+        "Control → Background"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_8",
+      "number": 8,
+      "text": "В каком формате Flash импортирует звук?",
+      "textHtml": "В каком формате Flash импортирует звук?",
+      "images": [],
+      "options": [
+        "Все перечисленные",
+        "WAV",
+        "MP3",
+        "AIF",
+        "Только MP3"
+      ],
+      "optionsHtml": [
+        "Все перечисленные",
+        "WAV",
+        "MP3",
+        "AIF",
+        "Только MP3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_9",
+      "number": 9,
+      "text": "Как экспортировать проект в видео?",
+      "textHtml": "Как экспортировать проект в видео?",
+      "images": [],
+      "options": [
+        "Modify → Export",
+        "Insert → Video",
+        "File → Export → Export Movie",
+        "Tools → Video",
+        "Control → Export"
+      ],
+      "optionsHtml": [
+        "Modify → Export",
+        "Insert → Video",
+        "File → Export → Export Movie",
+        "Tools → Video",
+        "Control → Export"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_10",
+      "number": 10,
+      "text": "Какой инструмент создаёт прямоугольники?",
+      "textHtml": "Какой инструмент создаёт прямоугольники?",
+      "images": [],
+      "options": [
+        "Pen",
+        "Shape Tool",
+        "Brush",
+        "Pencil",
+        "Rectangle Tool"
+      ],
+      "optionsHtml": [
+        "Pen",
+        "Shape Tool",
+        "Brush",
+        "Pencil",
+        "Rectangle Tool"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_11",
+      "number": 11,
+      "text": "Какой тип файла можно импортировать как FLV?",
+      "textHtml": "Какой тип файла можно импортировать как FLV?",
+      "images": [],
+      "options": [
+        "Только MOV",
+        "MOV",
+        "AVI",
+        "Все перечисленные",
+        "MP4"
+      ],
+      "optionsHtml": [
+        "Только MOV",
+        "MOV",
+        "AVI",
+        "Все перечисленные",
+        "MP4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_12",
+      "number": 12,
+      "text": "Какой вид Tweening создаёт перемещение объекта?",
+      "textHtml": "Какой вид Tweening создаёт перемещение объекта?",
+      "images": [],
+      "options": [
+        "Pixel",
+        "Shape",
+        "Form",
+        "Alpha",
+        "Motion"
+      ],
+      "optionsHtml": [
+        "Pixel",
+        "Shape",
+        "Form",
+        "Alpha",
+        "Motion"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_13",
+      "number": 13,
+      "text": "Какая функция запускает звук?",
+      "textHtml": "Какая функция запускает звук?",
+      "images": [],
+      "options": [
+        "play()",
+        "startSound()",
+        "Sound()",
+        "addSound()",
+        "beginSound()"
+      ],
+      "optionsHtml": [
+        "play()",
+        "startSound()",
+        "Sound()",
+        "addSound()",
+        "beginSound()"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_14",
+      "number": 14,
+      "text": "Что означает Bandwidth Profiler?",
+      "textHtml": "Что означает Bandwidth Profiler?",
+      "images": [],
+      "options": [
+        "Оценка скорости проигрывания в Интернете",
+        "Включение маски",
+        "Проверка ошибок",
+        "Проверка звука",
+        "Настройка слоев"
+      ],
+      "optionsHtml": [
+        "Оценка скорости проигрывания в Интернете",
+        "Включение маски",
+        "Проверка ошибок",
+        "Проверка звука",
+        "Настройка слоев"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_15",
+      "number": 15,
+      "text": "Чтобы проиграть звук в кнопке, требуется:",
+      "textHtml": "Чтобы проиграть звук в кнопке, требуется:",
+      "images": [],
+      "options": [
+        "Добавить как Stream",
+        "Добавить как Stop",
+        "Добавить как Loop",
+        "Добавить в Library",
+        "Добавить как Event"
+      ],
+      "optionsHtml": [
+        "Добавить как Stream",
+        "Добавить как Stop",
+        "Добавить как Loop",
+        "Добавить в Library",
+        "Добавить как Event"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_16",
+      "number": 16,
+      "text": "Как выполнить переход к сцене?",
+      "textHtml": "Как выполнить переход к сцене?",
+      "images": [],
+      "options": [
+        "nextScene()",
+        "switchScene()",
+        "goScene()",
+        "scene()",
+        "gotoScene()"
+      ],
+      "optionsHtml": [
+        "nextScene()",
+        "switchScene()",
+        "goScene()",
+        "scene()",
+        "gotoScene()"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_17",
+      "number": 17,
+      "text": "Что означает Sync=Stream?",
+      "textHtml": "Что означает Sync=Stream?",
+      "images": [],
+      "options": [
+        "Звук не привязан к кадрам",
+        "Звук повторяется",
+        "Звук при необходимости обрезается",
+        "Звук проигрывается только один раз",
+        "Звук отключён"
+      ],
+      "optionsHtml": [
+        "Звук не привязан к кадрам",
+        "Звук повторяется",
+        "Звук при необходимости обрезается",
+        "Звук проигрывается только один раз",
+        "Звук отключён"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_18",
+      "number": 18,
+      "text": "Какой тип графики использует Macromedia Flash?",
+      "textHtml": "Какой тип графики использует Macromedia Flash?",
+      "images": [],
+      "options": [
+        "Текстуры высокого разрешения",
+        "Только векторную",
+        "3D-графику",
+        "Только растровую",
+        "Векторную и растровую"
+      ],
+      "optionsHtml": [
+        "Текстуры высокого разрешения",
+        "Только векторную",
+        "3D-графику",
+        "Только растровую",
+        "Векторную и растровую"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_19",
+      "number": 19,
+      "text": "В какой панели задаётся Easing?",
+      "textHtml": "В какой панели задаётся Easing?",
+      "images": [],
+      "options": [
+        "Tools",
+        "Library",
+        "Scene",
+        "Properties",
+        "Edit"
+      ],
+      "optionsHtml": [
+        "Tools",
+        "Library",
+        "Scene",
+        "Properties",
+        "Edit"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_20",
+      "number": 20,
+      "text": "Какой формат экспортирует Flash как автономный файл?",
+      "textHtml": "Какой формат экспортирует Flash как автономный файл?",
+      "images": [],
+      "options": [
+        "APP",
+        "BIN",
+        "EXE Projector",
+        "DMG",
+        "ISO"
+      ],
+      "optionsHtml": [
+        "APP",
+        "BIN",
+        "EXE Projector",
+        "DMG",
+        "ISO"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_21",
+      "number": 21,
+      "text": "Что такое Easing?",
+      "textHtml": "Что такое Easing?",
+      "images": [],
+      "options": [
+        "Масштабирование",
+        "Добавление фильтра",
+        "Освещение",
+        "Скорость импорта",
+        "Изменение темпа анимации"
+      ],
+      "optionsHtml": [
+        "Масштабирование",
+        "Добавление фильтра",
+        "Освещение",
+        "Скорость импорта",
+        "Изменение темпа анимации"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_22",
+      "number": 22,
+      "text": "Какая функция останавливает анимацию?",
+      "textHtml": "Какая функция останавливает анимацию?",
+      "images": [],
+      "options": [
+        "Stop()",
+        "Break()",
+        "End()",
+        "Close()",
+        "Freeze()"
+      ],
+      "optionsHtml": [
+        "Stop()",
+        "Break()",
+        "End()",
+        "Close()",
+        "Freeze()"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_23",
+      "number": 23,
+      "text": "Что такое Keyframe?",
+      "textHtml": "Что такое Keyframe?",
+      "images": [],
+      "options": [
+        "Ключевой кадр",
+        "Кадр звука",
+        "Пустой кадр",
+        "Нерабочая точка",
+        "Скриптовый кадр"
+      ],
+      "optionsHtml": [
+        "Ключевой кадр",
+        "Кадр звука",
+        "Пустой кадр",
+        "Нерабочая точка",
+        "Скриптовый кадр"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_24",
+      "number": 24,
+      "text": "Что делает Test Movie?",
+      "textHtml": "Что делает Test Movie?",
+      "images": [],
+      "options": [
+        "Запускает SWF для тестирования",
+        "Редактирует звук",
+        "Останавливает проигрывание",
+        "Удаляет символы",
+        "Делает скриншот"
+      ],
+      "optionsHtml": [
+        "Запускает SWF для тестирования",
+        "Редактирует звук",
+        "Останавливает проигрывание",
+        "Удаляет символы",
+        "Делает скриншот"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_25",
+      "number": 25,
+      "text": "В каком меню выполняется импорт медиа?",
+      "textHtml": "В каком меню выполняется импорт медиа?",
+      "images": [],
+      "options": [
+        "Control",
+        "Modify",
+        "Window",
+        "Insert",
+        "File"
+      ],
+      "optionsHtml": [
+        "Control",
+        "Modify",
+        "Window",
+        "Insert",
+        "File"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_26",
+      "number": 26,
+      "text": "Какой тип звука проигрывается полностью без привязки к кадрам?",
+      "textHtml": "Какой тип звука проигрывается полностью без привязки к кадрам?",
+      "images": [],
+      "options": [
+        "Static",
+        "Sync",
+        "Stream",
+        "Event",
+        "Loop"
+      ],
+      "optionsHtml": [
+        "Static",
+        "Sync",
+        "Stream",
+        "Event",
+        "Loop"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_27",
+      "number": 27,
+      "text": "Какой инструмент отвечает за рисование прямых линий?",
+      "textHtml": "Какой инструмент отвечает за рисование прямых линий?",
+      "images": [],
+      "options": [
+        "Pencil",
+        "Line",
+        "Brush",
+        "Eraser",
+        "Pen"
+      ],
+      "optionsHtml": [
+        "Pencil",
+        "Line",
+        "Brush",
+        "Eraser",
+        "Pen"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_28",
+      "number": 28,
+      "text": "Что означает Stop() в анимации?",
+      "textHtml": "Что означает Stop() в анимации?",
+      "images": [],
+      "options": [
+        "Включить прозрачность",
+        "Включить Mask",
+        "Запустить звук",
+        "Остановить текущий клип",
+        "Перейти к следующему кадру"
+      ],
+      "optionsHtml": [
+        "Включить прозрачность",
+        "Включить Mask",
+        "Запустить звук",
+        "Остановить текущий клип",
+        "Перейти к следующему кадру"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_29",
+      "number": 29,
+      "text": "Какая панель управляет свойствами объектов?",
+      "textHtml": "Какая панель управляет свойствами объектов?",
+      "images": [],
+      "options": [
+        "Window",
+        "Actions",
+        "Properties",
+        "Library",
+        "Tools"
+      ],
+      "optionsHtml": [
+        "Window",
+        "Actions",
+        "Properties",
+        "Library",
+        "Tools"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_30",
+      "number": 30,
+      "text": "Какой формат используется для встраиваемого видео Flash?",
+      "textHtml": "Какой формат используется для встраиваемого видео Flash?",
+      "images": [],
+      "options": [
+        "MOV",
+        "AVI",
+        "MPEG",
+        "MKV",
+        "FLV"
+      ],
+      "optionsHtml": [
+        "MOV",
+        "AVI",
+        "MPEG",
+        "MKV",
+        "FLV"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_31",
+      "number": 31,
+      "text": "Какие элементы относятся к мультимедиа в Flash?",
+      "textHtml": "Какие элементы относятся к мультимедиа в Flash?",
+      "images": [],
+      "options": [
+        "Только изображения",
+        "Только текст",
+        "Только аудио",
+        "Изображения, аудио и видео",
+        "Только видео"
+      ],
+      "optionsHtml": [
+        "Только изображения",
+        "Только текст",
+        "Только аудио",
+        "Изображения, аудио и видео",
+        "Только видео"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_32",
+      "number": 32,
+      "text": "Shape Hints используются для:",
+      "textHtml": "Shape Hints используются для:",
+      "images": [],
+      "options": [
+        "Точного выбора цвета",
+        "Указания соответствий при Shape Tween",
+        "Управления импортом",
+        "Настройки сцены",
+        "Создания кнопок"
+      ],
+      "optionsHtml": [
+        "Точного выбора цвета",
+        "Указания соответствий при Shape Tween",
+        "Управления импортом",
+        "Настройки сцены",
+        "Создания кнопок"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_33",
+      "number": 33,
+      "text": "Можно ли защитить SWF от копирования?",
+      "textHtml": "Можно ли защитить SWF от копирования?",
+      "images": [],
+      "options": [
+        "Нет",
+        "Да, через Password",
+        "Частично — через Obfuscation",
+        "Только через Mask",
+        "Через Zip"
+      ],
+      "optionsHtml": [
+        "Нет",
+        "Да, через Password",
+        "Частично — через Obfuscation",
+        "Только через Mask",
+        "Через Zip"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_34",
+      "number": 34,
+      "text": "Где можно регулировать громкость?",
+      "textHtml": "Где можно регулировать громкость?",
+      "images": [],
+      "options": [
+        "Actions → SoundVolume",
+        "Tools → Sound",
+        "Modify → Volume",
+        "View",
+        "Envelope в настройках звука"
+      ],
+      "optionsHtml": [
+        "Actions → SoundVolume",
+        "Tools → Sound",
+        "Modify → Volume",
+        "View",
+        "Envelope в настройках звука"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_35",
+      "number": 35,
+      "text": "Что делает команда unloadMovie()?",
+      "textHtml": "Что делает команда unloadMovie()?",
+      "images": [],
+      "options": [
+        "Загружает новый MovieClip",
+        "Объединяет слои",
+        "Конвертирует символ",
+        "Скрывает Timeline",
+        "Удаляет MovieClip"
+      ],
+      "optionsHtml": [
+        "Загружает новый MovieClip",
+        "Объединяет слои",
+        "Конвертирует символ",
+        "Скрывает Timeline",
+        "Удаляет MovieClip"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_36",
+      "number": 36,
+      "text": "Что означает Loop?",
+      "textHtml": "Что означает Loop?",
+      "images": [],
+      "options": [
+        "Обрезать звук",
+        "Остановить звук",
+        "Повторять звук",
+        "Понизить частоту",
+        "Увеличить громкость"
+      ],
+      "optionsHtml": [
+        "Обрезать звук",
+        "Остановить звук",
+        "Повторять звук",
+        "Понизить частоту",
+        "Увеличить громкость"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_37",
+      "number": 37,
+      "text": "Как добавить обработчик событий?",
+      "textHtml": "Как добавить обработчик событий?",
+      "images": [],
+      "options": [
+        "actionAdd",
+        "scriptEvent",
+        "newListener",
+        "addEventListener",
+        "setEvent"
+      ],
+      "optionsHtml": [
+        "actionAdd",
+        "scriptEvent",
+        "newListener",
+        "addEventListener",
+        "setEvent"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_38",
+      "number": 38,
+      "text": "Где задаются параметры звука?",
+      "textHtml": "Где задаются параметры звука?",
+      "images": [],
+      "options": [
+        "Properties",
+        "Tools",
+        "Edit",
+        "Timeline",
+        "Library"
+      ],
+      "optionsHtml": [
+        "Properties",
+        "Tools",
+        "Edit",
+        "Timeline",
+        "Library"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_39",
+      "number": 39,
+      "text": "Какой тип слоя служит для указания движения объекта?",
+      "textHtml": "Какой тип слоя служит для указания движения объекта?",
+      "images": [],
+      "options": [
+        "Motion",
+        "Shape",
+        "Guide",
+        "Mask",
+        "Onion"
+      ],
+      "optionsHtml": [
+        "Motion",
+        "Shape",
+        "Guide",
+        "Mask",
+        "Onion"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_40",
+      "number": 40,
+      "text": "Какой тип символа используется для взаимодействия?",
+      "textHtml": "Какой тип символа используется для взаимодействия?",
+      "images": [],
+      "options": [
+        "Layer",
+        "MovieClip",
+        "Button",
+        "Shape",
+        "Graphic"
+      ],
+      "optionsHtml": [
+        "Layer",
+        "MovieClip",
+        "Button",
+        "Shape",
+        "Graphic"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_41",
+      "number": 41,
+      "text": "Что делает кнопка Insert Frame?",
+      "textHtml": "Что делает кнопка Insert Frame?",
+      "images": [],
+      "options": [
+        "Удаляет слой",
+        "Удлиняет анимацию",
+        "Объединяет слои",
+        "Вставляет пустой кадр",
+        "Вставляет ключевой кадр"
+      ],
+      "optionsHtml": [
+        "Удаляет слой",
+        "Удлиняет анимацию",
+        "Объединяет слои",
+        "Вставляет пустой кадр",
+        "Вставляет ключевой кадр"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_42",
+      "number": 42,
+      "text": "Что произойдёт при установке Empty Keyframe?",
+      "textHtml": "Что произойдёт при установке Empty Keyframe?",
+      "images": [],
+      "options": [
+        "Удалится звук",
+        "Произойдёт импорт объекта",
+        "Слой сотрётся полностью",
+        "Слой станет невидимым",
+        "Кадр будет пустым"
+      ],
+      "optionsHtml": [
+        "Удалится звук",
+        "Произойдёт импорт объекта",
+        "Слой сотрётся полностью",
+        "Слой станет невидимым",
+        "Кадр будет пустым"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_43",
+      "number": 43,
+      "text": "Какой инструмент используется для создания кривых линий?",
+      "textHtml": "Какой инструмент используется для создания кривых линий?",
+      "images": [],
+      "options": [
+        "Brush",
+        "Pencil",
+        "Transform",
+        "Line",
+        "Pen"
+      ],
+      "optionsHtml": [
+        "Brush",
+        "Pencil",
+        "Transform",
+        "Line",
+        "Pen"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_44",
+      "number": 44,
+      "text": "Как называется обработчик щелчка мыши?",
+      "textHtml": "Как называется обработчик щелчка мыши?",
+      "images": [],
+      "options": [
+        "onPress",
+        "whenClick",
+        "onClick",
+        "pressButton",
+        "clickEvent"
+      ],
+      "optionsHtml": [
+        "onPress",
+        "whenClick",
+        "onClick",
+        "pressButton",
+        "clickEvent"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_45",
+      "number": 45,
+      "text": "Какой слой позволяет скрывать или показывать часть изображения?",
+      "textHtml": "Какой слой позволяет скрывать или показывать часть изображения?",
+      "images": [],
+      "options": [
+        "Motion",
+        "Text",
+        "Mask",
+        "Tween",
+        "Guide"
+      ],
+      "optionsHtml": [
+        "Motion",
+        "Text",
+        "Mask",
+        "Tween",
+        "Guide"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_46",
+      "number": 46,
+      "text": "Какое расширение имеет основной файл проекта Flash?",
+      "textHtml": "Какое расширение имеет основной файл проекта Flash?",
+      "images": [],
+      "options": [
+        ".mov",
+        ". fla",
+        ". swf",
+        ".mp4",
+        ".exe"
+      ],
+      "optionsHtml": [
+        ".mov",
+        ". fla",
+        ". swf",
+        ".mp4",
+        ".exe"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_47",
+      "number": 47,
+      "text": "Какой параметр отвечает за прозрачность?",
+      "textHtml": "Какой параметр отвечает за прозрачность?",
+      "images": [],
+      "options": [
+        "Saturation",
+        "Brightness",
+        "Mix",
+        "Tint",
+        "Alpha"
+      ],
+      "optionsHtml": [
+        "Saturation",
+        "Brightness",
+        "Mix",
+        "Tint",
+        "Alpha"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_48",
+      "number": 48,
+      "text": "Где хранятся символы Flash?",
+      "textHtml": "Где хранятся символы Flash?",
+      "images": [],
+      "options": [
+        "В панели Timeline",
+        "В меню View",
+        "В ToolBox",
+        "В Properties",
+        "В Library"
+      ],
+      "optionsHtml": [
+        "В панели Timeline",
+        "В меню View",
+        "В ToolBox",
+        "В Properties",
+        "В Library"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_49",
+      "number": 49,
+      "text": "Какой фильтр создаёт тень?",
+      "textHtml": "Какой фильтр создаёт тень?",
+      "images": [],
+      "options": [
+        "Alpha",
+        "Drop Shadow",
+        "Glow",
+        "Blur",
+        "Brighten"
+      ],
+      "optionsHtml": [
+        "Alpha",
+        "Drop Shadow",
+        "Glow",
+        "Blur",
+        "Brighten"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_50",
+      "number": 50,
+      "text": "Как называется область, в которой создаются объекты анимации?",
+      "textHtml": "Как называется область, в которой создаются объекты анимации?",
+      "images": [],
+      "options": [
+        "Stage",
+        "Canvas",
+        "Playground",
+        "Workbench",
+        "Scene"
+      ],
+      "optionsHtml": [
+        "Stage",
+        "Canvas",
+        "Playground",
+        "Workbench",
+        "Scene"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_51",
+      "number": 51,
+      "text": "Какой объект имеет собственную Timeline?",
+      "textHtml": "Какой объект имеет собственную Timeline?",
+      "images": [],
+      "options": [
+        "MovieClip",
+        "Mask",
+        "Layer",
+        "Bitmap",
+        "Shape"
+      ],
+      "optionsHtml": [
+        "MovieClip",
+        "Mask",
+        "Layer",
+        "Bitmap",
+        "Shape"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_52",
+      "number": 52,
+      "text": "Что означает FPS?",
+      "textHtml": "Что означает FPS?",
+      "images": [],
+      "options": [
+        "Frames per Second",
+        "Flash Production System",
+        "Frames per Symbol",
+        "File Processing Speed",
+        "Frame Priority Setting"
+      ],
+      "optionsHtml": [
+        "Frames per Second",
+        "Flash Production System",
+        "Frames per Symbol",
+        "File Processing Speed",
+        "Frame Priority Setting"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_53",
+      "number": 53,
+      "text": "Какой инструмент помогает выравнивать объекты?",
+      "textHtml": "Какой инструмент помогает выравнивать объекты?",
+      "images": [],
+      "options": [
+        "Grid",
+        "Guidelines",
+        "Order",
+        "Align",
+        "Ruler"
+      ],
+      "optionsHtml": [
+        "Grid",
+        "Guidelines",
+        "Order",
+        "Align",
+        "Ruler"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_54",
+      "number": 54,
+      "text": "Как скрыть слой?",
+      "textHtml": "Как скрыть слой?",
+      "images": [],
+      "options": [
+        "Remove",
+        "Lock",
+        "Ghost mode",
+        "Hide",
+        "Eye icon"
+      ],
+      "optionsHtml": [
+        "Remove",
+        "Lock",
+        "Ghost mode",
+        "Hide",
+        "Eye icon"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_55",
+      "number": 55,
+      "text": "Какая функция включает просмотр промежуточных кадров?",
+      "textHtml": "Какая функция включает просмотр промежуточных кадров?",
+      "images": [],
+      "options": [
+        "Layer Map",
+        "Grid",
+        "Motion Preview",
+        "Alpha Preview",
+        "Onion Skin"
+      ],
+      "optionsHtml": [
+        "Layer Map",
+        "Grid",
+        "Motion Preview",
+        "Alpha Preview",
+        "Onion Skin"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_56",
+      "number": 56,
+      "text": "Какая команда переходит на кадр 10?",
+      "textHtml": "Какая команда переходит на кадр 10?",
+      "images": [],
+      "options": [
+        "gotoFrame(10)",
+        "goto(10)",
+        "next(10)",
+        "gotoAndStop(10)",
+        "frame(10)"
+      ],
+      "optionsHtml": [
+        "gotoFrame(10)",
+        "goto(10)",
+        "next(10)",
+        "gotoAndStop(10)",
+        "frame(10)"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_57",
+      "number": 57,
+      "text": "В каком меню находится команда Publish?",
+      "textHtml": "В каком меню находится команда Publish?",
+      "images": [],
+      "options": [
+        "Control",
+        "Insert",
+        "Modify",
+        "File",
+        "View"
+      ],
+      "optionsHtml": [
+        "Control",
+        "Insert",
+        "Modify",
+        "File",
+        "View"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_58",
+      "number": 58,
+      "text": "Что относится к мультимедийному объекту в PowerPoint?",
+      "textHtml": "Что относится к мультимедийному объекту в PowerPoint?",
+      "images": [],
+      "options": [
+        ") Сноски",
+        ") Видео и аудио",
+        ") Колонтитулы",
+        ") Таблицы",
+        ") Формулы"
+      ],
+      "optionsHtml": [
+        ") Сноски",
+        ") Видео и аудио",
+        ") Колонтитулы",
+        ") Таблицы",
+        ") Формулы"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_59",
+      "number": 59,
+      "text": "Какой цвет отображает успешный Motion Tween?",
+      "textHtml": "Какой цвет отображает успешный Motion Tween?",
+      "images": [],
+      "options": [
+        "Синий",
+        "Оранжевый",
+        "Зеленый",
+        "Фиолетовый",
+        "Красный"
+      ],
+      "optionsHtml": [
+        "Синий",
+        "Оранжевый",
+        "Зеленый",
+        "Фиолетовый",
+        "Красный"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_60",
+      "number": 60,
+      "text": "Можно ли проигрывать звук внутри MovieClip?",
+      "textHtml": "Можно ли проигрывать звук внутри MovieClip?",
+      "images": [],
+      "options": [
+        "Нет.",
+        "Можно",
+        "Только в Button",
+        "Только через Timeline",
+        "Только через ActionScript"
+      ],
+      "optionsHtml": [
+        "Нет.",
+        "Можно",
+        "Только в Button",
+        "Только через Timeline",
+        "Только через ActionScript"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_61",
+      "number": 61,
+      "text": "Какой вид Tweening создаёт изменение формы объекта?",
+      "textHtml": "Какой вид Tweening создаёт изменение формы объекта?",
+      "images": [],
+      "options": [
+        "Classic Tween",
+        "Shape Tween",
+        "Bitmap Tween",
+        "Motion Tween",
+        "Form Tween"
+      ],
+      "optionsHtml": [
+        "Classic Tween",
+        "Shape Tween",
+        "Bitmap Tween",
+        "Motion Tween",
+        "Form Tween"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_62",
+      "number": 62,
+      "text": "Как называется конечный публикуемый файл в Flash?",
+      "textHtml": "Как называется конечный публикуемый файл в Flash?",
+      "images": [],
+      "options": [
+        "MOV",
+        "FLA",
+        "FLV",
+        "ASF",
+        "SWF"
+      ],
+      "optionsHtml": [
+        "MOV",
+        "FLA",
+        "FLV",
+        "ASF",
+        "SWF"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_63",
+      "number": 63,
+      "text": "Какая функция перемещает MovieClip?",
+      "textHtml": "Какая функция перемещает MovieClip?",
+      "images": [],
+      "options": [
+        "transform()",
+        "move()",
+        "\\_x и \\_y",
+        "run()",
+        "animate()"
+      ],
+      "optionsHtml": [
+        "transform()",
+        "move()",
+        "\\_x и \\_y",
+        "run()",
+        "animate()"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_64",
+      "number": 64,
+      "text": "Какой тип синхронизации устраняет «накладку» звуков?",
+      "textHtml": "Какой тип синхронизации устраняет «накладку» звуков?",
+      "images": [],
+      "options": [
+        "Stop",
+        "Stream",
+        "Auto",
+        "Event",
+        "Start"
+      ],
+      "optionsHtml": [
+        "Stop",
+        "Stream",
+        "Auto",
+        "Event",
+        "Start"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_65",
+      "number": 65,
+      "text": "Что делает команда nextFrame()?",
+      "textHtml": "Что делает команда nextFrame()?",
+      "images": [],
+      "options": [
+        "Переходит к следующему кадру",
+        "Удаляет кадр",
+        "Перематывает анимацию",
+        "Переходит к предыдущему кадру",
+        "Завершает проигрывание"
+      ],
+      "optionsHtml": [
+        "Переходит к следующему кадру",
+        "Удаляет кадр",
+        "Перематывает анимацию",
+        "Переходит к предыдущему кадру",
+        "Завершает проигрывание"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_66",
+      "number": 66,
+      "text": "Что делает параметр Compression?",
+      "textHtml": "Что делает параметр Compression?",
+      "images": [],
+      "options": [
+        "Очищает звук",
+        "Задаёт тип сжатия аудио",
+        "Увеличивает громкость",
+        "Объединяет дорожки",
+        "Создаёт эффекты"
+      ],
+      "optionsHtml": [
+        "Очищает звук",
+        "Задаёт тип сжатия аудио",
+        "Увеличивает громкость",
+        "Объединяет дорожки",
+        "Создаёт эффекты"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_67",
+      "number": 67,
+      "text": "Какой значок обозначает пустой кадр?",
+      "textHtml": "Какой значок обозначает пустой кадр?",
+      "images": [],
+      "options": [
+        "Круг",
+        "Звезда",
+        "Прямоугольник",
+        "Черная точка",
+        "Белая точка"
+      ],
+      "optionsHtml": [
+        "Круг",
+        "Звезда",
+        "Прямоугольник",
+        "Черная точка",
+        "Белая точка"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_68",
+      "number": 68,
+      "text": "Можно ли в Flash обрезать аудио?",
+      "textHtml": "Можно ли в Flash обрезать аудио?",
+      "images": [],
+      "options": [
+        "Да, через Edit Envelope",
+        "Только Script",
+        "Нет",
+        "Только через внешний редактор",
+        "Только через Mask"
+      ],
+      "optionsHtml": [
+        "Да, через Edit Envelope",
+        "Только Script",
+        "Нет",
+        "Только через внешний редактор",
+        "Только через Mask"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_69",
+      "number": 69,
+      "text": "Какой параметр регулирует качество звука при экспорте?",
+      "textHtml": "Какой параметр регулирует качество звука при экспорте?",
+      "images": [],
+      "options": [
+        "Bitrate",
+        "FPS",
+        "Tint",
+        "Alpha",
+        "Easing"
+      ],
+      "optionsHtml": [
+        "Bitrate",
+        "FPS",
+        "Tint",
+        "Alpha",
+        "Easing"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_70",
+      "number": 70,
+      "text": "Какой формат аудио поддерживается PowerPoint?",
+      "textHtml": "Какой формат аудио поддерживается PowerPoint?",
+      "images": [],
+      "options": [
+        ") .xls",
+        ") .txt",
+        ") . wav",
+        ") .bmp",
+        ") . avi"
+      ],
+      "optionsHtml": [
+        ") .xls",
+        ") .txt",
+        ") . wav",
+        ") .bmp",
+        ") . avi"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_71",
+      "number": 71,
+      "text": "Какой размер файла считается оптимальным для Web?",
+      "textHtml": "Какой размер файла считается оптимальным для Web?",
+      "images": [],
+      "options": [
+        "500 МБ",
+        "50–70 МБ",
+        "10–20 МБ",
+        "Чем меньше, тем лучше",
+        "2 ГБ"
+      ],
+      "optionsHtml": [
+        "500 МБ",
+        "50–70 МБ",
+        "10–20 МБ",
+        "Чем меньше, тем лучше",
+        "2 ГБ"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_72",
+      "number": 72,
+      "text": "Что представляет собой Macromedia Flash?",
+      "textHtml": "Что представляет собой Macromedia Flash?",
+      "images": [],
+      "options": [
+        "Звуковой редактор",
+        "Растровый графический редактор",
+        "3D-моделировщик",
+        "Программа для монтажа видео",
+        "Векторная мультимедийная среда разработки"
+      ],
+      "optionsHtml": [
+        "Звуковой редактор",
+        "Растровый графический редактор",
+        "3D-моделировщик",
+        "Программа для монтажа видео",
+        "Векторная мультимедийная среда разработки"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_73",
+      "number": 73,
+      "text": "Что означает Preloader?",
+      "textHtml": "Что означает Preloader?",
+      "images": [],
+      "options": [
+        "Маска для текста",
+        "Видеоиндикатор",
+        "Элемент перед загрузкой SWF",
+        "Звуковой эффект",
+        "Специальный фильтр"
+      ],
+      "optionsHtml": [
+        "Маска для текста",
+        "Видеоиндикатор",
+        "Элемент перед загрузкой SWF",
+        "Звуковой эффект",
+        "Специальный фильтр"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_74",
+      "number": 74,
+      "text": "Звуковая дорожка отображается как:",
+      "textHtml": "Звуковая дорожка отображается как:",
+      "images": [],
+      "options": [
+        "Зеленая полоса",
+        "Волновая линия",
+        "Красная ось",
+        "Прозрачный слой",
+        "Голубая волна"
+      ],
+      "optionsHtml": [
+        "Зеленая полоса",
+        "Волновая линия",
+        "Красная ось",
+        "Прозрачный слой",
+        "Голубая волна"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_75",
+      "number": 75,
+      "text": "Какой тип звука синхронизируется с анимацией по кадрам?",
+      "textHtml": "Какой тип звука синхронизируется с анимацией по кадрам?",
+      "images": [],
+      "options": [
+        "Hybrid",
+        "Loop",
+        "Stream",
+        "Independent",
+        "Event"
+      ],
+      "optionsHtml": [
+        "Hybrid",
+        "Loop",
+        "Stream",
+        "Independent",
+        "Event"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_76",
+      "number": 76,
+      "text": "Какой параметр уменьшает размер SWF?",
+      "textHtml": "Какой параметр уменьшает размер SWF?",
+      "images": [],
+      "options": [
+        "Увеличение количества слоев",
+        "Добавление фильтров",
+        "Уменьшение качества JPEG",
+        "Увеличение FPS",
+        "Увеличение Alpha"
+      ],
+      "optionsHtml": [
+        "Увеличение количества слоев",
+        "Добавление фильтров",
+        "Уменьшение качества JPEG",
+        "Увеличение FPS",
+        "Увеличение Alpha"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_77",
+      "number": 77,
+      "text": "Что такое Seek?",
+      "textHtml": "Что такое Seek?",
+      "images": [],
+      "options": [
+        "Переход к сцene",
+        "Изменение скорости",
+        "Обрезка",
+        "Удаление",
+        "Перемотка"
+      ],
+      "optionsHtml": [
+        "Переход к сцene",
+        "Изменение скорости",
+        "Обрезка",
+        "Удаление",
+        "Перемотка"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_78",
+      "number": 78,
+      "text": "Какая настройка влияет на производительность Flash Player?",
+      "textHtml": "Какая настройка влияет на производительность Flash Player?",
+      "images": [],
+      "options": [
+        "Размер сцены",
+        "Количество Motion Tween",
+        "FPS",
+        "Все перечисленные",
+        "Качество графики"
+      ],
+      "optionsHtml": [
+        "Размер сцены",
+        "Количество Motion Tween",
+        "FPS",
+        "Все перечисленные",
+        "Качество графики"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_79",
+      "number": 79,
+      "text": "Какой объект не является символом Flash?",
+      "textHtml": "Какой объект не является символом Flash?",
+      "images": [],
+      "options": [
+        "Shape",
+        "Bitmap",
+        "Button",
+        "Movie Clip",
+        "Graphic"
+      ],
+      "optionsHtml": [
+        "Shape",
+        "Bitmap",
+        "Button",
+        "Movie Clip",
+        "Graphic"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_80",
+      "number": 80,
+      "text": "Какие состояния включает кнопка?",
+      "textHtml": "Какие состояния включает кнопка?",
+      "images": [],
+      "options": [
+        "Active, Passive",
+        "Click, Release",
+        "Up, Down",
+        "Up, Over, Down",
+        "Up, Middle, Down"
+      ],
+      "optionsHtml": [
+        "Active, Passive",
+        "Click, Release",
+        "Up, Down",
+        "Up, Over, Down",
+        "Up, Middle, Down"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_81",
+      "number": 81,
+      "text": "Какая команда запускает кадры с 10-го кадра?",
+      "textHtml": "Какая команда запускает кадры с 10-го кадра?",
+      "images": [],
+      "options": [
+        "gotoAndPlay(10)",
+        "startAt(10)",
+        "playFrame(10)",
+        "go(10)",
+        "nextFrame(10)"
+      ],
+      "optionsHtml": [
+        "gotoAndPlay(10)",
+        "startAt(10)",
+        "playFrame(10)",
+        "go(10)",
+        "nextFrame(10)"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_82",
+      "number": 82,
+      "text": "Какое действие выполняет инструмент Free Transform?",
+      "textHtml": "Какое действие выполняет инструмент Free Transform?",
+      "images": [],
+      "options": [
+        "Изменяет форму, размер и поворот объекта",
+        "Выделяет объект",
+        "Добавляет звук",
+        "Создаёт новый символ",
+        "Удаляет объект"
+      ],
+      "optionsHtml": [
+        "Изменяет форму, размер и поворот объекта",
+        "Выделяет объект",
+        "Добавляет звук",
+        "Создаёт новый символ",
+        "Удаляет объект"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_83",
+      "number": 83,
+      "text": "Как запретить взаимодействие с объектом?",
+      "textHtml": "Как запретить взаимодействие с объектом?",
+      "images": [],
+      "options": [
+        "removeInteract",
+        "alpha=0",
+        "enable=false",
+        "delete",
+        "disable()"
+      ],
+      "optionsHtml": [
+        "removeInteract",
+        "alpha=0",
+        "enable=false",
+        "delete",
+        "disable()"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_84",
+      "number": 84,
+      "text": "Где включается антиалиасинг?",
+      "textHtml": "Где включается антиалиасинг?",
+      "images": [],
+      "options": [
+        "File → Export",
+        "Tools",
+        "View",
+        "Modify → Antialias",
+        "сглаживает «лесенки»"
+      ],
+      "optionsHtml": [
+        "File → Export",
+        "Tools",
+        "View",
+        "Modify → Antialias",
+        "сглаживает «лесенки»"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_85",
+      "number": 85,
+      "text": "В каком меню регулируется качество файла при экспорте?",
+      "textHtml": "В каком меню регулируется качество файла при экспорте?",
+      "images": [],
+      "options": [
+        "File → Publish Settings",
+        "Control → Quality",
+        "Tools → Preferences",
+        "View → Export",
+        "Modify → Document"
+      ],
+      "optionsHtml": [
+        "File → Publish Settings",
+        "Control → Quality",
+        "Tools → Preferences",
+        "View → Export",
+        "Modify → Document"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_86",
+      "number": 86,
+      "text": "Tweening — это:",
+      "textHtml": "Tweening — это:",
+      "images": [],
+      "options": [
+        "Экспорт аудио",
+        "Настройка слоя",
+        "Ручная покадровая анимация",
+        "Импорт видео",
+        "Автоматическое создание промежуточных кадров"
+      ],
+      "optionsHtml": [
+        "Экспорт аудио",
+        "Настройка слоя",
+        "Ручная покадровая анимация",
+        "Импорт видео",
+        "Автоматическое создание промежуточных кадров"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_87",
+      "number": 87,
+      "text": "Какой формат используется для экспорта последовательности кадров?",
+      "textHtml": "Какой формат используется для экспорта последовательности кадров?",
+      "images": [],
+      "options": [
+        "JPG/PNG Sequence",
+        "FLV",
+        "MP4",
+        "SVG",
+        "BMP Raw"
+      ],
+      "optionsHtml": [
+        "JPG/PNG Sequence",
+        "FLV",
+        "MP4",
+        "SVG",
+        "BMP Raw"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_88",
+      "number": 88,
+      "text": "Какой параметр влияет на плавность анимации?",
+      "textHtml": "Какой параметр влияет на плавность анимации?",
+      "images": [],
+      "options": [
+        "FPS",
+        "Brightness",
+        "Sound Quality",
+        "Alpha",
+        "Tint"
+      ],
+      "optionsHtml": [
+        "FPS",
+        "Brightness",
+        "Sound Quality",
+        "Alpha",
+        "Tint"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_89",
+      "number": 89,
+      "text": "Какой объект может содержать собственную анимацию внутри?",
+      "textHtml": "Какой объект может содержать собственную анимацию внутри?",
+      "images": [],
+      "options": [
+        "Static Graphic",
+        "Background",
+        "Shape",
+        "Text Field",
+        "Movie Clip"
+      ],
+      "optionsHtml": [
+        "Static Graphic",
+        "Background",
+        "Shape",
+        "Text Field",
+        "Movie Clip"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_90",
+      "number": 90,
+      "text": "Как указать выполнение функции при наведении мыши?",
+      "textHtml": "Как указать выполнение функции при наведении мыши?",
+      "images": [],
+      "options": [
+        "onOver",
+        "onMove",
+        "onHover",
+        "onPress",
+        "onTouch"
+      ],
+      "optionsHtml": [
+        "onOver",
+        "onMove",
+        "onHover",
+        "onPress",
+        "onTouch"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_91",
+      "number": 91,
+      "text": "Как удалить звук из кадра?",
+      "textHtml": "Как удалить звук из кадра?",
+      "images": [],
+      "options": [
+        "Delete Frame",
+        "Stop()",
+        "Set None в свойствах Sound",
+        "Clear",
+        "Remove Layer"
+      ],
+      "optionsHtml": [
+        "Delete Frame",
+        "Stop()",
+        "Set None в свойствах Sound",
+        "Clear",
+        "Remove Layer"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_92",
+      "number": 92,
+      "text": "Какой формат поддерживает импорт растровых изображений?",
+      "textHtml": "Какой формат поддерживает импорт растровых изображений?",
+      "images": [],
+      "options": [
+        ". Все перечисленные",
+        "bmp",
+        ".jpg",
+        ".gif",
+        ".png"
+      ],
+      "optionsHtml": [
+        ". Все перечисленные",
+        "bmp",
+        ".jpg",
+        ".gif",
+        ".png"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_93",
+      "number": 93,
+      "text": "Какой тип анимации лучше подходит для текста?",
+      "textHtml": "Какой тип анимации лучше подходит для текста?",
+      "images": [],
+      "options": [
+        "Loop Animation",
+        "Static",
+        "Motion Tween",
+        "Bitmap Tween",
+        "Shape Tween"
+      ],
+      "optionsHtml": [
+        "Loop Animation",
+        "Static",
+        "Motion Tween",
+        "Bitmap Tween",
+        "Shape Tween"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_94",
+      "number": 94,
+      "text": "Какой Tween нельзя применять к растровому изображению?",
+      "textHtml": "Какой Tween нельзя применять к растровому изображению?",
+      "images": [],
+      "options": [
+        "Scale",
+        "Shape",
+        "Rotation",
+        "Motion",
+        "Alpha"
+      ],
+      "optionsHtml": [
+        "Scale",
+        "Shape",
+        "Rotation",
+        "Motion",
+        "Alpha"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_95",
+      "number": 95,
+      "text": "Какой формат видео является собственным для Flash Player?",
+      "textHtml": "Какой формат видео является собственным для Flash Player?",
+      "images": [],
+      "options": [
+        "ASF",
+        "MP4",
+        "AVI",
+        "MOV",
+        "FLV"
+      ],
+      "optionsHtml": [
+        "ASF",
+        "MP4",
+        "AVI",
+        "MOV",
+        "FLV"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_96",
+      "number": 96,
+      "text": "Какая функция отвечает за запуск анимации в окне предпросмотра?",
+      "textHtml": "Какая функция отвечает за запуск анимации в окне предпросмотра?",
+      "images": [],
+      "options": [
+        "Test Movie",
+        "Export",
+        "Execute",
+        "Animate",
+        "Run"
+      ],
+      "optionsHtml": [
+        "Test Movie",
+        "Export",
+        "Execute",
+        "Animate",
+        "Run"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_97",
+      "number": 97,
+      "text": "Что делает команда Distribute to Layers?",
+      "textHtml": "Что делает команда Distribute to Layers?",
+      "images": [],
+      "options": [
+        "Сжимает проект",
+        "Вырезает объекты",
+        "Удаляет слои",
+        "Упрощает анимацию",
+        "Раскладывает объекты по слоям"
+      ],
+      "optionsHtml": [
+        "Сжимает проект",
+        "Вырезает объекты",
+        "Удаляет слои",
+        "Упрощает анимацию",
+        "Раскладывает объекты по слоям"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_98",
+      "number": 98,
+      "text": "Что делает кнопка Remove Tween?",
+      "textHtml": "Что делает кнопка Remove Tween?",
+      "images": [],
+      "options": [
+        "Удаляет анимацию Tween",
+        "Убирает звук",
+        "Удаляет слой",
+        "Очищает сцену",
+        "Удаляет кадры"
+      ],
+      "optionsHtml": [
+        "Удаляет анимацию Tween",
+        "Убирает звук",
+        "Удаляет слой",
+        "Очищает сцену",
+        "Удаляет кадры"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_99",
+      "number": 99,
+      "text": "Какой язык программирования используется в Flash?",
+      "textHtml": "Какой язык программирования используется в Flash?",
+      "images": [],
+      "options": [
+        "VectorScript",
+        "ActionScript",
+        "Python",
+        "Java",
+        "Ruby"
+      ],
+      "optionsHtml": [
+        "VectorScript",
+        "ActionScript",
+        "Python",
+        "Java",
+        "Ruby"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_100",
+      "number": 100,
+      "text": "Какая функция запускает анимацию?",
+      "textHtml": "Какая функция запускает анимацию?",
+      "images": [],
+      "options": [
+        "Run()",
+        "Start()",
+        "Move()",
+        "Play()",
+        "Begin()"
+      ],
+      "optionsHtml": [
+        "Run()",
+        "Start()",
+        "Move()",
+        "Play()",
+        "Begin()"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_101",
+      "number": 101,
+      "text": "Как называется точка, вокруг которой вращается объект?",
+      "textHtml": "Как называется точка, вокруг которой вращается объект?",
+      "images": [],
+      "options": [
+        "Pivot point",
+        "Anchor",
+        "Center",
+        "Joint",
+        "Rotation Axis"
+      ],
+      "optionsHtml": [
+        "Pivot point",
+        "Anchor",
+        "Center",
+        "Joint",
+        "Rotation Axis"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_102",
+      "number": 102,
+      "text": "Как называется набор состояний кнопки?",
+      "textHtml": "Как называется набор состояний кнопки?",
+      "images": [],
+      "options": [
+        "Frameset",
+        "Interaction Layer",
+        "Button States",
+        "Action Frames",
+        "Button Modes"
+      ],
+      "optionsHtml": [
+        "Frameset",
+        "Interaction Layer",
+        "Button States",
+        "Action Frames",
+        "Button Modes"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_103",
+      "number": 103,
+      "text": "Что делает опция «Скрыть во время показа» для звука?",
+      "textHtml": "Что делает опция «Скрыть во время показа» для звука?",
+      "images": [],
+      "options": [
+        "Прячет иконку аудио",
+        "Запрещает запуск",
+        "Удаляет звук",
+        "Делает звук тише",
+        "Отключает звук"
+      ],
+      "optionsHtml": [
+        "Прячет иконку аудио",
+        "Запрещает запуск",
+        "Удаляет звук",
+        "Делает звук тише",
+        "Отключает звук"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_104",
+      "number": 104,
+      "text": "Где можно изменить форму обрезки видео?",
+      "textHtml": "Где можно изменить форму обрезки видео?",
+      "images": [],
+      "options": [
+        "Формат видео → Фигура обрезки",
+        "Файл",
+        "Главная",
+        "Переходы",
+        "Вид"
+      ],
+      "optionsHtml": [
+        "Формат видео → Фигура обрезки",
+        "Файл",
+        "Главная",
+        "Переходы",
+        "Вид"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_105",
+      "number": 105,
+      "text": "MP3 относится к:",
+      "textHtml": "MP3 относится к:",
+      "images": [],
+      "options": [
+        "Звуку",
+        "Видео",
+        "Шрифтам",
+        "Изображениям",
+        "Архивам"
+      ],
+      "optionsHtml": [
+        "Звуку",
+        "Видео",
+        "Шрифтам",
+        "Изображениям",
+        "Архивам"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_106",
+      "number": 106,
+      "text": "Какие эффекты можно применять к видео?",
+      "textHtml": "Какие эффекты можно применять к видео?",
+      "images": [],
+      "options": [
+        "Отражение",
+        "Объем",
+        "Тень",
+        "Сияние",
+        "Все перечисленные"
+      ],
+      "optionsHtml": [
+        "Отражение",
+        "Объем",
+        "Тень",
+        "Сияние",
+        "Все перечисленные"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_107",
+      "number": 107,
+      "text": "WAV имеет:",
+      "textHtml": "WAV имеет:",
+      "images": [],
+      "options": [
+        "Не поддерживается",
+        "Только 8 бит",
+        "Потерянное сжатие",
+        "Большой размер и высокое качество",
+        "Только моно"
+      ],
+      "optionsHtml": [
+        "Не поддерживается",
+        "Только 8 бит",
+        "Потерянное сжатие",
+        "Большой размер и высокое качество",
+        "Только моно"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_108",
+      "number": 108,
+      "text": "Что обозначает иконка звука?",
+      "textHtml": "Что обозначает иконка звука?",
+      "images": [],
+      "options": [
+        "Переход",
+        "Наличие аудио",
+        "Наличие видео",
+        "Макет",
+        "Кнопка запуска анимации"
+      ],
+      "optionsHtml": [
+        "Переход",
+        "Наличие аудио",
+        "Наличие видео",
+        "Макет",
+        "Кнопка запуска анимации"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_109",
+      "number": 109,
+      "text": "Можно ли применять анимацию к иконке аудио?",
+      "textHtml": "Можно ли применять анимацию к иконке аудио?",
+      "images": [],
+      "options": [
+        "Только к видео",
+        "Только к фигурам",
+        "Нет",
+        "Да",
+        "Только к тексту"
+      ],
+      "optionsHtml": [
+        "Только к видео",
+        "Только к фигурам",
+        "Нет",
+        "Да",
+        "Только к тексту"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_110",
+      "number": 110,
+      "text": "Какой переход используется для эффекта растворения?",
+      "textHtml": "Какой переход используется для эффекта растворения?",
+      "images": [],
+      "options": [
+        "Куб",
+        "Толкание",
+        "Растворение",
+        "Пролёт",
+        "Стирание"
+      ],
+      "optionsHtml": [
+        "Куб",
+        "Толкание",
+        "Растворение",
+        "Пролёт",
+        "Стирание"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_111",
+      "number": 111,
+      "text": "Какое ПО применяется для дизайна интерфейсов?",
+      "textHtml": "Какое ПО применяется для дизайна интерфейсов?",
+      "images": [],
+      "options": [
+        "Acrobat Reader",
+        "Winamp",
+        "Excel",
+        "Movie Maker",
+        "Figma"
+      ],
+      "optionsHtml": [
+        "Acrobat Reader",
+        "Winamp",
+        "Excel",
+        "Movie Maker",
+        "Figma"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_112",
+      "number": 112,
+      "text": "Как называется встроенный инструмент записи видео-экрана?",
+      "textHtml": "Как называется встроенный инструмент записи видео-экрана?",
+      "images": [],
+      "options": [
+        "VideoMaker",
+        "Recorder",
+        "ScreenCam",
+        "Screen Recording",
+        "Capture Tool"
+      ],
+      "optionsHtml": [
+        "VideoMaker",
+        "Recorder",
+        "ScreenCam",
+        "Screen Recording",
+        "Capture Tool"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_113",
+      "number": 113,
+      "text": "Что делает переход «Прозрачность»?",
+      "textHtml": "Что делает переход «Прозрачность»?",
+      "images": [],
+      "options": [
+        "Слайд исчезает",
+        "Слайд становится прозрачным на время",
+        "Слайд растворяется",
+        "Слайд растягивается",
+        "Меняется звук"
+      ],
+      "optionsHtml": [
+        "Слайд исчезает",
+        "Слайд становится прозрачным на время",
+        "Слайд растворяется",
+        "Слайд растягивается",
+        "Меняется звук"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_114",
+      "number": 114,
+      "text": "AutoCAD относится к:",
+      "textHtml": "AutoCAD относится к:",
+      "images": [],
+      "options": [
+        "Звуку",
+        "Играм",
+        "2D/3D-проектированию",
+        "Видео",
+        "Анимации"
+      ],
+      "optionsHtml": [
+        "Звуку",
+        "Играм",
+        "2D/3D-проектированию",
+        "Видео",
+        "Анимации"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_115",
+      "number": 115,
+      "text": "Что является обязательным для захвата видео?",
+      "textHtml": "Что является обязательным для захвата видео?",
+      "images": [],
+      "options": [
+        "Джойстик",
+        "Принтер",
+        "Сканер",
+        "ZIP-диск",
+        "Видеозахватная карта"
+      ],
+      "optionsHtml": [
+        "Джойстик",
+        "Принтер",
+        "Сканер",
+        "ZIP-диск",
+        "Видеозахватная карта"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_116",
+      "number": 116,
+      "text": "Почему важно сжимать мультимедийные файлы?",
+      "textHtml": "Почему важно сжимать мультимедийные файлы?",
+      "images": [],
+      "options": [
+        "Чтобы убрать цвет",
+        "Чтобы удалить анимации",
+        "Чтобы отключить переходы",
+        "Чтобы скрыть звук",
+        "Чтобы уменьшить размер презентации"
+      ],
+      "optionsHtml": [
+        "Чтобы убрать цвет",
+        "Чтобы удалить анимации",
+        "Чтобы отключить переходы",
+        "Чтобы скрыть звук",
+        "Чтобы уменьшить размер презентации"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_117",
+      "number": 117,
+      "text": "Где находится функция записи с экрана?",
+      "textHtml": "Где находится функция записи с экрана?",
+      "images": [],
+      "options": [
+        "Дизайн",
+        "Вид",
+        "Вставка",
+        "Файл",
+        "Главная"
+      ],
+      "optionsHtml": [
+        "Дизайн",
+        "Вид",
+        "Вставка",
+        "Файл",
+        "Главная"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_118",
+      "number": 118,
+      "text": "Где настроить время воспроизведения мультимедиа?",
+      "textHtml": "Где настроить время воспроизведения мультимедиа?",
+      "images": [],
+      "options": [
+        "Справка",
+        "Параметры Word",
+        "Главная",
+        "Воспроизведение",
+        "Дизайн"
+      ],
+      "optionsHtml": [
+        "Справка",
+        "Параметры Word",
+        "Главная",
+        "Воспроизведение",
+        "Дизайн"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_119",
+      "number": 119,
+      "text": "Какое ПО использует слои?",
+      "textHtml": "Какое ПО использует слои?",
+      "images": [],
+      "options": [
+        "Photoshop",
+        "Notepad",
+        "Paint",
+        "Excel",
+        "Word"
+      ],
+      "optionsHtml": [
+        "Photoshop",
+        "Notepad",
+        "Paint",
+        "Excel",
+        "Word"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_120",
+      "number": 120,
+      "text": "В каком режиме демонстрируется мультимедиа?",
+      "textHtml": "В каком режиме демонстрируется мультимедиа?",
+      "images": [],
+      "options": [
+        "В режиме печати",
+        "Только в режиме правки",
+        "В режиме показа слайдов",
+        "Только в браузере",
+        "В режиме чтения PDF"
+      ],
+      "optionsHtml": [
+        "В режиме печати",
+        "Только в режиме правки",
+        "В режиме показа слайдов",
+        "Только в браузере",
+        "В режиме чтения PDF"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_121",
+      "number": 121,
+      "text": "Какой формат поддерживает высокое качество видео?",
+      "textHtml": "Какой формат поддерживает высокое качество видео?",
+      "images": [],
+      "options": [
+        "DOCX",
+        "JPG",
+        "MP4",
+        "WAV",
+        "PNG"
+      ],
+      "optionsHtml": [
+        "DOCX",
+        "JPG",
+        "MP4",
+        "WAV",
+        "PNG"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_122",
+      "number": 122,
+      "text": "Что делает кнопка «Восстановить размер»?",
+      "textHtml": "Что делает кнопка «Восстановить размер»?",
+      "images": [],
+      "options": [
+        "Удаляет файл",
+        "Возвращает исходный размер видео",
+        "Поворачивает объект",
+        "Меняет макет",
+        "Увеличивает объект"
+      ],
+      "optionsHtml": [
+        "Удаляет файл",
+        "Возвращает исходный размер видео",
+        "Поворачивает объект",
+        "Меняет макет",
+        "Увеличивает объект"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_123",
+      "number": 123,
+      "text": "FPS измеряет:",
+      "textHtml": "FPS измеряет:",
+      "images": [],
+      "options": [
+        "Графику",
+        "Цветовую модель",
+        "Качество записи",
+        "Скорость аудио",
+        "Частоту кадров"
+      ],
+      "optionsHtml": [
+        "Графику",
+        "Цветовую модель",
+        "Качество записи",
+        "Скорость аудио",
+        "Частоту кадров"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_124",
+      "number": 124,
+      "text": "Какой параметр указывает длительность аудио?",
+      "textHtml": "Какой параметр указывает длительность аудио?",
+      "images": [],
+      "options": [
+        "Главная",
+        "Вставка",
+        "Вид",
+        "Дизайн",
+        "Воспроизведение"
+      ],
+      "optionsHtml": [
+        "Главная",
+        "Вставка",
+        "Вид",
+        "Дизайн",
+        "Воспроизведение"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_125",
+      "number": 125,
+      "text": "Какое ПО подходит для цифровой живописи?",
+      "textHtml": "Какое ПО подходит для цифровой живописи?",
+      "images": [],
+      "options": [
+        "Krita",
+        "Excel",
+        "Winamp",
+        "VLC",
+        "Flash Player"
+      ],
+      "optionsHtml": [
+        "Krita",
+        "Excel",
+        "Winamp",
+        "VLC",
+        "Flash Player"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_126",
+      "number": 126,
+      "text": "Можно ли вставить несколько аудиофайлов на один слайд?",
+      "textHtml": "Можно ли вставить несколько аудиофайлов на один слайд?",
+      "images": [],
+      "options": [
+        "Только один",
+        "Только через надстройки",
+        "Да",
+        "Только два",
+        "Нет"
+      ],
+      "optionsHtml": [
+        "Только один",
+        "Только через надстройки",
+        "Да",
+        "Только два",
+        "Нет"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_127",
+      "number": 127,
+      "text": "Для анимации часто используется:",
+      "textHtml": "Для анимации часто используется:",
+      "images": [],
+      "options": [
+        "RAW",
+        "GIF",
+        "TIFF",
+        "BMP",
+        "JPEG"
+      ],
+      "optionsHtml": [
+        "RAW",
+        "GIF",
+        "TIFF",
+        "BMP",
+        "JPEG"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_128",
+      "number": 128,
+      "text": "ActionScript применяется в:",
+      "textHtml": "ActionScript применяется в:",
+      "images": [],
+      "options": [
+        "Word",
+        "PowerPoint",
+        "Edge",
+        "Photoshop",
+        "Flash"
+      ],
+      "optionsHtml": [
+        "Word",
+        "PowerPoint",
+        "Edge",
+        "Photoshop",
+        "Flash"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_129",
+      "number": 129,
+      "text": "Что делает эффект «Увеличение»?",
+      "textHtml": "Что делает эффект «Увеличение»?",
+      "images": [],
+      "options": [
+        "Прячет объект",
+        "Уменьшает объект",
+        "Обрезает объект",
+        "Переключает слайд",
+        "Увеличивает объект"
+      ],
+      "optionsHtml": [
+        "Прячет объект",
+        "Уменьшает объект",
+        "Обрезает объект",
+        "Переключает слайд",
+        "Увеличивает объект"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_130",
+      "number": 130,
+      "text": "Для обработки графики высокого разрешения важнее всего:",
+      "textHtml": "Для обработки графики высокого разрешения важнее всего:",
+      "images": [],
+      "options": [
+        "Процессор слабого уровня",
+        "ОЗУ и видеокарта",
+        "Принтер",
+        "Сетевая карта",
+        "CD-ROM"
+      ],
+      "optionsHtml": [
+        "Процессор слабого уровня",
+        "ОЗУ и видеокарта",
+        "Принтер",
+        "Сетевая карта",
+        "CD-ROM"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_131",
+      "number": 131,
+      "text": "Какое устройство относится к устройствам вывода мультимедиа?",
+      "textHtml": "Какое устройство относится к устройствам вывода мультимедиа?",
+      "images": [],
+      "options": [
+        "Монитор",
+        "Клавиатура",
+        "Сканер",
+        "Веб-камера",
+        "Микрофон"
+      ],
+      "optionsHtml": [
+        "Монитор",
+        "Клавиатура",
+        "Сканер",
+        "Веб-камера",
+        "Микрофон"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_132",
+      "number": 132,
+      "text": "Что обозначает gotoAndPlay()?",
+      "textHtml": "Что обозначает gotoAndPlay()?",
+      "images": [],
+      "options": [
+        "Перейти к кадру и начать воспроизведение",
+        "Остановить фильм",
+        "Включить звук",
+        "Перезагрузить проект",
+        "Перейти на URL"
+      ],
+      "optionsHtml": [
+        "Перейти к кадру и начать воспроизведение",
+        "Остановить фильм",
+        "Включить звук",
+        "Перезагрузить проект",
+        "Перейти на URL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_133",
+      "number": 133,
+      "text": "Как называется опция плавного уменьшения громкости?",
+      "textHtml": "Как называется опция плавного уменьшения громкости?",
+      "images": [],
+      "options": [
+        "Затухание",
+        "Захват",
+        "Старт",
+        "Подъем",
+        "Контраст"
+      ],
+      "optionsHtml": [
+        "Затухание",
+        "Захват",
+        "Старт",
+        "Подъем",
+        "Контраст"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_134",
+      "number": 134,
+      "text": "Какое ПО используется для видеомонтажа?",
+      "textHtml": "Какое ПО используется для видеомонтажа?",
+      "images": [],
+      "options": [
+        "Paint",
+        "Inkscape",
+        "VLC",
+        "Adobe Premiere Pro",
+        "CorelDRAW"
+      ],
+      "optionsHtml": [
+        "Paint",
+        "Inkscape",
+        "VLC",
+        "Adobe Premiere Pro",
+        "CorelDRAW"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_135",
+      "number": 135,
+      "text": "Video codec — это:",
+      "textHtml": "Video codec — это:",
+      "images": [],
+      "options": [
+        "Тип камеры",
+        "Тип микрофона",
+        "Система пикселей",
+        "Принтер",
+        "Алгоритм сжатия видео"
+      ],
+      "optionsHtml": [
+        "Тип камеры",
+        "Тип микрофона",
+        "Система пикселей",
+        "Принтер",
+        "Алгоритм сжатия видео"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_136",
+      "number": 136,
+      "text": "Какое действие выполняет кнопка «Вставить субтитры»?",
+      "textHtml": "Какое действие выполняет кнопка «Вставить субтитры»?",
+      "images": [],
+      "options": [
+        "Удаляет эффект",
+        "Меняет формат файла",
+        "Делает видео громче",
+        "Поворачивает видео",
+        "Встраивает текстовые подписи"
+      ],
+      "optionsHtml": [
+        "Удаляет эффект",
+        "Меняет формат файла",
+        "Делает видео громче",
+        "Поворачивает видео",
+        "Встраивает текстовые подписи"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_137",
+      "number": 137,
+      "text": "Можно ли встроить YouTube-видео?",
+      "textHtml": "Можно ли встроить YouTube-видео?",
+      "images": [],
+      "options": [
+        "Нет",
+        "Только через MP4 скачивание",
+        "Только в старой версии",
+        "Да, через код внедрения",
+        "Только через Skype"
+      ],
+      "optionsHtml": [
+        "Нет",
+        "Только через MP4 скачивание",
+        "Только в старой версии",
+        "Да, через код внедрения",
+        "Только через Skype"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_138",
+      "number": 138,
+      "text": "Что делает функция «Записать показа слайдов»?",
+      "textHtml": "Что делает функция «Записать показа слайдов»?",
+      "images": [],
+      "options": [
+        "Добавляет субтитры",
+        "Создаёт анимации",
+        "Удаляет мультимедиа",
+        "Записывает голос и время переключения",
+        "Переводит текст"
+      ],
+      "optionsHtml": [
+        "Добавляет субтитры",
+        "Создаёт анимации",
+        "Удаляет мультимедиа",
+        "Записывает голос и время переключения",
+        "Переводит текст"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_139",
+      "number": 139,
+      "text": "Как задать старт видео после предыдущего?",
+      "textHtml": "Как задать старт видео после предыдущего?",
+      "images": [],
+      "options": [
+        "Через Файл",
+        "Через Начало анимации",
+        "Через Вид",
+        "Через Триггеры",
+        "Через Формат"
+      ],
+      "optionsHtml": [
+        "Через Файл",
+        "Через Начало анимации",
+        "Через Вид",
+        "Через Триггеры",
+        "Через Формат"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_140",
+      "number": 140,
+      "text": "Что назначает «Область анимации»?",
+      "textHtml": "Что назначает «Область анимации»?",
+      "images": [],
+      "options": [
+        "Структуру презентации",
+        "Стили SmartArt",
+        "Порядок анимаций",
+        "Цвет темы",
+        "Формулы"
+      ],
+      "optionsHtml": [
+        "Структуру презентации",
+        "Стили SmartArt",
+        "Порядок анимаций",
+        "Цвет темы",
+        "Формулы"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_141",
+      "number": 141,
+      "text": "Что делает «Расширенное воспроизведение»?",
+      "textHtml": "Что делает «Расширенное воспроизведение»?",
+      "images": [],
+      "options": [
+        "Создаёт копии",
+        "Позволяет управлять качеством",
+        "Меняет шрифт",
+        "Экспортирует в PDF",
+        "Удаляет эффекты"
+      ],
+      "optionsHtml": [
+        "Создаёт копии",
+        "Позволяет управлять качеством",
+        "Меняет шрифт",
+        "Экспортирует в PDF",
+        "Удаляет эффекты"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_142",
+      "number": 142,
+      "text": "Что описывает глубина цвета?",
+      "textHtml": "Что описывает глубина цвета?",
+      "images": [],
+      "options": [
+        "Скорость обработки",
+        "Количество оттенков",
+        "Интерфейс",
+        "Размер изображения",
+        "Сжатие"
+      ],
+      "optionsHtml": [
+        "Скорость обработки",
+        "Количество оттенков",
+        "Интерфейс",
+        "Размер изображения",
+        "Сжатие"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_143",
+      "number": 143,
+      "text": "Формат векторной графики:",
+      "textHtml": "Формат векторной графики:",
+      "images": [],
+      "options": [
+        "GIF",
+        "BMP",
+        "PNG",
+        "JPG",
+        "SVG"
+      ],
+      "optionsHtml": [
+        "GIF",
+        "BMP",
+        "PNG",
+        "JPG",
+        "SVG"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_144",
+      "number": 144,
+      "text": "Adobe Animate используется для:",
+      "textHtml": "Adobe Animate используется для:",
+      "images": [],
+      "options": [
+        "Архивов",
+        "Слайдов",
+        "Анимации",
+        "Фильмов",
+        "Печати"
+      ],
+      "optionsHtml": [
+        "Архивов",
+        "Слайдов",
+        "Анимации",
+        "Фильмов",
+        "Печати"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_145",
+      "number": 145,
+      "text": "Как закрепить запуск мультимедиа на определённой форме?",
+      "textHtml": "Как закрепить запуск мультимедиа на определённой форме?",
+      "images": [],
+      "options": [
+        "Изменить тему",
+        "Установить гиперссылку",
+        "Применить фильтр",
+        "Изменить размер",
+        "Применить триггер"
+      ],
+      "optionsHtml": [
+        "Изменить тему",
+        "Установить гиперссылку",
+        "Применить фильтр",
+        "Изменить размер",
+        "Применить триггер"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_146",
+      "number": 146,
+      "text": "Что относится к 3D-графике?",
+      "textHtml": "Что относится к 3D-графике?",
+      "images": [],
+      "options": [
+        "Polygon mesh",
+        "TXT",
+        "WAV",
+        "JPEG",
+        "ICO"
+      ],
+      "optionsHtml": [
+        "Polygon mesh",
+        "TXT",
+        "WAV",
+        "JPEG",
+        "ICO"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_147",
+      "number": 147,
+      "text": "Что такое «Область заметок»?",
+      "textHtml": "Что такое «Область заметок»?",
+      "images": [],
+      "options": [
+        "панель мультимедиа",
+        "Пространство для комментариев",
+        "Панель анимации",
+        "Стили фигуры",
+        "Переходы"
+      ],
+      "optionsHtml": [
+        "панель мультимедиа",
+        "Пространство для комментариев",
+        "Панель анимации",
+        "Стили фигуры",
+        "Переходы"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_148",
+      "number": 148,
+      "text": "Где можно изменить обводку видео?",
+      "textHtml": "Где можно изменить обводку видео?",
+      "images": [],
+      "options": [
+        "Файл",
+        "Главная",
+        "Вид",
+        "Дизайн",
+        "Формат видео → Контур"
+      ],
+      "optionsHtml": [
+        "Файл",
+        "Главная",
+        "Вид",
+        "Дизайн",
+        "Формат видео → Контур"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_149",
+      "number": 149,
+      "text": "Можно ли настроить задержку запуска видео?",
+      "textHtml": "Можно ли настроить задержку запуска видео?",
+      "images": [],
+      "options": [
+        "Да",
+        "Только на Mac",
+        "Нет",
+        "Только онлайн",
+        "Только в старых версиях"
+      ],
+      "optionsHtml": [
+        "Да",
+        "Только на Mac",
+        "Нет",
+        "Только онлайн",
+        "Только в старых версиях"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_150",
+      "number": 150,
+      "text": "Какое устройство необходимо для воспроизведения звука?",
+      "textHtml": "Какое устройство необходимо для воспроизведения звука?",
+      "images": [],
+      "options": [
+        "Колонки",
+        "Хаб",
+        "SSD",
+        "Сканер",
+        "Видеокарта"
+      ],
+      "optionsHtml": [
+        "Колонки",
+        "Хаб",
+        "SSD",
+        "Сканер",
+        "Видеокарта"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_151",
+      "number": 151,
+      "text": "В каком меню находится обрезка видео?",
+      "textHtml": "В каком меню находится обрезка видео?",
+      "images": [],
+      "options": [
+        "Разметка",
+        "Дизайн",
+        "Формат видео",
+        "Переходы",
+        "Главная"
+      ],
+      "optionsHtml": [
+        "Разметка",
+        "Дизайн",
+        "Формат видео",
+        "Переходы",
+        "Главная"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_152",
+      "number": 152,
+      "text": "GIF ограничен:",
+      "textHtml": "GIF ограничен:",
+      "images": [],
+      "options": [
+        "24-битным цветом",
+        "640×480",
+        "16 миллионами цветов",
+        "256 цветами",
+        "64-битной палитрой"
+      ],
+      "optionsHtml": [
+        "24-битным цветом",
+        "640×480",
+        "16 миллионами цветов",
+        "256 цветами",
+        "64-битной палитрой"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_153",
+      "number": 153,
+      "text": "Какой формат относится к аудио?",
+      "textHtml": "Какой формат относится к аудио?",
+      "images": [],
+      "options": [
+        "GIF",
+        "JPG",
+        "AVI",
+        "PNG",
+        "WAV"
+      ],
+      "optionsHtml": [
+        "GIF",
+        "JPG",
+        "AVI",
+        "PNG",
+        "WAV"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_154",
+      "number": 154,
+      "text": "Что можно настроить при экспорте в видео?",
+      "textHtml": "Что можно настроить при экспорте в видео?",
+      "images": [],
+      "options": [
+        "Качество",
+        "В голос диктора",
+        "Все перечисленное",
+        "Время для каждого слайда",
+        "Только битрейт"
+      ],
+      "optionsHtml": [
+        "Качество",
+        "В голос диктора",
+        "Все перечисленное",
+        "Время для каждого слайда",
+        "Только битрейт"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_155",
+      "number": 155,
+      "text": "ActionScript используется в:",
+      "textHtml": "ActionScript используется в:",
+      "images": [],
+      "options": [
+        "Word",
+        "Flash",
+        "Photoshop",
+        "PowerPoint",
+        "Excel"
+      ],
+      "optionsHtml": [
+        "Word",
+        "Flash",
+        "Photoshop",
+        "PowerPoint",
+        "Excel"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_156",
+      "number": 156,
+      "text": "Какой инструмент показывает порядок всех объектов?",
+      "textHtml": "Какой инструмент показывает порядок всех объектов?",
+      "images": [],
+      "options": [
+        "Цвета",
+        "Переходы",
+        "Панель выбора",
+        "Макет",
+        "Область заметок"
+      ],
+      "optionsHtml": [
+        "Цвета",
+        "Переходы",
+        "Панель выбора",
+        "Макет",
+        "Область заметок"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_157",
+      "number": 157,
+      "text": "Какой редактор используется для анимации?",
+      "textHtml": "Какой редактор используется для анимации?",
+      "images": [],
+      "options": [
+        "Excel",
+        "VLC Player",
+        "Adobe Animate",
+        "Word",
+        "Notepad++"
+      ],
+      "optionsHtml": [
+        "Excel",
+        "VLC Player",
+        "Adobe Animate",
+        "Word",
+        "Notepad++"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_158",
+      "number": 158,
+      "text": "Что используется для отрисовки пикселей?",
+      "textHtml": "Что используется для отрисовки пикселей?",
+      "images": [],
+      "options": [
+        "Blender",
+        "Maya",
+        "Illustrator",
+        "Visual Studio",
+        "Photoshop"
+      ],
+      "optionsHtml": [
+        "Blender",
+        "Maya",
+        "Illustrator",
+        "Visual Studio",
+        "Photoshop"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_159",
+      "number": 159,
+      "text": "Можно ли добавить аудиозапись собственного голоса?",
+      "textHtml": "Можно ли добавить аудиозапись собственного голоса?",
+      "images": [],
+      "options": [
+        "Нет",
+        "Только онлайн",
+        "Только через Power Apps",
+        "Да",
+        "Только при подключении микрофона к Mac"
+      ],
+      "optionsHtml": [
+        "Нет",
+        "Только онлайн",
+        "Только через Power Apps",
+        "Да",
+        "Только при подключении микрофона к Mac"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_160",
+      "number": 160,
+      "text": "Можно ли добавить эффект появления для видео?",
+      "textHtml": "Можно ли добавить эффект появления для видео?",
+      "images": [],
+      "options": [
+        "Да",
+        "Только в Mac-версии",
+        "Нет",
+        "Только онлайн",
+        "Только в версии 2007"
+      ],
+      "optionsHtml": [
+        "Да",
+        "Только в Mac-версии",
+        "Нет",
+        "Только онлайн",
+        "Только в версии 2007"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_161",
+      "number": 161,
+      "text": "Где хранится звук, если он вставлен как «Встраиваемый»?",
+      "textHtml": "Где хранится звук, если он вставлен как «Встраиваемый»?",
+      "images": [],
+      "options": [
+        "Он не сохраняется",
+        "В облаке",
+        "В интернете",
+        "В презентации",
+        "В отдельной папке"
+      ],
+      "optionsHtml": [
+        "Он не сохраняется",
+        "В облаке",
+        "В интернете",
+        "В презентации",
+        "В отдельной папке"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_162",
+      "number": 162,
+      "text": "Illustrator — это редактор:",
+      "textHtml": "Illustrator — это редактор:",
+      "images": [],
+      "options": [
+        "Векторный",
+        "Аудио",
+        "Видео",
+        "Растровый",
+        "Табличный"
+      ],
+      "optionsHtml": [
+        "Векторный",
+        "Аудио",
+        "Видео",
+        "Растровый",
+        "Табличный"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_163",
+      "number": 163,
+      "text": "Какой редактор — бесплатный?",
+      "textHtml": "Какой редактор — бесплатный?",
+      "images": [],
+      "options": [
+        "GIMP",
+        "Illustrator",
+        "CorelDRAW",
+        "After Effects",
+        "Photoshop"
+      ],
+      "optionsHtml": [
+        "GIMP",
+        "Illustrator",
+        "CorelDRAW",
+        "After Effects",
+        "Photoshop"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_164",
+      "number": 164,
+      "text": "Для чего используется панель «Сжатие мультимедиа»?",
+      "textHtml": "Для чего используется панель «Сжатие мультимедиа»?",
+      "images": [],
+      "options": [
+        "Установка макета",
+        "Удаление аудио",
+        "Уменьшение размера файла",
+        "Обрезка видео",
+        "Добавление переходов"
+      ],
+      "optionsHtml": [
+        "Установка макета",
+        "Удаление аудио",
+        "Уменьшение размера файла",
+        "Обрезка видео",
+        "Добавление переходов"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_165",
+      "number": 165,
+      "text": "Что НЕ относится к мультимедиа-приложениям?",
+      "textHtml": "Что НЕ относится к мультимедиа-приложениям?",
+      "images": [],
+      "options": [
+        "Презентации",
+        "Мультфильмы",
+        "Виртуальная реальность",
+        "Аудиоплеер",
+        "WordPad"
+      ],
+      "optionsHtml": [
+        "Презентации",
+        "Мультфильмы",
+        "Виртуальная реальность",
+        "Аудиоплеер",
+        "WordPad"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_166",
+      "number": 166,
+      "text": "Какой редактор подходит для обработки фотографий?",
+      "textHtml": "Какой редактор подходит для обработки фотографий?",
+      "images": [],
+      "options": [
+        "Photoshop",
+        "Inkscape",
+        "Premiere Pro",
+        "Visual Studio",
+        "Audacity"
+      ],
+      "optionsHtml": [
+        "Photoshop",
+        "Inkscape",
+        "Premiere Pro",
+        "Visual Studio",
+        "Audacity"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_167",
+      "number": 167,
+      "text": "Можно ли установить зацикливание аудио?",
+      "textHtml": "Можно ли установить зацикливание аудио?",
+      "images": [],
+      "options": [
+        "Только в Office 2003",
+        "Только в онлайн-версии",
+        "Нет",
+        "Только с помощью надстроек",
+        "Да, опция «Зациклить до остановки»"
+      ],
+      "optionsHtml": [
+        "Только в Office 2003",
+        "Только в онлайн-версии",
+        "Нет",
+        "Только с помощью надстроек",
+        "Да, опция «Зациклить до остановки»"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_168",
+      "number": 168,
+      "text": "Где можно задать триггер?",
+      "textHtml": "Где можно задать триггер?",
+      "images": [],
+      "options": [
+        "Анимация → Дополнительные параметры",
+        "Вставка",
+        "Дизайн",
+        "Вид",
+        "Файл"
+      ],
+      "optionsHtml": [
+        "Анимация → Дополнительные параметры",
+        "Вставка",
+        "Дизайн",
+        "Вид",
+        "Файл"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_169",
+      "number": 169,
+      "text": "VR-гарнитуры относятся к:",
+      "textHtml": "VR-гарнитуры относятся к:",
+      "images": [],
+      "options": [
+        "Специализированным мультимедиа-устройствам",
+        "Периферии ввода текста",
+        "Программным средствам",
+        "Устройствам генерации 3D-контента",
+        "Устройствам печати"
+      ],
+      "optionsHtml": [
+        "Специализированным мультимедиа-устройствам",
+        "Периферии ввода текста",
+        "Программным средствам",
+        "Устройствам генерации 3D-контента",
+        "Устройствам печати"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_170",
+      "number": 170,
+      "text": "Что делает параметр «Воспроизводить при щелчке»?",
+      "textHtml": "Что делает параметр «Воспроизводить при щелчке»?",
+      "images": [],
+      "options": [
+        "Слайд увеличивается",
+        "Открывается меню",
+        "Появляется запись диктора",
+        "Презентация заканчивается",
+        "Видео запускается мышью"
+      ],
+      "optionsHtml": [
+        "Слайд увеличивается",
+        "Открывается меню",
+        "Появляется запись диктора",
+        "Презентация заканчивается",
+        "Видео запускается мышью"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_171",
+      "number": 171,
+      "text": "В какой вкладке настраиваются анимации для мультимедиа?",
+      "textHtml": "В какой вкладке настраиваются анимации для мультимедиа?",
+      "images": [],
+      "options": [
+        "Анимация",
+        "Вставка",
+        "Главная",
+        "Вид",
+        "Рецензирование"
+      ],
+      "optionsHtml": [
+        "Анимация",
+        "Вставка",
+        "Главная",
+        "Вид",
+        "Рецензирование"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_172",
+      "number": 172,
+      "text": "Какой формат поддерживает прозрачность?",
+      "textHtml": "Какой формат поддерживает прозрачность?",
+      "images": [],
+      "options": [
+        "MP3",
+        "BMP",
+        "PNG",
+        "TIFF",
+        "JPEG"
+      ],
+      "optionsHtml": [
+        "MP3",
+        "BMP",
+        "PNG",
+        "TIFF",
+        "JPEG"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_173",
+      "number": 173,
+      "text": "Программа для монтажа аудио:",
+      "textHtml": "Программа для монтажа аудио:",
+      "images": [],
+      "options": [
+        "Audacity",
+        "Maya",
+        "Word",
+        "Excel",
+        "Paint"
+      ],
+      "optionsHtml": [
+        "Audacity",
+        "Maya",
+        "Word",
+        "Excel",
+        "Paint"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_174",
+      "number": 174,
+      "text": "Что делает параметр «Обрезать аудио»?",
+      "textHtml": "Что делает параметр «Обрезать аудио»?",
+      "images": [],
+      "options": [
+        "Ускоряет трек",
+        "Удаляет звук",
+        "Устанавливает начало и конец",
+        "Добавляет плавный переход",
+        "Меняет громкость"
+      ],
+      "optionsHtml": [
+        "Ускоряет трек",
+        "Удаляет звук",
+        "Устанавливает начало и конец",
+        "Добавляет плавный переход",
+        "Меняет громкость"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_175",
+      "number": 175,
+      "text": "Что можно использовать в качестве триггера?",
+      "textHtml": "Что можно использовать в качестве триггера?",
+      "images": [],
+      "options": [
+        "Только рисунки",
+        "Любой объект слайда",
+        "Только текст",
+        "Только анимацию",
+        "Только видео"
+      ],
+      "optionsHtml": [
+        "Только рисунки",
+        "Любой объект слайда",
+        "Только текст",
+        "Только анимацию",
+        "Только видео"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_176",
+      "number": 176,
+      "text": "Как называется опция плавного увеличения громкости?",
+      "textHtml": "Как называется опция плавного увеличения громкости?",
+      "images": [],
+      "options": [
+        "Дубликат",
+        "Запоминание",
+        "Фейд-аут",
+        "Переход",
+        "Фейд-ин"
+      ],
+      "optionsHtml": [
+        "Дубликат",
+        "Запоминание",
+        "Фейд-аут",
+        "Переход",
+        "Фейд-ин"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_177",
+      "number": 177,
+      "text": "Adobe XD — это:",
+      "textHtml": "Adobe XD — это:",
+      "images": [],
+      "options": [
+        "Программа интерфейсного дизайна",
+        "Видеоредактор",
+        "Редактор PDF",
+        "Браузер",
+        "Аудиоредактор"
+      ],
+      "optionsHtml": [
+        "Программа интерфейсного дизайна",
+        "Видеоредактор",
+        "Редактор PDF",
+        "Браузер",
+        "Аудиоредактор"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_178",
+      "number": 178,
+      "text": "Что делает эффект «Черно-белый» для видео?",
+      "textHtml": "Что делает эффект «Черно-белый» для видео?",
+      "images": [],
+      "options": [
+        "Меняет скорость",
+        "Уменьшает файл",
+        "Удаляет звук",
+        "Прерывает воспроизведение",
+        "Делает видео монохромным"
+      ],
+      "optionsHtml": [
+        "Меняет скорость",
+        "Уменьшает файл",
+        "Удаляет звук",
+        "Прерывает воспроизведение",
+        "Делает видео монохромным"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_179",
+      "number": 179,
+      "text": "Где включается «Режим докладчика»?",
+      "textHtml": "Где включается «Режим докладчика»?",
+      "images": [],
+      "options": [
+        "Показ слайдов",
+        "Файл",
+        "Вид",
+        "Данные",
+        "Анимация"
+      ],
+      "optionsHtml": [
+        "Показ слайдов",
+        "Файл",
+        "Вид",
+        "Данные",
+        "Анимация"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_180",
+      "number": 180,
+      "text": "Как можно добавить звук на слайд?",
+      "textHtml": "Как можно добавить звук на слайд?",
+      "images": [],
+      "options": [
+        "Дизайн → Темы",
+        "Вставка → Мультимедиа → Аудио",
+        "Вид → Примечания",
+        "Главная → Макет",
+        "Рецензирование → Находка"
+      ],
+      "optionsHtml": [
+        "Дизайн → Темы",
+        "Вставка → Мультимедиа → Аудио",
+        "Вид → Примечания",
+        "Главная → Макет",
+        "Рецензирование → Находка"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_181",
+      "number": 181,
+      "text": "Основная проблема растровых изображений:",
+      "textHtml": "Основная проблема растровых изображений:",
+      "images": [],
+      "options": [
+        "Не открываются",
+        "Не поддерживают цвета",
+        "Огромные размеры",
+        "Потеря качества при увеличении",
+        "Всегда чёрно-белые"
+      ],
+      "optionsHtml": [
+        "Не открываются",
+        "Не поддерживают цвета",
+        "Огромные размеры",
+        "Потеря качества при увеличении",
+        "Всегда чёрно-белые"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_182",
+      "number": 182,
+      "text": "Где размещают код ActionScript?",
+      "textHtml": "Где размещают код ActionScript?",
+      "images": [],
+      "options": [
+        "На временной шкале",
+        "В таблицах",
+        "В меню",
+        "В свойствах сцены",
+        "В слоях"
+      ],
+      "optionsHtml": [
+        "На временной шкале",
+        "В таблицах",
+        "В меню",
+        "В свойствах сцены",
+        "В слоях"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_183",
+      "number": 183,
+      "text": "Где выбрать файл субтитров?",
+      "textHtml": "Где выбрать файл субтитров?",
+      "images": [],
+      "options": [
+        "Вставка → Текст",
+        "Главная → Шрифт",
+        "Формат видео → Субтитры",
+        "Показ слайдов → Обзоры",
+        "Дизайн → Темы"
+      ],
+      "optionsHtml": [
+        "Вставка → Текст",
+        "Главная → Шрифт",
+        "Формат видео → Субтитры",
+        "Показ слайдов → Обзоры",
+        "Дизайн → Темы"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_184",
+      "number": 184,
+      "text": "Что регулирует «Продолжительность перехода»?",
+      "textHtml": "Что регулирует «Продолжительность перехода»?",
+      "images": [],
+      "options": [
+        "Размер шрифта",
+        "Время смены слайда",
+        "Время видео",
+        "Цвет темы",
+        "Скорость эффекта перехода"
+      ],
+      "optionsHtml": [
+        "Размер шрифта",
+        "Время смены слайда",
+        "Время видео",
+        "Цвет темы",
+        "Скорость эффекта перехода"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_185",
+      "number": 185,
+      "text": "Adobe Illustrator предназначен для:",
+      "textHtml": "Adobe Illustrator предназначен для:",
+      "images": [],
+      "options": [
+        "3D-моделирования",
+        "Векторной графики",
+        "Растровой графики",
+        "Аудиомонтажа",
+        "Видеомонтажа"
+      ],
+      "optionsHtml": [
+        "3D-моделирования",
+        "Векторной графики",
+        "Растровой графики",
+        "Аудиомонтажа",
+        "Видеомонтажа"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_186",
+      "number": 186,
+      "text": "Что относится к программам 3D-моделирования?",
+      "textHtml": "Что относится к программам 3D-моделирования?",
+      "images": [],
+      "options": [
+        "Figma",
+        "WinRAR",
+        "Maya",
+        "Visual Basic",
+        "Paint"
+      ],
+      "optionsHtml": [
+        "Figma",
+        "WinRAR",
+        "Maya",
+        "Visual Basic",
+        "Paint"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_187",
+      "number": 187,
+      "text": "Что такое антиалиасинг?",
+      "textHtml": "Что такое антиалиасинг?",
+      "images": [],
+      "options": [
+        "Изменение цветового профиля",
+        "Устранение зубчатых границ",
+        "Удаление пикселей",
+        "Видеокодирование",
+        "Сжатие аудио"
+      ],
+      "optionsHtml": [
+        "Изменение цветового профиля",
+        "Устранение зубчатых границ",
+        "Удаление пикселей",
+        "Видеокодирование",
+        "Сжатие аудио"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_188",
+      "number": 188,
+      "text": "Где можно настроить звук перехода?",
+      "textHtml": "Где можно настроить звук перехода?",
+      "images": [],
+      "options": [
+        "Вид",
+        "Дизайн",
+        "Переходы",
+        "Главная",
+        "Формат"
+      ],
+      "optionsHtml": [
+        "Вид",
+        "Дизайн",
+        "Переходы",
+        "Главная",
+        "Формат"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_189",
+      "number": 189,
+      "text": "Какой редактор применяют к UX/UI?",
+      "textHtml": "Какой редактор применяют к UX/UI?",
+      "images": [],
+      "options": [
+        "Movie Maker",
+        "VLC",
+        "Excel",
+        "Figma",
+        "WinRAR"
+      ],
+      "optionsHtml": [
+        "Movie Maker",
+        "VLC",
+        "Excel",
+        "Figma",
+        "WinRAR"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_190",
+      "number": 190,
+      "text": "Что характеризует мультимедиа-систему?",
+      "textHtml": "Что характеризует мультимедиа-систему?",
+      "images": [],
+      "options": [
+        "Отсутствие звука",
+        "Только интернет-функции",
+        "Поддержка различных каналов восприятия",
+        "Наличие 3D-графики",
+        "Устаревшие стандарты"
+      ],
+      "optionsHtml": [
+        "Отсутствие звука",
+        "Только интернет-функции",
+        "Поддержка различных каналов восприятия",
+        "Наличие 3D-графики",
+        "Устаревшие стандарты"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_191",
+      "number": 191,
+      "text": "Какой тип событий используется для запуска мультимедиа?",
+      "textHtml": "Какой тип событий используется для запуска мультимедиа?",
+      "images": [],
+      "options": [
+        "Стиль",
+        "Панель инструментов",
+        "Рецензия",
+        "Формат",
+        "Триггер"
+      ],
+      "optionsHtml": [
+        "Стиль",
+        "Панель инструментов",
+        "Рецензия",
+        "Формат",
+        "Триггер"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_192",
+      "number": 192,
+      "text": "Какой формат поддерживает прозрачность?",
+      "textHtml": "Какой формат поддерживает прозрачность?",
+      "images": [],
+      "options": [
+        "JPEG",
+        "PNG",
+        "TIFF (частично)",
+        "BMP",
+        "ICO"
+      ],
+      "optionsHtml": [
+        "JPEG",
+        "PNG",
+        "TIFF (частично)",
+        "BMP",
+        "ICO"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_193",
+      "number": 193,
+      "text": "Какой параметр отвечает за порядок наложения объектов?",
+      "textHtml": "Какой параметр отвечает за порядок наложения объектов?",
+      "images": [],
+      "options": [
+        "Шрифт",
+        "Макет",
+        "Цвет",
+        "Переход",
+        "Переместить вперед / назад"
+      ],
+      "optionsHtml": [
+        "Шрифт",
+        "Макет",
+        "Цвет",
+        "Переход",
+        "Переместить вперед / назад"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_194",
+      "number": 194,
+      "text": "Применение мультимедиа особенно важно в:",
+      "textHtml": "Применение мультимедиа особенно важно в:",
+      "images": [],
+      "options": [
+        "Игровой индустрии",
+        "Цифровой фотографии",
+        "Социальных сетях",
+        "Все перечисленное",
+        "Электронном обучении"
+      ],
+      "optionsHtml": [
+        "Игровой индустрии",
+        "Цифровой фотографии",
+        "Социальных сетях",
+        "Все перечисленное",
+        "Электронном обучении"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_195",
+      "number": 195,
+      "text": "Какой видеоформат рекомендуется для совместимости с PowerPoint?",
+      "textHtml": "Какой видеоформат рекомендуется для совместимости с PowerPoint?",
+      "images": [],
+      "options": [
+        ".flv",
+        ".psd",
+        ". swf",
+        ".rtf",
+        ". mp4"
+      ],
+      "optionsHtml": [
+        ".flv",
+        ".psd",
+        ". swf",
+        ".rtf",
+        ". mp4"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_196",
+      "number": 196,
+      "text": "Что НЕ относится к графическим данным?",
+      "textHtml": "Что НЕ относится к графическим данным?",
+      "images": [],
+      "options": [
+        "Видео",
+        "Фото",
+        "Инфографика",
+        "Иллюстрация",
+        "Логотип"
+      ],
+      "optionsHtml": [
+        "Видео",
+        "Фото",
+        "Инфографика",
+        "Иллюстрация",
+        "Логотип"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_197",
+      "number": 197,
+      "text": "Что такое «Привязка к линии времени»?",
+      "textHtml": "Что такое «Привязка к линии времени»?",
+      "images": [],
+      "options": [
+        "Перевод субтитров",
+        "Установка времени анимации",
+        "Фон",
+        "Привязка видео к сети",
+        "Сжатие"
+      ],
+      "optionsHtml": [
+        "Перевод субтитров",
+        "Установка времени анимации",
+        "Фон",
+        "Привязка видео к сети",
+        "Сжатие"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_198",
+      "number": 198,
+      "text": "Программа для создания презентаций:",
+      "textHtml": "Программа для создания презентаций:",
+      "images": [],
+      "options": [
+        "Movie Maker",
+        "Illustrator",
+        "PowerPoint",
+        "Paint",
+        "Excel"
+      ],
+      "optionsHtml": [
+        "Movie Maker",
+        "Illustrator",
+        "PowerPoint",
+        "Paint",
+        "Excel"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_199",
+      "number": 199,
+      "text": "Как выровнять видео по центру?",
+      "textHtml": "Как выровнять видео по центру?",
+      "images": [],
+      "options": [
+        "Дизайн",
+        "Формат → Выровнять",
+        "Переходы",
+        "Макет",
+        "Анимация"
+      ],
+      "optionsHtml": [
+        "Дизайн",
+        "Формат → Выровнять",
+        "Переходы",
+        "Макет",
+        "Анимация"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_200",
+      "number": 200,
+      "text": "Какой обработчик выполняется автоматически при загрузке кадра?",
+      "textHtml": "Какой обработчик выполняется автоматически при загрузке кадра?",
+      "images": [],
+      "options": [
+        "onMove",
+        "onRelease",
+        "onPress",
+        "onLoad",
+        "onDrag"
+      ],
+      "optionsHtml": [
+        "onMove",
+        "onRelease",
+        "onPress",
+        "onLoad",
+        "onDrag"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_201",
+      "number": 201,
+      "text": "Что такое «Подпись аудио»?",
+      "textHtml": "Что такое «Подпись аудио»?",
+      "images": [],
+      "options": [
+        "Кнопка",
+        "Текст на слайде",
+        "Название файла",
+        "Комментарий",
+        "Набор субтитров"
+      ],
+      "optionsHtml": [
+        "Кнопка",
+        "Текст на слайде",
+        "Название файла",
+        "Комментарий",
+        "Набор субтитров"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_202",
+      "number": 202,
+      "text": "Программа для векторной графики:",
+      "textHtml": "Программа для векторной графики:",
+      "images": [],
+      "options": [
+        "Premiere",
+        "SketchUp",
+        "Illustrator",
+        "Audacity",
+        "Word"
+      ],
+      "optionsHtml": [
+        "Premiere",
+        "SketchUp",
+        "Illustrator",
+        "Audacity",
+        "Word"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_203",
+      "number": 203,
+      "text": "Основное отличие векторной графики:",
+      "textHtml": "Основное отличие векторной графики:",
+      "images": [],
+      "options": [
+        "реалистичность",
+        "16-цветная палитра",
+        "зернистость",
+        "небольшие файлы",
+        "масштабируемость без потерь"
+      ],
+      "optionsHtml": [
+        "реалистичность",
+        "16-цветная палитра",
+        "зернистость",
+        "небольшие файлы",
+        "масштабируемость без потерь"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_204",
+      "number": 204,
+      "text": "Какой редактор относится к растровым?",
+      "textHtml": "Какой редактор относится к растровым?",
+      "images": [],
+      "options": [
+        "Photoshop",
+        "Adobe Illustrator",
+        "CorelDRAW",
+        "Sketch",
+        "Inkscape"
+      ],
+      "optionsHtml": [
+        "Photoshop",
+        "Adobe Illustrator",
+        "CorelDRAW",
+        "Sketch",
+        "Inkscape"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_205",
+      "number": 205,
+      "text": "Автоматическая инициализация используется для:",
+      "textHtml": "Автоматическая инициализация используется для:",
+      "images": [],
+      "options": [
+        "Печати",
+        "Экспорта файлов",
+        "Загрузки элементов на старте",
+        "Удаления объектов",
+        "Форматирования диска"
+      ],
+      "optionsHtml": [
+        "Печати",
+        "Экспорта файлов",
+        "Загрузки элементов на старте",
+        "Удаления объектов",
+        "Форматирования диска"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_206",
+      "number": 206,
+      "text": "Какой формат относится к видео?",
+      "textHtml": "Какой формат относится к видео?",
+      "images": [],
+      "options": [
+        "JPG",
+        "AVI",
+        "BMP",
+        "PNG",
+        "WAV"
+      ],
+      "optionsHtml": [
+        "JPG",
+        "AVI",
+        "BMP",
+        "PNG",
+        "WAV"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_207",
+      "number": 207,
+      "text": "Растровое изображение состоит из:",
+      "textHtml": "Растровое изображение состоит из:",
+      "images": [],
+      "options": [
+        "Математических описаний",
+        "Кривых",
+        "Пикселей",
+        "Функций",
+        "Векторов"
+      ],
+      "optionsHtml": [
+        "Математических описаний",
+        "Кривых",
+        "Пикселей",
+        "Функций",
+        "Векторов"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_208",
+      "number": 208,
+      "text": "Какой инструмент позволяет изменить яркость видео?",
+      "textHtml": "Какой инструмент позволяет изменить яркость видео?",
+      "images": [],
+      "options": [
+        "Эффекты видео",
+        "Вид",
+        "Цвет текста",
+        "Фон рисунка",
+        "Данные"
+      ],
+      "optionsHtml": [
+        "Эффекты видео",
+        "Вид",
+        "Цвет текста",
+        "Фон рисунка",
+        "Данные"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_209",
+      "number": 209,
+      "text": "Что такое «Анимация пути»?",
+      "textHtml": "Что такое «Анимация пути»?",
+      "images": [],
+      "options": [
+        "Переключение слайдов",
+        "Перемещение объекта по траектории",
+        "Увеличение громкости",
+        "Фоновой стиль",
+        "Цветовой эффект"
+      ],
+      "optionsHtml": [
+        "Переключение слайдов",
+        "Перемещение объекта по траектории",
+        "Увеличение громкости",
+        "Фоновой стиль",
+        "Цветовой эффект"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_210",
+      "number": 210,
+      "text": "Основная цель мультимедиа-технологий —",
+      "textHtml": "Основная цель мультимедиа-технологий —",
+      "images": [],
+      "options": [
+        "Упростить текстовый ввод",
+        "Обеспечить интерактивное взаимодействие",
+        "Исключить видеоформаты",
+        "Увеличить размер файлов",
+        "Уменьшить цветовую палитру"
+      ],
+      "optionsHtml": [
+        "Упростить текстовый ввод",
+        "Обеспечить интерактивное взаимодействие",
+        "Исключить видеоформаты",
+        "Увеличить размер файлов",
+        "Уменьшить цветовую палитру"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_211",
+      "number": 211,
+      "text": "Какой элемент представляет объект в ActionScript?",
+      "textHtml": "Какой элемент представляет объект в ActionScript?",
+      "images": [],
+      "options": [
+        "Table",
+        "Object",
+        "Frame",
+        "Slide",
+        "Layer"
+      ],
+      "optionsHtml": [
+        "Table",
+        "Object",
+        "Frame",
+        "Slide",
+        "Layer"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_212",
+      "number": 212,
+      "text": "Какой способ вставки видео возможен?",
+      "textHtml": "Какой способ вставки видео возможен?",
+      "images": [],
+      "options": [
+        "Только через надстройки",
+        "Только из интернета",
+        "Из файла или через ссылку",
+        "Никакой",
+        "Только копированием"
+      ],
+      "optionsHtml": [
+        "Только через надстройки",
+        "Только из интернета",
+        "Из файла или через ссылку",
+        "Никакой",
+        "Только копированием"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_213",
+      "number": 213,
+      "text": "Формат растровой графики:",
+      "textHtml": "Формат растровой графики:",
+      "images": [],
+      "options": [
+        "EPS",
+        "AI",
+        "SVG",
+        "CDR",
+        "PNG"
+      ],
+      "optionsHtml": [
+        "EPS",
+        "AI",
+        "SVG",
+        "CDR",
+        "PNG"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_214",
+      "number": 214,
+      "text": "Можно ли объединить несколько видео?",
+      "textHtml": "Можно ли объединить несколько видео?",
+      "images": [],
+      "options": [
+        "Только в Office XP",
+        "Да, но только через внешние редакторы",
+        "Да, встроенно",
+        "Только через анимации",
+        "Нет"
+      ],
+      "optionsHtml": [
+        "Только в Office XP",
+        "Да, но только через внешние редакторы",
+        "Да, встроенно",
+        "Только через анимации",
+        "Нет"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_215",
+      "number": 215,
+      "text": "Что означает «Пуск: автоматически»?",
+      "textHtml": "Что означает «Пуск: автоматически»?",
+      "images": [],
+      "options": [
+        "Требуется интернет",
+        "Видео запускается без щелчка",
+        "Видео меняет формат",
+        "Видео исчезает",
+        "Видео не работает"
+      ],
+      "optionsHtml": [
+        "Требуется интернет",
+        "Видео запускается без щелчка",
+        "Видео меняет формат",
+        "Видео исчезает",
+        "Видео не работает"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_216",
+      "number": 216,
+      "text": "Какой параметр влияет на качество растровой графики?",
+      "textHtml": "Какой параметр влияет на качество растровой графики?",
+      "images": [],
+      "options": [
+        "HDR",
+        "DPI",
+        "Bitrate",
+        "ISO",
+        "FPS"
+      ],
+      "optionsHtml": [
+        "HDR",
+        "DPI",
+        "Bitrate",
+        "ISO",
+        "FPS"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_217",
+      "number": 217,
+      "text": "Триггер может запускать:",
+      "textHtml": "Триггер может запускать:",
+      "images": [],
+      "options": [
+        "Только текст",
+        "Только видео",
+        "Только звук",
+        "Только фигуры",
+        "Любую анимацию и мультимедиа"
+      ],
+      "optionsHtml": [
+        "Только текст",
+        "Только видео",
+        "Только звук",
+        "Только фигуры",
+        "Любую анимацию и мультимедиа"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_218",
+      "number": 218,
+      "text": "Какой обработчик используется для автоматического запуска кода?",
+      "textHtml": "Какой обработчик используется для автоматического запуска кода?",
+      "images": [],
+      "options": [
+        "onDrag",
+        "onPress",
+        "onLoad",
+        "onMouseMove",
+        "onKeyUp"
+      ],
+      "optionsHtml": [
+        "onDrag",
+        "onPress",
+        "onLoad",
+        "onMouseMove",
+        "onKeyUp"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_219",
+      "number": 219,
+      "text": "Что делает параметр «Повтор анимации»?",
+      "textHtml": "Что делает параметр «Повтор анимации»?",
+      "images": [],
+      "options": [
+        "Добавляет текст",
+        "Повторяет эффект",
+        "Переключает слайд",
+        "Удаляет эффект",
+        "Создаёт копию объекта"
+      ],
+      "optionsHtml": [
+        "Добавляет текст",
+        "Повторяет эффект",
+        "Переключает слайд",
+        "Удаляет эффект",
+        "Создаёт копию объекта"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_220",
+      "number": 220,
+      "text": "Какой формат видео создаёт PowerPoint при экспорте?",
+      "textHtml": "Какой формат видео создаёт PowerPoint при экспорте?",
+      "images": [],
+      "options": [
+        "AVI",
+        "FLV",
+        "MP4",
+        "MOV",
+        "SWF"
+      ],
+      "optionsHtml": [
+        "AVI",
+        "FLV",
+        "MP4",
+        "MOV",
+        "SWF"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_221",
+      "number": 221,
+      "text": "Что такое триггер в мультимедиа?",
+      "textHtml": "Что такое триггер в мультимедиа?",
+      "images": [],
+      "options": [
+        "Вид шрифта",
+        "Событие, запускающее объект",
+        "Кисть для рисования",
+        "Фон презентации",
+        "Вид перехода"
+      ],
+      "optionsHtml": [
+        "Вид шрифта",
+        "Событие, запускающее объект",
+        "Кисть для рисования",
+        "Фон презентации",
+        "Вид перехода"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_222",
+      "number": 222,
+      "text": "Можно ли настроить «Петлю» для видео?",
+      "textHtml": "Можно ли настроить «Петлю» для видео?",
+      "images": [],
+      "options": [
+        "Только Mac",
+        "Да",
+        "Только онлайн",
+        "Нет",
+        "Только в 2007"
+      ],
+      "optionsHtml": [
+        "Только Mac",
+        "Да",
+        "Только онлайн",
+        "Нет",
+        "Только в 2007"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_223",
+      "number": 223,
+      "text": "Какая функция позволяет обрезать видео?",
+      "textHtml": "Какая функция позволяет обрезать видео?",
+      "images": [],
+      "options": [
+        "Дизайн → Стили",
+        "Вид → Лупа",
+        "Переходы → Добавить",
+        "Формат видео → Обрезка",
+        "Главная → Текст"
+      ],
+      "optionsHtml": [
+        "Дизайн → Стили",
+        "Вид → Лупа",
+        "Переходы → Добавить",
+        "Формат видео → Обрезка",
+        "Главная → Текст"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_224",
+      "number": 224,
+      "text": "Где включить «Автообрезку видео»?",
+      "textHtml": "Где включить «Автообрезку видео»?",
+      "images": [],
+      "options": [
+        "Формат видео",
+        "Дизайн",
+        "Переходы",
+        "Рецензирование",
+        "Файл"
+      ],
+      "optionsHtml": [
+        "Формат видео",
+        "Дизайн",
+        "Переходы",
+        "Рецензирование",
+        "Файл"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_225",
+      "number": 225,
+      "text": "Что позволяет панель «Воспроизведение» для аудио?",
+      "textHtml": "Что позволяет панель «Воспроизведение» для аудио?",
+      "images": [],
+      "options": [
+        "Изменять цвет фона",
+        "Добавлять гиперссылки",
+        "Настраивать длительность",
+        "Устанавливать стили таблиц",
+        "Редактировать звук"
+      ],
+      "optionsHtml": [
+        "Изменять цвет фона",
+        "Добавлять гиперссылки",
+        "Настраивать длительность",
+        "Устанавливать стили таблиц",
+        "Редактировать звук"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_226",
+      "number": 226,
+      "text": "Какой параметр определяет длительность эффекта?",
+      "textHtml": "Какой параметр определяет длительность эффекта?",
+      "images": [],
+      "options": [
+        "Переход",
+        "Макет",
+        "Фон",
+        "Шрифт",
+        "Скорость"
+      ],
+      "optionsHtml": [
+        "Переход",
+        "Макет",
+        "Фон",
+        "Шрифт",
+        "Скорость"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_227",
+      "number": 227,
+      "text": "Что из перечисленного относится к интерактивности мультимедиа?",
+      "textHtml": "Что из перечисленного относится к интерактивности мультимедиа?",
+      "images": [],
+      "options": [
+        "Пользовательские действия, изменяющие контент",
+        "Слайд-шоу с анимацией переходов",
+        "Видеоролик без управления",
+        "Только звук",
+        "PDF-файл без ссылок"
+      ],
+      "optionsHtml": [
+        "Пользовательские действия, изменяющие контент",
+        "Слайд-шоу с анимацией переходов",
+        "Видеоролик без управления",
+        "Только звук",
+        "PDF-файл без ссылок"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_228",
+      "number": 228,
+      "text": "Что запускается автоматически при инициализации?",
+      "textHtml": "Что запускается автоматически при инициализации?",
+      "images": [],
+      "options": [
+        "onPress",
+        "onMouseUp",
+        "onLoad",
+        "loadMovie",
+        "onKeyDown"
+      ],
+      "optionsHtml": [
+        "onPress",
+        "onMouseUp",
+        "onLoad",
+        "loadMovie",
+        "onKeyDown"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_229",
+      "number": 229,
+      "text": "Что делает функция play()?",
+      "textHtml": "Что делает функция play()?",
+      "images": [],
+      "options": [
+        "Удаляет кадры",
+        "Перезаписывает объект",
+        "Меняет сцену",
+        "Останавливает звук",
+        "Запускает воспроизведение"
+      ],
+      "optionsHtml": [
+        "Удаляет кадры",
+        "Перезаписывает объект",
+        "Меняет сцену",
+        "Останавливает звук",
+        "Запускает воспроизведение"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_230",
+      "number": 230,
+      "text": "Какие форматы лучше всего работают в PowerPoint 2019+?",
+      "textHtml": "Какие форматы лучше всего работают в PowerPoint 2019+?",
+      "images": [],
+      "options": [
+        "MOV и SWF",
+        "MP4 и AAC",
+        "TXT и PNG",
+        "GIF и BMP",
+        "DOC и PDF"
+      ],
+      "optionsHtml": [
+        "MOV и SWF",
+        "MP4 и AAC",
+        "TXT и PNG",
+        "GIF и BMP",
+        "DOC и PDF"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_231",
+      "number": 231,
+      "text": "Для обработки событий используется:",
+      "textHtml": "Для обработки событий используется:",
+      "images": [],
+      "options": [
+        "Клавиатура",
+        "Видео",
+        "Сценарий ActionScript",
+        "Временная шкала",
+        "Пиксель"
+      ],
+      "optionsHtml": [
+        "Клавиатура",
+        "Видео",
+        "Сценарий ActionScript",
+        "Временная шкала",
+        "Пиксель"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_232",
+      "number": 232,
+      "text": "При каком увеличении растровое изображение теряет качество?",
+      "textHtml": "При каком увеличении растровое изображение теряет качество?",
+      "images": [],
+      "options": [
+        "Кадрирование",
+        "Поворот",
+        "Отражение",
+        "Преобразование в вектор",
+        "Масштабирование"
+      ],
+      "optionsHtml": [
+        "Кадрирование",
+        "Поворот",
+        "Отражение",
+        "Преобразование в вектор",
+        "Масштабирование"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_233",
+      "number": 233,
+      "text": "Что делает параметр «Зум для видео»?",
+      "textHtml": "Что делает параметр «Зум для видео»?",
+      "images": [],
+      "options": [
+        "Обрезает края",
+        "Меняет скорость",
+        "Меняет громкость",
+        "Переводит в черно-белый режим",
+        "Увеличивает масштаб видео"
+      ],
+      "optionsHtml": [
+        "Обрезает края",
+        "Меняет скорость",
+        "Меняет громкость",
+        "Переводит в черно-белый режим",
+        "Увеличивает масштаб видео"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_234",
+      "number": 234,
+      "text": "Что делает параметр «Демонстрировать на весь экран»?",
+      "textHtml": "Что делает параметр «Демонстрировать на весь экран»?",
+      "images": [],
+      "options": [
+        "Ускоряет воспроизведение",
+        "Уменьшает громкость",
+        "Увеличивает видео до размера экрана",
+        "Прячет объект",
+        "Обрезает видео"
+      ],
+      "optionsHtml": [
+        "Ускоряет воспроизведение",
+        "Уменьшает громкость",
+        "Увеличивает видео до размера экрана",
+        "Прячет объект",
+        "Обрезает видео"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_235",
+      "number": 235,
+      "text": "Что определяет разрешение видео?",
+      "textHtml": "Что определяет разрешение видео?",
+      "images": [],
+      "options": [
+        "1920×1080",
+        "44.1 kHz",
+        "Megabytes",
+        "DPI",
+        "128 kbps"
+      ],
+      "optionsHtml": [
+        "1920×1080",
+        "44.1 kHz",
+        "Megabytes",
+        "DPI",
+        "128 kbps"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_236",
+      "number": 236,
+      "text": "Что позволяет «Переход Морфинг»?",
+      "textHtml": "Что позволяет «Переход Морфинг»?",
+      "images": [],
+      "options": [
+        "Подключение PDF",
+        "Изменение звука",
+        "Запуск видео",
+        "Плавное изменение объектов",
+        "Сжатие файлов"
+      ],
+      "optionsHtml": [
+        "Подключение PDF",
+        "Изменение звука",
+        "Запуск видео",
+        "Плавное изменение объектов",
+        "Сжатие файлов"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_237",
+      "number": 237,
+      "text": "Векторная графика основана на:",
+      "textHtml": "Векторная графика основана на:",
+      "images": [],
+      "options": [
+        "Деревьях",
+        "Математических примитивах",
+        "Алгоритмах",
+        "Таблицах",
+        "Пикселях"
+      ],
+      "optionsHtml": [
+        "Деревьях",
+        "Математических примитивах",
+        "Алгоритмах",
+        "Таблицах",
+        "Пикселях"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_238",
+      "number": 238,
+      "text": "Какой накопитель быстрее всего для мультимедиа-файлов?",
+      "textHtml": "Какой накопитель быстрее всего для мультимедиа-файлов?",
+      "images": [],
+      "options": [
+        "USB 2.0",
+        "Diskette",
+        "SSD",
+        "HDD",
+        "DVD"
+      ],
+      "optionsHtml": [
+        "USB 2.0",
+        "Diskette",
+        "SSD",
+        "HDD",
+        "DVD"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_239",
+      "number": 239,
+      "text": "Где лучше использовать растровые изображения?",
+      "textHtml": "Где лучше использовать растровые изображения?",
+      "images": [],
+      "options": [
+        "Фотографии",
+        "Логотипы",
+        "Пиктограммы",
+        "Шрифты",
+        "Иллюстрации"
+      ],
+      "optionsHtml": [
+        "Фотографии",
+        "Логотипы",
+        "Пиктограммы",
+        "Шрифты",
+        "Иллюстрации"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_240",
+      "number": 240,
+      "text": "Для работы с видео высокой чёткости требуется:",
+      "textHtml": "Для работы с видео высокой чёткости требуется:",
+      "images": [],
+      "options": [
+        "Достаточный объём RAM",
+        "Сильный процессор",
+        "Видеокарта",
+        "Всё вышеперечисленное",
+        "Высокоскоростной диск"
+      ],
+      "optionsHtml": [
+        "Достаточный объём RAM",
+        "Сильный процессор",
+        "Видеокарта",
+        "Всё вышеперечисленное",
+        "Высокоскоростной диск"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_241",
+      "number": 241,
+      "text": "Векторная графика полезна для:",
+      "textHtml": "Векторная графика полезна для:",
+      "images": [],
+      "options": [
+        "Фотографий",
+        "Логотипов",
+        "Видео",
+        "Рукописного текста",
+        "Комиксов"
+      ],
+      "optionsHtml": [
+        "Фотографий",
+        "Логотипов",
+        "Видео",
+        "Рукописного текста",
+        "Комиксов"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_242",
+      "number": 242,
+      "text": "Какой компонент НЕ относится к мультимедиа?",
+      "textHtml": "Какой компонент НЕ относится к мультимедиа?",
+      "images": [],
+      "options": [
+        "Анимация",
+        "Видео",
+        "Алгоритмическая схема",
+        "Звук",
+        "Текст"
+      ],
+      "optionsHtml": [
+        "Анимация",
+        "Видео",
+        "Алгоритмическая схема",
+        "Звук",
+        "Текст"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_243",
+      "number": 243,
+      "text": "Что означает «Воспроизводить автоматически»?",
+      "textHtml": "Что означает «Воспроизводить автоматически»?",
+      "images": [],
+      "options": [
+        "Слайд не переключается",
+        "Видео не проигрывается",
+        "Звук включается вручную",
+        "Звук начинается при показе слайда",
+        "Отключена анимация"
+      ],
+      "optionsHtml": [
+        "Слайд не переключается",
+        "Видео не проигрывается",
+        "Звук включается вручную",
+        "Звук начинается при показе слайда",
+        "Отключена анимация"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_244",
+      "number": 244,
+      "text": "Какое устройство используется для ввода графики?",
+      "textHtml": "Какое устройство используется для ввода графики?",
+      "images": [],
+      "options": [
+        "Колонки",
+        "Графический планшет",
+        "Принтер",
+        "USB-флешка",
+        "Проектор"
+      ],
+      "optionsHtml": [
+        "Колонки",
+        "Графический планшет",
+        "Принтер",
+        "USB-флешка",
+        "Проектор"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_245",
+      "number": 245,
+      "text": "Какая функция останавливает анимацию?",
+      "textHtml": "Какая функция останавливает анимацию?",
+      "images": [],
+      "options": [
+        "exit()",
+        "goto",
+        "clear()",
+        "stop()",
+        "play()"
+      ],
+      "optionsHtml": [
+        "exit()",
+        "goto",
+        "clear()",
+        "stop()",
+        "play()"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_246",
+      "number": 246,
+      "text": "Что делает кнопка «Сжать мультимедиа»?",
+      "textHtml": "Что делает кнопка «Сжать мультимедиа»?",
+      "images": [],
+      "options": [
+        "Удаляет файл",
+        "Меняет формат",
+        "Создает копии",
+        "Уменьшает размер презентации",
+        "Красит объект"
+      ],
+      "optionsHtml": [
+        "Удаляет файл",
+        "Меняет формат",
+        "Создает копии",
+        "Уменьшает размер презентации",
+        "Красит объект"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_247",
+      "number": 247,
+      "text": "Что делает эффект «Появление» для видео?",
+      "textHtml": "Что делает эффект «Появление» для видео?",
+      "images": [],
+      "options": [
+        "Видео обрезается",
+        "Видео меняет формат",
+        "Видео появляется плавно",
+        "Видео ускоряется",
+        "Видео исчезает"
+      ],
+      "optionsHtml": [
+        "Видео обрезается",
+        "Видео меняет формат",
+        "Видео появляется плавно",
+        "Видео ускоряется",
+        "Видео исчезает"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_248",
+      "number": 248,
+      "text": "Что позволяет «Воспроизводить по клику»?",
+      "textHtml": "Что позволяет «Воспроизводить по клику»?",
+      "images": [],
+      "options": [
+        "Видео удаляется",
+        "Видео ускоряется",
+        "Видео зацикливается",
+        "Видео уходит на задний план",
+        "Видео запускается вручную"
+      ],
+      "optionsHtml": [
+        "Видео удаляется",
+        "Видео ускоряется",
+        "Видео зацикливается",
+        "Видео уходит на задний план",
+        "Видео запускается вручную"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_249",
+      "number": 249,
+      "text": "Можно ли ускорить видео?",
+      "textHtml": "Можно ли ускорить видео?",
+      "images": [],
+      "options": [
+        "Только эффекты",
+        "Да",
+        "Только звук",
+        "Нет",
+        "Только GIF"
+      ],
+      "optionsHtml": [
+        "Только эффекты",
+        "Да",
+        "Только звук",
+        "Нет",
+        "Только GIF"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_250",
+      "number": 250,
+      "text": "Основная структура ActionScript —",
+      "textHtml": "Основная структура ActionScript —",
+      "images": [],
+      "options": [
+        "Объект",
+        "Алгоритм",
+        "Массив",
+        "Формула",
+        "Таблица"
+      ],
+      "optionsHtml": [
+        "Объект",
+        "Алгоритм",
+        "Массив",
+        "Формула",
+        "Таблица"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_251",
+      "number": 251,
+      "text": "Что можно сделать со вставленным видео?",
+      "textHtml": "Что можно сделать со вставленным видео?",
+      "images": [],
+      "options": [
+        "Только воспроизвести",
+        "Только повернуть",
+        "Изменить стиль и обрезать",
+        "Только удалить",
+        "Ничего"
+      ],
+      "optionsHtml": [
+        "Только воспроизвести",
+        "Только повернуть",
+        "Изменить стиль и обрезать",
+        "Только удалить",
+        "Ничего"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_252",
+      "number": 252,
+      "text": "Можно ли воспроизводить аудио между слайдами?",
+      "textHtml": "Можно ли воспроизводить аудио между слайдами?",
+      "images": [],
+      "options": [
+        "Нет",
+        "Только один раз",
+        "Да, «Воспроизводить на всех слайдах»",
+        "Только в Office 2007",
+        "Только видео"
+      ],
+      "optionsHtml": [
+        "Нет",
+        "Только один раз",
+        "Да, «Воспроизводить на всех слайдах»",
+        "Только в Office 2007",
+        "Только видео"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_253",
+      "number": 253,
+      "text": "Можно ли сделать запуск видео по наведению курсора?",
+      "textHtml": "Можно ли сделать запуск видео по наведению курсора?",
+      "images": [],
+      "options": [
+        "Нет",
+        "Только в PowerPoint XP",
+        "Да",
+        "Только в PowerPoint 2000",
+        "Только в веб-версии"
+      ],
+      "optionsHtml": [
+        "Нет",
+        "Только в PowerPoint XP",
+        "Да",
+        "Только в PowerPoint 2000",
+        "Только в веб-версии"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_254",
+      "number": 254,
+      "text": "Что такое «Текст субтитров»?",
+      "textHtml": "Что такое «Текст субтитров»?",
+      "images": [],
+      "options": [
+        "Файл Word",
+        "Надпись на видео",
+        "Видеоэффект",
+        "Переход",
+        "Анимация"
+      ],
+      "optionsHtml": [
+        "Файл Word",
+        "Надпись на видео",
+        "Видеоэффект",
+        "Переход",
+        "Анимация"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_255",
+      "number": 255,
+      "text": "Как включить панель управления видео?",
+      "textHtml": "Как включить панель управления видео?",
+      "images": [],
+      "options": [
+        "Дизайн",
+        "Вид",
+        "Переходы",
+        "Формат",
+        "Воспроизведение → Показать элементы управления"
+      ],
+      "optionsHtml": [
+        "Дизайн",
+        "Вид",
+        "Переходы",
+        "Формат",
+        "Воспроизведение → Показать элементы управления"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_256",
+      "number": 256,
+      "text": "Где можно настроить громкость звука?",
+      "textHtml": "Где можно настроить громкость звука?",
+      "images": [],
+      "options": [
+        "Главная",
+        "Анимация",
+        "Переходы",
+        "Воспроизведение аудио",
+        "Дизайн"
+      ],
+      "optionsHtml": [
+        "Главная",
+        "Анимация",
+        "Переходы",
+        "Воспроизведение аудио",
+        "Дизайн"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_257",
+      "number": 257,
+      "text": "Что относится к мультимедийному контенту?",
+      "textHtml": "Что относится к мультимедийному контенту?",
+      "images": [],
+      "options": [
+        "Монохромные схемы",
+        "Аудио-видео материалы",
+        "Логические таблицы",
+        "Черновики текста",
+        "Формулы"
+      ],
+      "optionsHtml": [
+        "Монохромные схемы",
+        "Аудио-видео материалы",
+        "Логические таблицы",
+        "Черновики текста",
+        "Формулы"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_258",
+      "number": 258,
+      "text": "Adobe After Effects применяется для:",
+      "textHtml": "Adobe After Effects применяется для:",
+      "images": [],
+      "options": [
+        "Аудиообработки",
+        "Видеографики",
+        "Публикаций",
+        "Фоторетуши",
+        "Архивов"
+      ],
+      "optionsHtml": [
+        "Аудиообработки",
+        "Видеографики",
+        "Публикаций",
+        "Фоторетуши",
+        "Архивов"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_259",
+      "number": 259,
+      "text": "Что означает PNG?",
+      "textHtml": "Что означает PNG?",
+      "images": [],
+      "options": [
+        "Pixel Network Group",
+        "Program Network Graph",
+        "Personal New Graphics",
+        "Portable Network Graphics",
+        "Portable Net Graphics"
+      ],
+      "optionsHtml": [
+        "Pixel Network Group",
+        "Program Network Graph",
+        "Personal New Graphics",
+        "Portable Network Graphics",
+        "Portable Net Graphics"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_260",
+      "number": 260,
+      "text": "Какой формат является мультимедийным контейнером?",
+      "textHtml": "Какой формат является мультимедийным контейнером?",
+      "images": [],
+      "options": [
+        "GIF",
+        "PNG",
+        "MP4",
+        "DOCX",
+        "TXT"
+      ],
+      "optionsHtml": [
+        "GIF",
+        "PNG",
+        "MP4",
+        "DOCX",
+        "TXT"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_261",
+      "number": 261,
+      "text": "Что делает опция «Добавить анимацию»?",
+      "textHtml": "Что делает опция «Добавить анимацию»?",
+      "images": [],
+      "options": [
+        "Добавляет повторение",
+        "Удаляет эффект",
+        "Позволяет назначить несколько эффектов",
+        "Прячет объект",
+        "Изменяет макет"
+      ],
+      "optionsHtml": [
+        "Добавляет повторение",
+        "Удаляет эффект",
+        "Позволяет назначить несколько эффектов",
+        "Прячет объект",
+        "Изменяет макет"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_262",
+      "number": 262,
+      "text": "Какое устройство используется для оцифровки звука?",
+      "textHtml": "Какое устройство используется для оцифровки звука?",
+      "images": [],
+      "options": [
+        "Сетевая карта",
+        "Звуковая карта",
+        "USB-хаб",
+        "Модем",
+        "Блок питания"
+      ],
+      "optionsHtml": [
+        "Сетевая карта",
+        "Звуковая карта",
+        "USB-хаб",
+        "Модем",
+        "Блок питания"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_263",
+      "number": 263,
+      "text": "Можно ли в PowerPoint  вставить GIF-анимацию?",
+      "textHtml": "Можно ли в PowerPoint  вставить GIF-анимацию?",
+      "images": [],
+      "options": [
+        "Только на Mac",
+        "Да",
+        "Только в Office 97",
+        "Только как видео",
+        "Нет"
+      ],
+      "optionsHtml": [
+        "Только на Mac",
+        "Да",
+        "Только в Office 97",
+        "Только как видео",
+        "Нет"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_264",
+      "number": 264,
+      "text": "Программа для создания логотипов:",
+      "textHtml": "Программа для создания логотипов:",
+      "images": [],
+      "options": [
+        "Illustrator",
+        "Blender",
+        "Word",
+        "SQL",
+        "VLC"
+      ],
+      "optionsHtml": [
+        "Illustrator",
+        "Blender",
+        "Word",
+        "SQL",
+        "VLC"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_265",
+      "number": 265,
+      "text": "Что делает функция stop()?",
+      "textHtml": "Что делает функция stop()?",
+      "images": [],
+      "options": [
+        "Удаляет объект",
+        "Запускает звук",
+        "Останавливает воспроизведение анимации",
+        "Удаляет кадр",
+        "Изменяет сцены"
+      ],
+      "optionsHtml": [
+        "Удаляет объект",
+        "Запускает звук",
+        "Останавливает воспроизведение анимации",
+        "Удаляет кадр",
+        "Изменяет сцены"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_266",
+      "number": 266,
+      "text": "Что является ключевым признаком мультимедиа-технологий?",
+      "textHtml": "Что является ключевым признаком мультимедиа-технологий?",
+      "images": [],
+      "options": [
+        "Использование только звука",
+        "Использование только текста",
+        "Комбинация различных типов данных",
+        "Работа только в веб-среде",
+        "Поддержка только видео"
+      ],
+      "optionsHtml": [
+        "Использование только звука",
+        "Использование только текста",
+        "Комбинация различных типов данных",
+        "Работа только в веб-среде",
+        "Поддержка только видео"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_267",
+      "number": 267,
+      "text": "Где находится инструмент «Вставить видео»?",
+      "textHtml": "Где находится инструмент «Вставить видео»?",
+      "images": [],
+      "options": [
+        "Файл → Параметры",
+        "Вставка → Мультимедиа",
+        "Анимация → Эффекты",
+        "Вид → Масштаб",
+        "Главная → Рисунки"
+      ],
+      "optionsHtml": [
+        "Файл → Параметры",
+        "Вставка → Мультимедиа",
+        "Анимация → Эффекты",
+        "Вид → Масштаб",
+        "Главная → Рисунки"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_268",
+      "number": 268,
+      "text": "Формат растровой графики:",
+      "textHtml": "Формат растровой графики:",
+      "images": [],
+      "options": [
+        "CDR",
+        "AI",
+        "SVG",
+        "EPS",
+        "PNG"
+      ],
+      "optionsHtml": [
+        "CDR",
+        "AI",
+        "SVG",
+        "EPS",
+        "PNG"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_269",
+      "number": 269,
+      "text": "Что является преимуществом мультимедиа-обучения?",
+      "textHtml": "Что является преимуществом мультимедиа-обучения?",
+      "images": [],
+      "options": [
+        "Отказ от интерактивности",
+        "Снижение наглядности",
+        "Отсутствие звука",
+        "Повышение вовлеченности обучающегося",
+        "Уменьшение количества визуальных данных"
+      ],
+      "optionsHtml": [
+        "Отказ от интерактивности",
+        "Снижение наглядности",
+        "Отсутствие звука",
+        "Повышение вовлеченности обучающегося",
+        "Уменьшение количества визуальных данных"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_270",
+      "number": 270,
+      "text": "Можно ли применить тень к видео?",
+      "textHtml": "Можно ли применить тень к видео?",
+      "images": [],
+      "options": [
+        "Только субтитрам",
+        "Только GIF",
+        "Нет",
+        "Да",
+        "Только аудио"
+      ],
+      "optionsHtml": [
+        "Только субтитрам",
+        "Только GIF",
+        "Нет",
+        "Да",
+        "Только аудио"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_271",
+      "number": 271,
+      "text": "Что влияет на размер видеофайла?",
+      "textHtml": "Что влияет на размер видеофайла?",
+      "images": [],
+      "options": [
+        "Формулы",
+        "Векторизация",
+        "DPI",
+        "Архитектура ЦП",
+        "FPS, bitrate, разрешение"
+      ],
+      "optionsHtml": [
+        "Формулы",
+        "Векторизация",
+        "DPI",
+        "Архитектура ЦП",
+        "FPS, bitrate, разрешение"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_272",
+      "number": 272,
+      "text": "Растровая графика состоит из:",
+      "textHtml": "Растровая графика состоит из:",
+      "images": [],
+      "options": [
+        "Точек входа",
+        "Векторов",
+        "Математических формул",
+        "Команд",
+        "Пикселей"
+      ],
+      "optionsHtml": [
+        "Точек входа",
+        "Векторов",
+        "Математических формул",
+        "Команд",
+        "Пикселей"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_273",
+      "number": 273,
+      "text": "Что делает параметр «Скрыть при показе»?",
+      "textHtml": "Что делает параметр «Скрыть при показе»?",
+      "images": [],
+      "options": [
+        "Прячет видео",
+        "Прячет иконку аудио",
+        "Меняет формат",
+        "Удаляет файл",
+        "Отключает аудио"
+      ],
+      "optionsHtml": [
+        "Прячет видео",
+        "Прячет иконку аудио",
+        "Меняет формат",
+        "Удаляет файл",
+        "Отключает аудио"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_274",
+      "number": 274,
+      "text": "Что делает кнопка «Добавить закладку» в видео?",
+      "textHtml": "Что делает кнопка «Добавить закладку» в видео?",
+      "images": [],
+      "options": [
+        "Помечает кадр для навигации",
+        "Вставляет текст",
+        "Устанавливает переход",
+        "Сохраняет файл",
+        "Делает видео черно-белым"
+      ],
+      "optionsHtml": [
+        "Помечает кадр для навигации",
+        "Вставляет текст",
+        "Устанавливает переход",
+        "Сохраняет файл",
+        "Делает видео черно-белым"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_275",
+      "number": 275,
+      "text": "Inkscape — это аналог:",
+      "textHtml": "Inkscape — это аналог:",
+      "images": [],
+      "options": [
+        "After Effects",
+        "Premiere",
+        "Photoshop",
+        "Illustrator",
+        "Audacity"
+      ],
+      "optionsHtml": [
+        "After Effects",
+        "Premiere",
+        "Photoshop",
+        "Illustrator",
+        "Audacity"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_276",
+      "number": 276,
+      "text": "Какой кодек используется для видео?",
+      "textHtml": "Какой кодек используется для видео?",
+      "images": [],
+      "options": [
+        "FLAC",
+        "PNG",
+        "H.264",
+        "MP3",
+        "WAV"
+      ],
+      "optionsHtml": [
+        "FLAC",
+        "PNG",
+        "H.264",
+        "MP3",
+        "WAV"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_277",
+      "number": 277,
+      "text": "Формат векторной графики:",
+      "textHtml": "Формат векторной графики:",
+      "images": [],
+      "options": [
+        "BMP",
+        "JPG",
+        "SVG",
+        "GIF",
+        "PNG"
+      ],
+      "optionsHtml": [
+        "BMP",
+        "JPG",
+        "SVG",
+        "GIF",
+        "PNG"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_278",
+      "number": 278,
+      "text": "Какой параметр управляет началом анимации?",
+      "textHtml": "Какой параметр управляет началом анимации?",
+      "images": [],
+      "options": [
+        "Макет",
+        "Тип диаграммы",
+        "Фон слайда",
+        "Начало: По щелчку / После предыдущего / С предыдущим",
+        "Размер шрифта"
+      ],
+      "optionsHtml": [
+        "Макет",
+        "Тип диаграммы",
+        "Фон слайда",
+        "Начало: По щелчку / После предыдущего / С предыдущим",
+        "Размер шрифта"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_279",
+      "number": 279,
+      "text": "Автоматическая инициализация часто используется для:",
+      "textHtml": "Автоматическая инициализация часто используется для:",
+      "images": [],
+      "options": [
+        "Форматирования диска",
+        "Экспортирования PNG",
+        "Автозапуска анимации при загрузке кадра",
+        "Остановки компьютера",
+        "Удаления формы"
+      ],
+      "optionsHtml": [
+        "Форматирования диска",
+        "Экспортирования PNG",
+        "Автозапуска анимации при загрузке кадра",
+        "Остановки компьютера",
+        "Удаления формы"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_280",
+      "number": 280,
+      "text": "Частота дискретизации звука измеряется в:",
+      "textHtml": "Частота дискретизации звука измеряется в:",
+      "images": [],
+      "options": [
+        "FPS",
+        "Hz",
+        "ISO",
+        "DPI",
+        "RAW"
+      ],
+      "optionsHtml": [
+        "FPS",
+        "Hz",
+        "ISO",
+        "DPI",
+        "RAW"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_281",
+      "number": 281,
+      "text": "Какое устройство записывает изображение в цифровом виде?",
+      "textHtml": "Какое устройство записывает изображение в цифровом виде?",
+      "images": [],
+      "options": [
+        "Колонки",
+        "Модем",
+        "Видеокамера",
+        "Наушники",
+        "Проектор"
+      ],
+      "optionsHtml": [
+        "Колонки",
+        "Модем",
+        "Видеокамера",
+        "Наушники",
+        "Проектор"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_282",
+      "number": 282,
+      "text": "Что делает эффект «Пульсация»?",
+      "textHtml": "Что делает эффект «Пульсация»?",
+      "images": [],
+      "options": [
+        "Видео исчезает",
+        "Меняется цвет темы",
+        "Слайд пропадает",
+        "Объект расширяется и сжимается",
+        "Видео ускоряется"
+      ],
+      "optionsHtml": [
+        "Видео исчезает",
+        "Меняется цвет темы",
+        "Слайд пропадает",
+        "Объект расширяется и сжимается",
+        "Видео ускоряется"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_283",
+      "number": 283,
+      "text": "Paint относится к:",
+      "textHtml": "Paint относится к:",
+      "images": [],
+      "options": [
+        "VR",
+        "Аудио",
+        "Видео",
+        "2D-графике",
+        "3D-графике"
+      ],
+      "optionsHtml": [
+        "VR",
+        "Аудио",
+        "Видео",
+        "2D-графике",
+        "3D-графике"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_284",
+      "number": 284,
+      "text": "Premiere Pro — это:",
+      "textHtml": "Premiere Pro — это:",
+      "images": [],
+      "options": [
+        "Архиватор",
+        "Табличный процессор",
+        "Видеоредактор",
+        "Растровый редактор",
+        "Браузер"
+      ],
+      "optionsHtml": [
+        "Архиватор",
+        "Табличный процессор",
+        "Видеоредактор",
+        "Растровый редактор",
+        "Браузер"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_285",
+      "number": 285,
+      "text": "Photoshop — это редактор:",
+      "textHtml": "Photoshop — это редактор:",
+      "images": [],
+      "options": [
+        "Растровый",
+        "Векторный",
+        "Аудио",
+        "3D",
+        "Видео"
+      ],
+      "optionsHtml": [
+        "Растровый",
+        "Векторный",
+        "Аудио",
+        "3D",
+        "Видео"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_286",
+      "number": 286,
+      "text": "Можно ли вращать видео?",
+      "textHtml": "Можно ли вращать видео?",
+      "images": [],
+      "options": [
+        "Да",
+        "Нет",
+        "Только в Windows XP",
+        "Только в PowerPoint Online",
+        "Только в Mac"
+      ],
+      "optionsHtml": [
+        "Да",
+        "Нет",
+        "Только в Windows XP",
+        "Только в PowerPoint Online",
+        "Только в Mac"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_287",
+      "number": 287,
+      "text": "Bitrate — это:",
+      "textHtml": "Bitrate — это:",
+      "images": [],
+      "options": [
+        "Частота дискретизации",
+        "Количество данных в секунду",
+        "ISO",
+        "Частота кадров",
+        "Глубина цвета"
+      ],
+      "optionsHtml": [
+        "Частота дискретизации",
+        "Количество данных в секунду",
+        "ISO",
+        "Частота кадров",
+        "Глубина цвета"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_288",
+      "number": 288,
+      "text": "Какой параметр определяет качество звука?",
+      "textHtml": "Какой параметр определяет качество звука?",
+      "images": [],
+      "options": [
+        "DPI",
+        "ISO",
+        "RGB",
+        "Bitrate",
+        "FPS"
+      ],
+      "optionsHtml": [
+        "DPI",
+        "ISO",
+        "RGB",
+        "Bitrate",
+        "FPS"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_289",
+      "number": 289,
+      "text": "Можно ли задавать анимацию появления для аудио-иконки?",
+      "textHtml": "Можно ли задавать анимацию появления для аудио-иконки?",
+      "images": [],
+      "options": [
+        "Нет",
+        "Да",
+        "Только в Office 2000",
+        "Только в браузере",
+        "Только на Mac"
+      ],
+      "optionsHtml": [
+        "Нет",
+        "Да",
+        "Только в Office 2000",
+        "Только в браузере",
+        "Только на Mac"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_290",
+      "number": 290,
+      "text": "Что позволяет вкладка «Формат звука»?",
+      "textHtml": "Что позволяет вкладка «Формат звука»?",
+      "images": [],
+      "options": [
+        "Менять дизайн слайда",
+        "Редактировать аудиодорожку",
+        "Печатать",
+        "Устанавливать анимацию",
+        "Менять шрифт"
+      ],
+      "optionsHtml": [
+        "Менять дизайн слайда",
+        "Редактировать аудиодорожку",
+        "Печатать",
+        "Устанавливать анимацию",
+        "Менять шрифт"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_291",
+      "number": 291,
+      "text": "Где отображаются временные метки видео?",
+      "textHtml": "Где отображаются временные метки видео?",
+      "images": [],
+      "options": [
+        "На вкладке Вид",
+        "На панели воспроизведения",
+        "В панели выбора",
+        "В области заметок",
+        "На линейке"
+      ],
+      "optionsHtml": [
+        "На вкладке Вид",
+        "На панели воспроизведения",
+        "В панели выбора",
+        "В области заметок",
+        "На линейке"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_292",
+      "number": 292,
+      "text": "Можно ли экспортировать презентацию как видео?",
+      "textHtml": "Можно ли экспортировать презентацию как видео?",
+      "images": [],
+      "options": [
+        "Только в Office 2019+",
+        "Только на Mac",
+        "Да",
+        "Только в онлайн-версии",
+        "Нет"
+      ],
+      "optionsHtml": [
+        "Только в Office 2019+",
+        "Только на Mac",
+        "Да",
+        "Только в онлайн-версии",
+        "Нет"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_293",
+      "number": 293,
+      "text": "Какой элемент обязателен для мультимедиа?",
+      "textHtml": "Какой элемент обязателен для мультимедиа?",
+      "images": [],
+      "options": [
+        "XML-разметка",
+        "Комбинация нескольких типов информации",
+        "Электронная подпись",
+        "Сложная математика",
+        "Командная строка"
+      ],
+      "optionsHtml": [
+        "XML-разметка",
+        "Комбинация нескольких типов информации",
+        "Электронная подпись",
+        "Сложная математика",
+        "Командная строка"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_294",
+      "number": 294,
+      "text": "Что позволяет команда «Заменить видео»?",
+      "textHtml": "Что позволяет команда «Заменить видео»?",
+      "images": [],
+      "options": [
+        "Сжать файл",
+        "Удалить звук",
+        "Добавить текст",
+        "Заменить файл, сохранив форматирование",
+        "Перевести субтитры"
+      ],
+      "optionsHtml": [
+        "Сжать файл",
+        "Удалить звук",
+        "Добавить текст",
+        "Заменить файл, сохранив форматирование",
+        "Перевести субтитры"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_295",
+      "number": 295,
+      "text": "CorelDRAW — редактор:",
+      "textHtml": "CorelDRAW — редактор:",
+      "images": [],
+      "options": [
+        "Растровый",
+        "Трёхмерный",
+        "Звуковой",
+        "Векторный",
+        "Табличный"
+      ],
+      "optionsHtml": [
+        "Растровый",
+        "Трёхмерный",
+        "Звуковой",
+        "Векторный",
+        "Табличный"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_296",
+      "number": 296,
+      "text": "Что делает параметр «Воспроизведение в фоне»?",
+      "textHtml": "Что делает параметр «Воспроизведение в фоне»?",
+      "images": [],
+      "options": [
+        "Презентация не переключается",
+        "Аудио играет на всех слайдах",
+        "Видео автоматически обрезается",
+        "Видео растягивается",
+        "Видео играет без звука"
+      ],
+      "optionsHtml": [
+        "Презентация не переключается",
+        "Аудио играет на всех слайдах",
+        "Видео автоматически обрезается",
+        "Видео растягивается",
+        "Видео играет без звука"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_297",
+      "number": 297,
+      "text": "Векторная графика:",
+      "textHtml": "Векторная графика:",
+      "images": [],
+      "options": [
+        "Используется только в 3D",
+        "Основана на математических примитивах",
+        "Зависит от разрешения",
+        "Хранится только в PNG",
+        "Теряет качество при масштабировании"
+      ],
+      "optionsHtml": [
+        "Используется только в 3D",
+        "Основана на математических примитивах",
+        "Зависит от разрешения",
+        "Хранится только в PNG",
+        "Теряет качество при масштабировании"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_298",
+      "number": 298,
+      "text": "GIF используется для:",
+      "textHtml": "GIF используется для:",
+      "images": [],
+      "options": [
+        "Растровых фотографий",
+        "Векторной графики",
+        "Сжатия видео",
+        "Анимации",
+        "Архивов"
+      ],
+      "optionsHtml": [
+        "Растровых фотографий",
+        "Векторной графики",
+        "Сжатия видео",
+        "Анимации",
+        "Архивов"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_299",
+      "number": 299,
+      "text": "Что происходит при удалении файла источника связанного видео?",
+      "textHtml": "Что происходит при удалении файла источника связанного видео?",
+      "images": [],
+      "options": [
+        "Видео перестанет воспроизводиться",
+        "Видео все равно будет работать",
+        "Видео зацикливается",
+        "Видео ускорится",
+        "Видео меняет формат"
+      ],
+      "optionsHtml": [
+        "Видео перестанет воспроизводиться",
+        "Видео все равно будет работать",
+        "Видео зацикливается",
+        "Видео ускорится",
+        "Видео меняет формат"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_300",
+      "number": 300,
+      "text": "Видео с частотой 60 fps:",
+      "textHtml": "Видео с частотой 60 fps:",
+      "images": [],
+      "options": [
+        "черно-белое",
+        "занимает меньше места",
+        "выглядит более плавным",
+        "всегда 4K",
+        "без звука"
+      ],
+      "optionsHtml": [
+        "черно-белое",
+        "занимает меньше места",
+        "выглядит более плавным",
+        "всегда 4K",
+        "без звука"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_301",
+      "number": 301,
+      "text": "Что такое мультимодальность? (МЕХВИ)",
+      "textHtml": "Что такое мультимодальность? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "Однотипность данных",
+        "Использование нескольких каналов восприятия",
+        "Использование только текста",
+        "Исключение звука",
+        "Отсутствие графики"
+      ],
+      "optionsHtml": [
+        "Однотипность данных",
+        "Использование нескольких каналов восприятия",
+        "Использование только текста",
+        "Исключение звука",
+        "Отсутствие графики"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_302",
+      "number": 302,
+      "text": "Что является цифровым представлением звука? (МЕХВИ)",
+      "textHtml": "Что является цифровым представлением звука? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "Количество USB-портов",
+        "Частота дискретизации",
+        "Скорость интернета",
+        "Размер кэша процессора",
+        "Нагрузка на видеокарту"
+      ],
+      "optionsHtml": [
+        "Количество USB-портов",
+        "Частота дискретизации",
+        "Скорость интернета",
+        "Размер кэша процессора",
+        "Нагрузка на видеокарту"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_303",
+      "number": 303,
+      "text": "Что является цифровым представлением звука? (МЕХВИ)",
+      "textHtml": "Что является цифровым представлением звука? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "Количество USB-портов",
+        "Частота дискретизации",
+        "Скорость интернета",
+        "Размер кэша процессора",
+        "Нагрузка на видеокарту"
+      ],
+      "optionsHtml": [
+        "Количество USB-портов",
+        "Частота дискретизации",
+        "Скорость интернета",
+        "Размер кэша процессора",
+        "Нагрузка на видеокарту"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_304",
+      "number": 304,
+      "text": "Что относится к задачам мультимедиа-технологий? (МЕХВИ)",
+      "textHtml": "Что относится к задачам мультимедиа-технологий? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "Создание интерактивного контента",
+        "Исключение визуальных элементов",
+        "Уменьшение полосы пропускания",
+        "Снижение разрешения",
+        "Обработка только текстовой информации"
+      ],
+      "optionsHtml": [
+        "Создание интерактивного контента",
+        "Исключение визуальных элементов",
+        "Уменьшение полосы пропускания",
+        "Снижение разрешения",
+        "Обработка только текстовой информации"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_305",
+      "number": 305,
+      "text": "Что является примером интерактивного мультимедиа? (МЕХВИ)",
+      "textHtml": "Что является примером интерактивного мультимедиа? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "Аудиокнига",
+        "Образовательное приложение",
+        "Газета",
+        "Радиопередача",
+        "Линейный фильм"
+      ],
+      "optionsHtml": [
+        "Аудиокнига",
+        "Образовательное приложение",
+        "Газета",
+        "Радиопередача",
+        "Линейный фильм"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_306",
+      "number": 306,
+      "text": "Что относится к средствам вывода мультимедиа? (МЕХВИ)",
+      "textHtml": "Что относится к средствам вывода мультимедиа? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "Микрофон",
+        "Геймпад",
+        "Проектор",
+        "Джойстик",
+        "Сканер"
+      ],
+      "optionsHtml": [
+        "Микрофон",
+        "Геймпад",
+        "Проектор",
+        "Джойстик",
+        "Сканер"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_307",
+      "number": 307,
+      "text": "Что является основой гипермедиа? (МЕХВИ)",
+      "textHtml": "Что является основой гипермедиа? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "USB-порты",
+        "Гиперссылки",
+        "Термодатчики",
+        "RAID-массива",
+        "BIOS"
+      ],
+      "optionsHtml": [
+        "USB-порты",
+        "Гиперссылки",
+        "Термодатчики",
+        "RAID-массива",
+        "BIOS"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_308",
+      "number": 308,
+      "text": "Что относится к мультимедиа-форматам? (МЕХВИ)",
+      "textHtml": "Что относится к мультимедиа-форматам? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "GPT",
+        "AVI",
+        "NTFS",
+        "EXT3",
+        "FAT32"
+      ],
+      "optionsHtml": [
+        "GPT",
+        "AVI",
+        "NTFS",
+        "EXT3",
+        "FAT32"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_309",
+      "number": 309,
+      "text": "Какой параметр важен для качества видео? (МЕХВИ)",
+      "textHtml": "Какой параметр важен для качества видео? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "Температура материнской платы",
+        "Размер кеша процессора",
+        "Тип файловой системы",
+        "Количество слотов PCI",
+        "Частота кадров"
+      ],
+      "optionsHtml": [
+        "Температура материнской платы",
+        "Размер кеша процессора",
+        "Тип файловой системы",
+        "Количество слотов PCI",
+        "Частота кадров"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_310",
+      "number": 310,
+      "text": "Что является мультимедийным элементом? (МЕХВИ)",
+      "textHtml": "Что является мультимедийным элементом? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "Системный регистр",
+        "Чипсет",
+        "Таблица FAT",
+        "Процессор",
+        "Текст"
+      ],
+      "optionsHtml": [
+        "Системный регистр",
+        "Чипсет",
+        "Таблица FAT",
+        "Процессор",
+        "Текст"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_311",
+      "number": 311,
+      "text": "Какой компонент относится к мультимедиа? (МЕХВИ)",
+      "textHtml": "Какой компонент относится к мультимедиа? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "Звук",
+        "Блок питания",
+        "Оперативная память",
+        "Процессор",
+        "Северный мост"
+      ],
+      "optionsHtml": [
+        "Звук",
+        "Блок питания",
+        "Оперативная память",
+        "Процессор",
+        "Северный мост"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_312",
+      "number": 312,
+      "text": "Какое свойство является ключевым для мультимедиа-системы? (МЕХВИ)",
+      "textHtml": "Какое свойство является ключевым для мультимедиа-системы? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "Запуск только через BIOS",
+        "Слабая визуализация",
+        "Линейность",
+        "Интерактивность",
+        "Монотонность"
+      ],
+      "optionsHtml": [
+        "Запуск только через BIOS",
+        "Слабая визуализация",
+        "Линейность",
+        "Интерактивность",
+        "Монотонность"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_313",
+      "number": 313,
+      "text": "Какое устройство используется для ввода аудио? (МЕХВИ)",
+      "textHtml": "Какое устройство используется для ввода аудио? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "Проектор",
+        "Микрофон",
+        "Видеокарта",
+        "Принтер",
+        "Наушники"
+      ],
+      "optionsHtml": [
+        "Проектор",
+        "Микрофон",
+        "Видеокарта",
+        "Принтер",
+        "Наушники"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q_314",
+      "number": 314,
+      "text": "Что относится к нелинейным мультимедиа? (МЕХВИ)",
+      "textHtml": "Что относится к нелинейным мультимедиа? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "Интерактивная презентация",
+        "Телепередача",
+        "Обычный фильм",
+        "CD-аудио",
+        "Радио"
+      ],
+      "optionsHtml": [
+        "Интерактивная презентация",
+        "Телепередача",
+        "Обычный фильм",
+        "CD-аудио",
+        "Радио"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_315",
+      "number": 315,
+      "text": "Что является мультимедийным программным средством? (МЕХВИ)",
+      "textHtml": "Что является мультимедийным программным средством? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "BIOS Setup",
+        "Командная строка",
+        "VLC Media Player",
+        "Терминал Linux",
+        "Ping"
+      ],
+      "optionsHtml": [
+        "BIOS Setup",
+        "Командная строка",
+        "VLC Media Player",
+        "Терминал Linux",
+        "Ping"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q_316",
+      "number": 316,
+      "text": "Что относится к мультимедиа-периферии? (МЕХВИ)",
+      "textHtml": "Что относится к мультимедиа-периферии? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "Принтер",
+        "Планировщик задач",
+        "BIOS",
+        "Кулер",
+        "Микрофон"
+      ],
+      "optionsHtml": [
+        "Принтер",
+        "Планировщик задач",
+        "BIOS",
+        "Кулер",
+        "Микрофон"
+      ],
+      "correctIndex": 4
+    },
+    {
+      "id": "q_317",
+      "number": 317,
+      "text": "Что означает интерактивность в мультимедиа-системах? (МЕХВИ)",
+      "textHtml": "Что означает интерактивность в мультимедиа-системах? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "Взаимодействие пользователя с системой",
+        "Невозможность управления",
+        "Печать изображений",
+        "Использование только звука",
+        "Строгое последовательное воспроизведение"
+      ],
+      "optionsHtml": [
+        "Взаимодействие пользователя с системой",
+        "Невозможность управления",
+        "Печать изображений",
+        "Использование только звука",
+        "Строгое последовательное воспроизведение"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_318",
+      "number": 318,
+      "text": "Какая характеристика важна для качества аудио? (МЕХВИ)",
+      "textHtml": "Какая характеристика важна для качества аудио? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "Частота дискретизации",
+        "Температура процессора",
+        "Количество USB-портов",
+        "Тип материнской платы",
+        "Объём ОЗУ"
+      ],
+      "optionsHtml": [
+        "Частота дискретизации",
+        "Температура процессора",
+        "Количество USB-портов",
+        "Тип материнской платы",
+        "Объём ОЗУ"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q_319",
+      "number": 319,
+      "text": "Какое свойство характерно для линейных мультимедиа? (МЕХВИ)",
+      "textHtml": "Какое свойство характерно для линейных мультимедиа? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "Можно выбирать порядок элементов",
+        "Пользователь редактирует контент",
+        "Полное отсутствие аудио",
+        "Воспроизведение происходит строго по сценарию",
+        "Пользователь управляет ходом просмотра"
+      ],
+      "optionsHtml": [
+        "Можно выбирать порядок элементов",
+        "Пользователь редактирует контент",
+        "Полное отсутствие аудио",
+        "Воспроизведение происходит строго по сценарию",
+        "Пользователь управляет ходом просмотра"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "q_320",
+      "number": 320,
+      "text": "Что является назначением мультимедиа-систем? (МЕХВИ)",
+      "textHtml": "Что является назначением мультимедиа-систем? (МЕХВИ)",
+      "images": [],
+      "options": [
+        "Улучшение восприятия информации",
+        "Уменьшение объёма файлов",
+        "Снижение качества обучения",
+        "Исключение графики",
+        "Усложнение интерфейса"
+      ],
+      "optionsHtml": [
+        "Улучшение восприятия информации",
+        "Уменьшение объёма файлов",
+        "Снижение качества обучения",
+        "Исключение графики",
+        "Усложнение интерфейса"
+      ],
+      "correctIndex": 0
+    }
+  ],
+  "createdAt": "2026-12-12T10:43:20.643Z",
+  "updatedAt": "2026-12-12T10:43:20.643Z"
+}
