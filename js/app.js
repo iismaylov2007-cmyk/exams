@@ -1882,6 +1882,32 @@
     }
   }
 
+  function countBoldOptionsInDraft(draft) {
+    if (draft.type !== "closed") return 0;
+    let count = 0;
+    for (const q of draft.questions) {
+      for (const html of q.optionsHtml || []) {
+        if (/<(?:b|strong)\b/i.test(html || "")) count++;
+      }
+    }
+    return count;
+  }
+
+  function stripBoldFromAllOptionsInDraft(draft) {
+    let fixed = 0;
+    for (const q of draft.questions) {
+      if (!Array.isArray(q.optionsHtml)) continue;
+      q.optionsHtml = q.optionsHtml.map((html) => {
+        if (/<(?:b|strong)\b/i.test(html || "")) {
+          fixed++;
+          return html.replace(/<\/?(?:b|strong)\b[^>]*>/gi, "");
+        }
+        return html;
+      });
+    }
+    return fixed;
+  }
+
   function countEmptyOptionsInDraft(draft) {
     if (draft.type !== "closed") return 0;
     let count = 0;
@@ -1943,6 +1969,7 @@
     const unresolvedQuestions =
       d.type === "closed" ? d.questions.filter((q) => q.correctIndex < 0) : [];
     const emptyOptsCount = countEmptyOptionsInDraft(d);
+    const boldOptsCount = countBoldOptionsInDraft(d);
 
     const indexedQuestions = d.questions
       .map((q, realIdx) => ({ q, realIdx }))
@@ -2155,6 +2182,13 @@
 
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             ${
+              d.type === "closed" && boldOptsCount > 0
+                ? `<button type="button" class="btn btn-secondary btn-sm" id="stripBoldOptsBtn" title="Снять жирный шрифт со всех вариантов ответа во всех вопросах сразу">
+                    ✨ Снять жирность с ответов (${boldOptsCount})
+                  </button>`
+                : ""
+            }
+            ${
               d.type === "closed" && emptyOptsCount > 0
                 ? `<button type="button" class="btn btn-secondary btn-sm" id="cleanEmptyOptsBtn" title="Удалить пустые лишние варианты ответов во всех вопросах">
                     🧹 Убрать пустые варианты (${emptyOptsCount})
@@ -2219,6 +2253,12 @@
     document.getElementById("cleanEmptyOptsBtn")?.addEventListener("click", () => {
       const removed = cleanAllEmptyOptionsInDraft(d);
       showToast(`Удалено пустых вариантов ответа: ${removed}`, "success");
+      renderCreatorEditorTab(container);
+    });
+
+    document.getElementById("stripBoldOptsBtn")?.addEventListener("click", () => {
+      const fixed = stripBoldFromAllOptionsInDraft(d);
+      showToast(`Жирное выделение снято с ${fixed} вариантов ответа!`, "success");
       renderCreatorEditorTab(container);
     });
 

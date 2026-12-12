@@ -1338,3 +1338,10 @@ body {
   flex-direction: column;
   gap: 5px;
 }
+
+
+/* Не выдаём правильный ответ жирным шрифтом внутри кнопок вариантов закрытого теста */
+.option-btn .rich-content-display b,
+.option-btn .rich-content-display strong {
+  font-weight: inherit;
+}

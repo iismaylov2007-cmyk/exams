@@ -1122,7 +1122,11 @@
           textHtml: currentQ.htmlParts.join("<br>").trim(),
           images: currentQ.images,
           options: validOptions.map((o) => o.text.trim()),
-          optionsHtml: validOptions.map((o) => o.html.trim()),
+          // Убираем жирное выделение из HTML вариантов ответа после определения правильного ответа,
+          // чтобы правильный вариант не выдавал себя жирным шрифтом во время решения теста!
+          optionsHtml: validOptions.map((o) =>
+            o.html.trim().replace(/<\/?(?:b|strong)\b[^>]*>/gi, "")
+          ),
           correctIndex
         });
       }
