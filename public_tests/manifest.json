@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T17:03:51.435Z",
+  "updatedAt": "2026-12-12T00:26:34.917Z",
   "tests": [
     {
       "id": "test_1797003570292_ikg22",
@@ -14,6 +14,20 @@
       "ticketCount": 0,
       "createdAt": "2026-12-11T16:58:28.476Z",
       "updatedAt": "2026-12-11T16:58:28.476Z"
+    },
+    {
+      "id": "test_1797035077979_kcs4b",
+      "subject": "Дифференциальные Уравнения",
+      "title": "Дифференциальные Уравнения",
+      "type": "open",
+      "closedVariant": null,
+      "openVariant": "questions",
+      "pointsPerQuestion": 10,
+      "questionsPerTicket": 5,
+      "questionCount": 35,
+      "ticketCount": 0,
+      "createdAt": "2026-12-12T00:26:27.279Z",
+      "updatedAt": "2026-12-12T00:26:27.279Z"
     },
     {
       "id": "test_1796934736383_io02a",
