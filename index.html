@@ -2,7 +2,7 @@
 <html lang="ru" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#3b63f6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -19,7 +19,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
 </head>
 <body>
-  <!-- Верхняя навигационная панель (минималистичная, «Создатель» виден ТОЛЬКО Исмаилу / Админу) -->
+  <!-- Верхняя навигационная панель (на телефоне: компактная шапка сверху + нижнее меню вкладок как в приложении) -->
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand" id="brandHomeBtn" role="button" tabindex="0" title="На главную">
@@ -30,30 +30,35 @@
         </div>
       </div>
 
+      <nav class="mode-switcher" role="tablist" aria-label="Разделы сайта">
+        <button type="button" class="mode-btn active" id="btnViewerMode">
+          <span class="mode-btn-icon">📖</span>
+          <span class="mode-btn-label">Тесты</span>
+        </button>
+        <button type="button" class="mode-btn" id="btnJournalMode">
+          <span class="mode-btn-icon">📊</span>
+          <span class="mode-btn-label">Баллы</span>
+        </button>
+        <button type="button" class="mode-btn" id="btnKahootMode">
+          <span class="mode-btn-icon">⚡</span>
+          <span class="mode-btn-label">БЛИЦ</span>
+        </button>
+        <button type="button" class="mode-btn" id="btnStatsMode">
+          <span class="mode-btn-icon">🏆</span>
+          <span class="mode-btn-label">Статистика</span>
+        </button>
+        <!-- Скрыто у всех одногруппников (2–13), показывается ТОЛЬКО у Исмаила (№1) или после входа админа -->
+        <button type="button" class="mode-btn hidden" id="btnCreatorMode">
+          <span class="mode-btn-icon">🛠️</span>
+          <span class="mode-btn-label">Создатель</span>
+          <span class="notif-dot hidden" id="creatorReportsDot">0</span>
+        </button>
+      </nav>
+
       <div class="topbar-actions">
         <span class="badge badge-warning hidden" id="offlineBadge" title="Работает офлайн из кэша устройства">
-          📴 Офлайн
+          📴
         </span>
-
-        <div class="mode-switcher" role="tablist" aria-label="Разделы сайта">
-          <button type="button" class="mode-btn active" id="btnViewerMode">
-            <span>📖</span> Тесты
-          </button>
-          <button type="button" class="mode-btn" id="btnJournalMode">
-            <span>📊</span> Баллы
-          </button>
-          <button type="button" class="mode-btn" id="btnKahootMode">
-            <span>⚡</span> БЛИЦ
-          </button>
-          <button type="button" class="mode-btn" id="btnStatsMode">
-            <span>🏆</span> Статистика
-          </button>
-          <!-- Скрыто у всех одногруппников (2–13), показывается ТОЛЬКО у Исмаила (№1) или после входа админа -->
-          <button type="button" class="mode-btn hidden" id="btnCreatorMode">
-            <span>🛠️</span> Создатель
-            <span class="notif-dot hidden" id="creatorReportsDot">0</span>
-          </button>
-        </div>
 
         <button
           type="button"

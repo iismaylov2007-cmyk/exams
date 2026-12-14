@@ -479,15 +479,15 @@
           <h1 class="page-title">Список предметов и экзаменов</h1>
           <p class="page-desc">Выберите предмет для чтения, тренировки, экзамена на время или режима БЛИЦ.</p>
         </div>
-        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <button type="button" class="btn btn-secondary btn-sm" id="btnCacheAllOffline" title="Сохранить все предметы в память телефона для работы в метро и аудитории без интернета">
-            📥 Сохранить всё офлайн
+        <div class="page-header-controls">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnCacheAllOffline" style="white-space:nowrap;" title="Сохранить все предметы в память телефона для работы в метро и аудитории без интернета">
+            📥 Офлайн-кэш
           </button>
           <input
             type="search"
             id="viewerSubjectSearch"
             class="input-control"
-            style="min-width: 240px;"
+            style="flex: 1; min-width: 170px;"
             placeholder="🔍 Поиск предмета..."
             value="${escapeHtml(state.viewerSearchQuery)}"
           />
@@ -1073,11 +1073,12 @@
           <h1 class="page-title">📖 ${escapeHtml(t.subject)} — Чтение с ответами</h1>
           <p class="page-desc">Найдено вопросов: <strong>${filtered.length}</strong> из ${t.questions.length}</p>
         </div>
-        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <div class="page-header-controls">
           <button
             type="button"
             class="btn ${state.markerEnabled ? "btn-primary" : "btn-secondary"} btn-sm"
             id="btnToggleMarkerClosedRead"
+            style="white-space:nowrap;"
             title="Выделяйте мышкой или пальцем важные слова в тексте, чтобы пометить их жёлтым маркером"
           >
             🖍️ Маркер: ${state.markerEnabled ? "ВКЛ" : "ВЫКЛ"}
@@ -1086,7 +1087,7 @@
             type="search"
             id="closedReadSearchInput"
             class="input-control"
-            style="min-width: 250px;"
+            style="flex: 1; min-width: 160px;"
             placeholder="🔍 Поиск по тексту..."
             value="${escapeHtml(state.readSearch)}"
           />
@@ -2311,7 +2312,7 @@
           <h1 class="page-title">📚 ${escapeHtml(t.subject)} — Все вопросы и ответы</h1>
           <p class="page-desc">Показано вопросов: <strong>${filtered.length}</strong> из ${t.questions.length}</p>
         </div>
-        <div style="display:flex; flex-direction:column; gap:8px; min-width:270px;">
+        <div class="page-header-controls" style="flex-direction:column; align-items:stretch;">
           <div style="display:flex; gap:8px;">
             <button
               type="button"
@@ -2325,6 +2326,7 @@
               type="search"
               id="openReadSearchInput"
               class="input-control"
+              style="flex:1; min-width:0;"
               placeholder="🔍 Поиск..."
               value="${escapeHtml(state.readSearch)}"
             />
@@ -4896,7 +4898,7 @@
         </div>
 
         <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:12px; padding:12px; overflow-x:auto;">
-          <svg viewBox="0 0 ${w} ${h}" style="width:100%; min-width:340px; max-height:200px;">
+          <svg viewBox="0 0 ${w} ${h}" style="width:100%; max-height:200px; display:block;">
             <line x1="${padX}" y1="${padY}" x2="${w - padX}" y2="${padY}" stroke="var(--border)" stroke-dasharray="4" />
             <text x="4" y="${padY + 4}" font-size="11" fill="var(--text-muted)">100%</text>
             <line x1="${padX}" y1="${h / 2}" x2="${w - padX}" y2="${h / 2}" stroke="var(--border)" stroke-dasharray="4" />
@@ -5046,14 +5048,14 @@
                       </div>
                     </div>
 
-                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; width:100%; max-width:380px;">
                       <input
                         type="text"
                         class="input-control js-admin-rename-input"
                         data-sid="${escapeHtml(st.id)}"
                         value="${escapeHtml(st.name)}"
                         maxlength="48"
-                        style="width: 210px; padding: 7px 11px;"
+                        style="flex: 1; min-width: 130px; padding: 7px 11px;"
                       />
                       <button type="button" class="btn btn-primary btn-sm js-admin-rename-btn" data-sid="${escapeHtml(st.id)}">
                         ✏️ Сохранить имя

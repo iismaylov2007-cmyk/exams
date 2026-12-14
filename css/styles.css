@@ -61,6 +61,13 @@
   padding: 0;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg);
@@ -351,7 +358,7 @@ body {
 /* ==================== ФОРМЫ ==================== */
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 16px;
 }
 
@@ -472,7 +479,7 @@ body {
 
 .plaque-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 22px;
   align-items: start;
 }
@@ -557,7 +564,7 @@ body {
 /* ==================== МЕНЮ ВЫБОРА РЕЖИМА ВНУТРИ ТЕСТА ==================== */
 .mode-options-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 16px;
   margin-top: 16px;
 }
@@ -1703,7 +1710,7 @@ mark.user-hl {
 
 .kahoot-options-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 12px;
 }
 
@@ -2252,4 +2259,391 @@ mark.user-hl {
 
 .j-del-subj-btn:hover {
   background: var(--danger-bg);
+}
+
+
+/* ==================== ПОЛНАЯ МОБИЛЬНАЯ АДАПТАЦИЯ (ФОРМАТ НАТИВНОГО ПРИЛОЖЕНИЯ) ==================== */
+.page-header-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.test-item-card > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+
+.test-item-card > .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Планшеты и телефоны (<= 900px): однострочная шапка + нижнее меню вкладок под большой палец */
+@media (max-width: 900px) {
+  .topbar-inner {
+    min-height: 56px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 9px;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 1.04rem;
+    line-height: 1.15;
+  }
+
+  .brand-subtitle {
+    display: none;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .student-pill {
+    max-width: 132px;
+    padding: 5px 10px;
+    font-size: 0.79rem;
+    gap: 4px;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    font-size: 0.96rem;
+    flex-shrink: 0;
+  }
+
+  /* Выносим главные вкладки сайта в фиксированную нижнюю панель приложения */
+  .topbar .mode-switcher {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    display: flex;
+    width: 100%;
+    background: var(--bg-card);
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 4px 4px calc(5px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08);
+    gap: 2px;
+  }
+
+  [data-theme="dark"] .topbar .mode-switcher {
+    box-shadow: 0 -4px 22px rgba(0, 0, 0, 0.45);
+  }
+
+  .topbar .mode-switcher .mode-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    padding: 5px 2px;
+    border-radius: 10px;
+    position: relative;
+  }
+
+  .topbar .mode-switcher .mode-btn-icon {
+    font-size: 1.18rem;
+    line-height: 1.1;
+  }
+
+  .topbar .mode-switcher .mode-btn-label {
+    font-size: 0.67rem;
+    font-weight: 700;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .topbar .mode-switcher .mode-btn.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    box-shadow: none;
+  }
+
+  .topbar .mode-switcher .notif-dot {
+    position: absolute;
+    top: 2px;
+    right: calc(50% - 22px);
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-size: 0.63rem;
+  }
+
+  .main-content {
+    padding-top: 16px;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .toast-container {
+    left: 12px;
+    right: 12px;
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    max-width: none;
+  }
+}
+
+/* Узкие смартфоны (<= 640px) */
+@media (max-width: 640px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .page-title {
+    font-size: 1.28rem;
+    line-height: 1.25;
+  }
+
+  .page-desc {
+    font-size: 0.87rem;
+  }
+
+  .page-header-controls {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .page-header-controls .input-control {
+    min-width: 0 !important;
+    flex: 1;
+  }
+
+  /* Чипсы предметов, вкладки создателя и мини-странички прокручиваются пальцем в 1 аккуратную строку */
+  .subject-chips,
+  .tabs-nav,
+  .minipages-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 7px;
+    margin-bottom: 14px;
+    padding-bottom: 4px;
+  }
+
+  .subject-chips::-webkit-scrollbar,
+  .tabs-nav::-webkit-scrollbar,
+  .minipages-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .subject-chips .chip,
+  .tabs-nav .tab-btn,
+  .minipages-bar .minipage-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 7px 13px;
+    font-size: 0.83rem;
+  }
+
+  /* Переключатели подвкладок внутри страниц (например, в Статистике) */
+  #appRoot .mode-switcher {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  #appRoot .mode-switcher::-webkit-scrollbar {
+    display: none;
+  }
+
+  #appRoot .mode-switcher .mode-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    white-space: nowrap;
+    padding: 7px 10px;
+    font-size: 0.8rem;
+  }
+
+  .plaque-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .card,
+  .plaque-section,
+  .j-subject-card {
+    padding: 15px 14px;
+    border-radius: 14px;
+  }
+
+  .plaque-title {
+    font-size: 1.06rem;
+  }
+
+  .test-item-card {
+    padding: 12px 13px;
+    gap: 10px;
+  }
+
+  .test-item-subject {
+    font-size: 0.96rem;
+    word-break: break-word;
+  }
+
+  .test-item-card > .btn {
+    padding: 6px 10px;
+    font-size: 0.79rem;
+  }
+
+  .mode-options-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .action-tile {
+    padding: 14px 15px;
+    gap: 5px;
+  }
+
+  .action-tile-icon {
+    font-size: 1.45rem;
+  }
+
+  .action-tile-title {
+    font-size: 0.97rem;
+  }
+
+  .action-tile-desc {
+    font-size: 0.82rem;
+    line-height: 1.42;
+  }
+
+  /* Прохождение закрытого теста на телефоне */
+  .quiz-statusbar {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .question-pills-grid {
+    grid-template-columns: repeat(auto-fill, minmax(35px, 1fr));
+    gap: 5px;
+  }
+
+  .q-pill {
+    height: 33px;
+    font-size: 0.79rem;
+  }
+
+  .question-text-box {
+    font-size: 1rem;
+    margin-bottom: 14px;
+  }
+
+  .option-btn {
+    padding: 11px 12px;
+    font-size: 0.92rem;
+    gap: 10px;
+  }
+
+  .quiz-nav-footer {
+    gap: 8px;
+  }
+
+  .quiz-nav-footer > .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 10px 10px;
+    font-size: 0.86rem;
+  }
+
+  /* БЛИЦ на телефоне */
+  .kahoot-pin-hero {
+    font-size: 2.4rem !important;
+  }
+
+  .kahoot-options-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .kahoot-answer-card {
+    padding: 14px 14px;
+    font-size: 0.95rem;
+  }
+
+  /* Журнал баллов на телефоне */
+  .j-subj-title {
+    font-size: 1.1rem;
+  }
+
+  .j-admin-student-card {
+    padding: 13px 14px;
+  }
+
+  .j-step-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .j-picker-cell {
+    height: 48px;
+    font-size: 1.08rem;
+  }
+
+  /* Модалки выезжают снизу как удобный мобильный Bottom Sheet */
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal-card,
+  .j-grade-sheet {
+    max-width: 100% !important;
+    border-radius: 20px 20px 0 0;
+    border-bottom: none;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+}
+
+/* Сверхкомпактные экраны (<= 360px) */
+@media (max-width: 360px) {
+  .student-pill {
+    max-width: 104px;
+    padding: 4px 8px;
+    font-size: 0.75rem;
+  }
+  .topbar .mode-switcher .mode-btn-label {
+    font-size: 0.62rem;
+  }
 }
