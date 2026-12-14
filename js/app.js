@@ -41,6 +41,8 @@
     quizQuestions: [],
     quizCurrentIdx: 0,
     quizMiniPage: 0,
+    quizModeLabel: "Тренировка",
+    quizAttemptRecorded: false,
 
     // Открытый тест — чтение и экзамен с ИИ
     openReadTicketIdx: 0,
@@ -48,7 +50,14 @@
     openExamTitle: "",
     openExamQuestions: [],
     openGradingInProgress: false,
-    openGradingReport: null
+    openGradingReport: null,
+
+    // Статистика и рейтинг студентов
+    statsViewMode: "attempts", // 'attempts' | 'leaderboard'
+    statsSubjectFilter: "ALL",
+    statsTypeFilter: "ALL", // 'ALL' | 'closed' | 'open'
+    statsSortBy: "date_desc", // 'date_desc' | 'date_asc' | 'score_desc' | 'score_asc' | 'percent_desc' | 'name_asc'
+    statsStudentSearch: ""
   };
 
   function createEmptyDraft() {
@@ -140,7 +149,35 @@
 
   function updateModeHeaderUI() {
     document.getElementById("btnViewerMode")?.classList.toggle("active", state.mode === "viewer");
+    document.getElementById("btnStatsMode")?.classList.toggle("active", state.mode === "stats");
     document.getElementById("btnCreatorMode")?.classList.toggle("active", state.mode === "creator");
+    updateStudentHeaderPill();
+  }
+
+  function updateStudentHeaderPill() {
+    const pill = document.getElementById("studentHeaderPill");
+    const nameEl = document.getElementById("studentHeaderName");
+    if (!pill || !nameEl || !window.ExamStats) return;
+    const prof = window.ExamStats.getMyProfile();
+    if (prof.isRegistered) {
+      nameEl.textContent = prof.name;
+      pill.classList.remove("hidden");
+    } else {
+      pill.classList.add("hidden");
+    }
+  }
+
+  function formatDateTimeRu(isoStr) {
+    if (!isoStr) return "—";
+    const d = new Date(isoStr);
+    if (isNaN(d.getTime())) return "—";
+    return d.toLocaleString("ru-RU", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
   }
 
   function openPasswordModal() {
@@ -166,6 +203,8 @@
 
     if (state.mode === "creator") {
       renderCreatorMode(root);
+    } else if (state.mode === "stats") {
+      renderStatsMode(root);
     } else {
       renderViewerMode(root);
     }
@@ -514,11 +553,11 @@
     });
 
     document.getElementById("btnClosedWorkSequential")?.addEventListener("click", () => {
-      startClosedQuiz(t.questions, false);
+      startClosedQuiz(t.questions, false, `Всё подряд (${totalQ} вопр.)`);
     });
 
     document.getElementById("btnClosedWorkShuffled")?.addEventListener("click", () => {
-      startClosedQuiz(t.questions, true);
+      startClosedQuiz(t.questions, true, `Вперемешку (${totalQ} вопр.)`);
     });
 
     document.getElementById("btnClosedToggleCustom")?.addEventListener("click", () => {
@@ -538,7 +577,7 @@
         Math.min(totalQ, parseInt(document.getElementById("customRandomCountInput")?.value || "25", 10) || 1)
       );
       const picked = shuffleArray(t.questions).slice(0, count);
-      startClosedQuiz(picked, false);
+      startClosedQuiz(picked, false, `Случайные ${count} вопр.`);
     });
 
     document.getElementById("startCustomRangeBtn")?.addEventListener("click", () => {
@@ -547,7 +586,7 @@
       from = Math.max(1, Math.min(totalQ, from));
       to = Math.max(from, Math.min(totalQ, to));
       const slice = t.questions.slice(from - 1, to);
-      startClosedQuiz(slice, false);
+      startClosedQuiz(slice, false, `Диапазон №${from}–${to}`);
     });
   }
 
@@ -673,7 +712,7 @@
     return `<div class="minipages-bar">${buttons.join("")}</div>`;
   }
 
-  function startClosedQuiz(sourceQuestions, shuffleQuestionsOrder) {
+  function startClosedQuiz(sourceQuestions, shuffleQuestionsOrder, modeLabel = "Тренировка") {
     const ordered = shuffleQuestionsOrder ? shuffleArray(sourceQuestions) : [...sourceQuestions];
 
     state.quizQuestions = ordered.map((q, idx) => {
@@ -694,9 +733,41 @@
       };
     });
 
+    state.quizModeLabel = modeLabel;
+    state.quizAttemptRecorded = false;
     state.quizCurrentIdx = 0;
     state.quizMiniPage = 0;
     state.viewerSubscreen = "closed_quiz";
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function finishClosedQuizAndSaveStats() {
+    const t = state.activeTest;
+    const list = state.quizQuestions;
+    const ptsPerQ = Number(t?.pointsPerQuestion) || 1;
+    const answeredCount = list.filter((q) => q.selectedIdx !== null).length;
+    const correctCount = list.filter(
+      (q) => q.selectedIdx !== null && q.options[q.selectedIdx]?.isCorrect
+    ).length;
+
+    if (answeredCount > 0 && !state.quizAttemptRecorded && window.ExamStats && t) {
+      state.quizAttemptRecorded = true;
+      window.ExamStats.recordAttempt({
+        testId: t.id,
+        subject: t.subject,
+        testType: "closed",
+        modeLabel: state.quizModeLabel,
+        score: correctCount * ptsPerQ,
+        maxScore: list.length * ptsPerQ,
+        correctCount,
+        totalQuestions: list.length
+      })
+        .then(() => updateStudentHeaderPill())
+        .catch(() => {});
+    }
+
+    state.viewerSubscreen = "closed_result";
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -862,15 +933,11 @@
     });
 
     document.getElementById("quizFinishEarlyBtn")?.addEventListener("click", () => {
-      state.viewerSubscreen = "closed_result";
-      render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      finishClosedQuizAndSaveStats();
     });
 
     document.getElementById("quizFinishFinalBtn")?.addEventListener("click", () => {
-      state.viewerSubscreen = "closed_result";
-      render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      finishClosedQuizAndSaveStats();
     });
 
     root.querySelectorAll(".js-quiz-minipage").forEach((btn) => {
@@ -951,6 +1018,9 @@
           <button type="button" class="btn btn-primary" id="resRetrySameBtn">
             🔄 Пройти заново
           </button>
+          <button type="button" class="btn btn-secondary" id="resOpenStatsBtn">
+            🏆 Статистика группы
+          </button>
           ${
             wrongList.length > 0
               ? `<button type="button" class="btn btn-danger" id="resRetryMistakesBtn">
@@ -995,6 +1065,12 @@
       render();
     });
 
+    document.getElementById("resOpenStatsBtn")?.addEventListener("click", () => {
+      state.statsSubjectFilter = t.subject;
+      state.mode = "stats";
+      render();
+    });
+
     document.getElementById("resRetrySameBtn")?.addEventListener("click", () => {
       const resetSource = list.map((q) => {
         const correctIndex = q.options.findIndex((o) => o.isCorrect);
@@ -1008,7 +1084,7 @@
           correctIndex
         };
       });
-      startClosedQuiz(resetSource, true);
+      startClosedQuiz(resetSource, true, `Повторно (${list.length} вопр.)`);
     });
 
     document.getElementById("resRetryMistakesBtn")?.addEventListener("click", () => {
@@ -1024,7 +1100,7 @@
           correctIndex
         };
       });
-      startClosedQuiz(mistakesSource, false);
+      startClosedQuiz(mistakesSource, false, `Работа над ошибками (${wrongList.length} вопр.)`);
     });
   }
 
@@ -1652,6 +1728,21 @@
         state.openGradingReport = report;
         state.openGradingInProgress = false;
         state.viewerSubscreen = "open_result";
+
+        if (window.ExamStats && t) {
+          window.ExamStats.recordAttempt({
+            testId: t.id,
+            subject: t.subject,
+            testType: "open",
+            modeLabel: state.openExamTitle,
+            score: report.totalScore,
+            maxScore: report.maxTotalScore,
+            totalQuestions: report.results.length
+          })
+            .then(() => updateStudentHeaderPill())
+            .catch(() => {});
+        }
+
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (err) {
@@ -1848,8 +1939,11 @@
         <button type="button" class="tab-btn ${state.creatorTab === "list" ? "active" : ""}" data-tab="list">
           📚 Созданные тесты (${state.summaries.length})
         </button>
+        <button type="button" class="tab-btn ${state.creatorTab === "students" ? "active" : ""}" data-tab="students">
+          👥 Студенты и имена
+        </button>
         <button type="button" class="tab-btn ${state.creatorTab === "publish" ? "active" : ""}" data-tab="publish">
-          🌐 Публикация для одногруппников и настройки ИИ
+          🌐 Публикация и настройки ИИ
         </button>
       </div>
 
@@ -1877,6 +1971,8 @@
       renderCreatorEditorTab(container);
     } else if (state.creatorTab === "list") {
       renderCreatorListTab(container);
+    } else if (state.creatorTab === "students") {
+      renderCreatorStudentsTab(container);
     } else if (state.creatorTab === "publish") {
       renderCreatorPublishTab(container);
     }
@@ -3231,7 +3327,612 @@
     });
   }
 
+  // ==================== ЭКРАН СТАТИСТИКИ И АДМИНКА СТУДЕНТОВ ====================
+
+  function renderStatsMode(root) {
+    const stats = window.ExamStats ? window.ExamStats.getCachedStats() : { configured: false, students: {}, attempts: [] };
+    const myId = window.ExamStats ? window.ExamStats.getMyProfile().studentId : "";
+
+    const allSubjectsSet = new Set([
+      ...state.summaries.map((s) => s.subject),
+      ...(stats.attempts || []).map((a) => a.subject)
+    ]);
+    const allSubjects = Array.from(allSubjectsSet).filter(Boolean).sort((a, b) => a.localeCompare(b, "ru"));
+
+    if (state.statsSubjectFilter !== "ALL" && !allSubjects.includes(state.statsSubjectFilter)) {
+      state.statsSubjectFilter = "ALL";
+    }
+
+    const qName = state.statsStudentSearch.trim().toLowerCase();
+
+    const filteredAttempts = (stats.attempts || []).filter((att) => {
+      if (state.statsSubjectFilter !== "ALL" && att.subject !== state.statsSubjectFilter) {
+        return false;
+      }
+      if (state.statsTypeFilter !== "ALL" && att.testType !== state.statsTypeFilter) {
+        return false;
+      }
+      if (qName && !(att.studentName || "").toLowerCase().includes(qName)) {
+        return false;
+      }
+      return true;
+    });
+
+    // Сортируем список попыток
+    const sortedAttempts = [...filteredAttempts].sort((a, b) => {
+      switch (state.statsSortBy) {
+        case "date_asc":
+          return (a.completedAt || "").localeCompare(b.completedAt || "");
+        case "score_desc":
+          return (b.score || 0) - (a.score || 0) || (b.percent || 0) - (a.percent || 0);
+        case "score_asc":
+          return (a.score || 0) - (b.score || 0) || (a.percent || 0) - (b.percent || 0);
+        case "percent_desc":
+          return (b.percent || 0) - (a.percent || 0) || (b.score || 0) - (a.score || 0);
+        case "name_asc":
+          return (a.studentName || "").localeCompare(b.studentName || "", "ru");
+        case "date_desc":
+        default:
+          return (b.completedAt || "").localeCompare(a.completedAt || "");
+      }
+    });
+
+    // Формируем сводный рейтинг студентов по выбранным фильтрам
+    const studentAggMap = new Map();
+    for (const att of filteredAttempts) {
+      const sid = att.studentId;
+      const cur = studentAggMap.get(sid) || {
+        studentId: sid,
+        studentName: att.studentName || "Студент",
+        attemptsCount: 0,
+        bestScore: 0,
+        bestMaxScore: 0,
+        bestPercent: -1,
+        sumPercent: 0,
+        lastCompletedAt: "",
+        bestSubject: ""
+      };
+      cur.attemptsCount++;
+      cur.sumPercent += Number(att.percent) || 0;
+      if ((att.completedAt || "") > cur.lastCompletedAt) {
+        cur.lastCompletedAt = att.completedAt;
+      }
+      if (
+        (Number(att.percent) || 0) > cur.bestPercent ||
+        ((Number(att.percent) || 0) === cur.bestPercent && (Number(att.score) || 0) > cur.bestScore)
+      ) {
+        cur.bestPercent = Number(att.percent) || 0;
+        cur.bestScore = Number(att.score) || 0;
+        cur.bestMaxScore = Number(att.maxScore) || 0;
+        cur.bestSubject = att.subject;
+      }
+      studentAggMap.set(sid, cur);
+    }
+
+    const leaderboard = Array.from(studentAggMap.values()).sort((a, b) => {
+      if (state.statsSortBy === "score_desc") {
+        return b.bestScore - a.bestScore || b.bestPercent - a.bestPercent;
+      }
+      if (state.statsSortBy === "score_asc") {
+        return a.bestScore - b.bestScore || a.bestPercent - b.bestPercent;
+      }
+      if (state.statsSortBy === "date_desc") {
+        return (b.lastCompletedAt || "").localeCompare(a.lastCompletedAt || "");
+      }
+      if (state.statsSortBy === "name_asc") {
+        return a.studentName.localeCompare(b.studentName, "ru");
+      }
+      // По умолчанию в рейтинге — по лучшему проценту и баллу
+      return b.bestPercent - a.bestPercent || b.bestScore - a.bestScore || b.attemptsCount - a.attemptsCount;
+    });
+
+    const uniqueParticipantsCount = new Set(
+      [...Object.keys(stats.students || {}), ...(stats.attempts || []).map((a) => a.studentId)].filter(Boolean)
+    ).size;
+
+    const avgPercent =
+      filteredAttempts.length > 0
+        ? Math.round(
+            filteredAttempts.reduce((acc, a) => acc + (Number(a.percent) || 0), 0) /
+              filteredAttempts.length
+          )
+        : 0;
+
+    root.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">🏆 Статистика и рейтинг группы</h1>
+          <p class="page-desc">История прохождения закрытых тестов и открытых билетов с датой, временем и баллами.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btnRefreshStats">
+          🔄 Обновить статистику
+        </button>
+      </div>
+
+      <div class="stats-kpi-grid">
+        <div class="stats-kpi-card">
+          <div class="stats-kpi-value">${filteredAttempts.length}</div>
+          <div class="stats-kpi-label">Пройдено попыток (по фильтру)</div>
+        </div>
+        <div class="stats-kpi-card">
+          <div class="stats-kpi-value">${uniqueParticipantsCount}</div>
+          <div class="stats-kpi-label">Всего студентов в базе</div>
+        </div>
+        <div class="stats-kpi-card">
+          <div class="stats-kpi-value">${avgPercent}%</div>
+          <div class="stats-kpi-label">Средняя точность ответов</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div class="mode-switcher">
+            <button type="button" class="mode-btn ${state.statsViewMode === "attempts" ? "active" : ""}" id="btnStatsViewAttempts">
+              📋 Все попытки (${sortedAttempts.length})
+            </button>
+            <button type="button" class="mode-btn ${state.statsViewMode === "leaderboard" ? "active" : ""}" id="btnStatsViewLeaderboard">
+              🥇 Рейтинг студентов (${leaderboard.length})
+            </button>
+          </div>
+          ${
+            state.isCreatorAuthed
+              ? `<button type="button" class="btn btn-secondary btn-sm" id="goManageNamesFromStatsBtn">
+                  ✏️ Управление именами студентов
+                </button>`
+              : ""
+          }
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Предмет</label>
+            <select id="statsSubjectSelect" class="select-control">
+              <option value="ALL" ${state.statsSubjectFilter === "ALL" ? "selected" : ""}>Все предметы</option>
+              ${allSubjects
+                .map(
+                  (s) =>
+                    `<option value="${escapeHtml(s)}" ${state.statsSubjectFilter === s ? "selected" : ""}>${escapeHtml(s)}</option>`
+                )
+                .join("")}
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Тип экзамена</label>
+            <select id="statsTypeSelect" class="select-control">
+              <option value="ALL" ${state.statsTypeFilter === "ALL" ? "selected" : ""}>Все типы</option>
+              <option value="closed" ${state.statsTypeFilter === "closed" ? "selected" : ""}>📝 Только закрытые тесты</option>
+              <option value="open" ${state.statsTypeFilter === "open" ? "selected" : ""}>🎤 Только открытые с ИИ</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Сортировка</label>
+            <select id="statsSortSelect" class="select-control">
+              <option value="date_desc" ${state.statsSortBy === "date_desc" ? "selected" : ""}>🕒 Сначала новые (по дате ↓)</option>
+              <option value="date_asc" ${state.statsSortBy === "date_asc" ? "selected" : ""}>🕰️ Сначала старые (по дате ↑)</option>
+              <option value="score_desc" ${state.statsSortBy === "score_desc" ? "selected" : ""}>⭐ По баллам (от большего ↓)</option>
+              <option value="score_asc" ${state.statsSortBy === "score_asc" ? "selected" : ""}>📉 По баллам (от меньшего ↑)</option>
+              <option value="percent_desc" ${state.statsSortBy === "percent_desc" ? "selected" : ""}>🎯 По проценту точности (% ↓)</option>
+              <option value="name_asc" ${state.statsSortBy === "name_asc" ? "selected" : ""}>🔤 По имени студента (А–Я)</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Поиск студента</label>
+            <input
+              type="search"
+              id="statsStudentSearchInput"
+              class="input-control"
+              placeholder="🔍 Имя одногруппника..."
+              value="${escapeHtml(state.statsStudentSearch)}"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        ${
+          state.statsViewMode === "attempts"
+            ? renderAttemptsHistoryTableHtml(sortedAttempts, myId)
+            : renderLeaderboardTableHtml(leaderboard, myId)
+        }
+      </div>
+    `;
+
+    document.getElementById("btnRefreshStats")?.addEventListener("click", async () => {
+      const btn = document.getElementById("btnRefreshStats");
+      if (btn) btn.disabled = true;
+      try {
+        await window.ExamStats.fetchStats();
+        updateStudentHeaderPill();
+        renderStatsMode(root);
+        showToast("Статистика обновлена!", "success");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+
+    document.getElementById("btnStatsViewAttempts")?.addEventListener("click", () => {
+      state.statsViewMode = "attempts";
+      renderStatsMode(root);
+    });
+
+    document.getElementById("btnStatsViewLeaderboard")?.addEventListener("click", () => {
+      state.statsViewMode = "leaderboard";
+      if (state.statsSortBy === "date_desc") state.statsSortBy = "percent_desc";
+      renderStatsMode(root);
+    });
+
+    document.getElementById("goManageNamesFromStatsBtn")?.addEventListener("click", () => {
+      state.mode = "creator";
+      state.creatorTab = "students";
+      render();
+    });
+
+    document.getElementById("statsSubjectSelect")?.addEventListener("change", (e) => {
+      state.statsSubjectFilter = e.target.value;
+      renderStatsMode(root);
+    });
+
+    document.getElementById("statsTypeSelect")?.addEventListener("change", (e) => {
+      state.statsTypeFilter = e.target.value;
+      renderStatsMode(root);
+    });
+
+    document.getElementById("statsSortSelect")?.addEventListener("change", (e) => {
+      state.statsSortBy = e.target.value;
+      renderStatsMode(root);
+    });
+
+    document.getElementById("statsStudentSearchInput")?.addEventListener("input", (e) => {
+      state.statsStudentSearch = e.target.value;
+      const pos = e.target.selectionStart;
+      renderStatsMode(root);
+      const next = document.getElementById("statsStudentSearchInput");
+      if (next) {
+        next.focus();
+        next.setSelectionRange(pos, pos);
+      }
+    });
+
+    root.querySelectorAll(".js-admin-del-attempt").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const aid = btn.getAttribute("data-aid");
+        if (!aid || !confirm("Удалить эту запись из статистики?")) return;
+        try {
+          await window.ExamStats.adminDeleteAttempt(aid, CREATOR_PASSWORD);
+          showToast("Попытка удалена.", "info");
+          renderStatsMode(root);
+        } catch (err) {
+          showToast(err.message || "Ошибка удаления", "error");
+        }
+      });
+    });
+  }
+
+  function renderAttemptsHistoryTableHtml(attempts, myId) {
+    if (!attempts.length) {
+      return `<p class="muted-text" style="padding: 16px 0; text-align:center;">Пока нет завершённых попыток по выбранному фильтру. Пройдите любой тест — и результат сразу появится здесь!</p>`;
+    }
+
+    return `
+      <div class="stats-table-wrap">
+        <table class="stats-table">
+          <thead>
+            <tr>
+              <th>Студент</th>
+              <th>Предмет и режим</th>
+              <th>Набрано баллов</th>
+              <th>Точность</th>
+              <th>Дата и время</th>
+              ${state.isCreatorAuthed ? `<th>Админ</th>` : ""}
+            </tr>
+          </thead>
+          <tbody>
+            ${attempts
+              .map((att) => {
+                const isMe = att.studentId === myId;
+                const badgeCls =
+                  att.percent >= 75
+                    ? "badge-success"
+                    : att.percent >= 45
+                    ? "badge-warning"
+                    : "badge-danger";
+                return `
+                  <tr class="${isMe ? "stats-me-row" : ""}">
+                    <td>
+                      <strong>${escapeHtml(att.studentName || "Студент")}</strong>
+                      ${isMe ? `<span class="badge badge-closed" style="margin-left:5px;">Вы</span>` : ""}
+                    </td>
+                    <td>
+                      <div style="font-weight:600;">${escapeHtml(att.subject)}</div>
+                      <div class="muted-text" style="font-size:0.79rem;">
+                        ${att.testType === "open" ? "🎤 Открытый (ИИ)" : "📝 Закрытый"}
+                        ${att.modeLabel ? ` • ${escapeHtml(att.modeLabel)}` : ""}
+                      </div>
+                    </td>
+                    <td>
+                      <strong>${formatScore(att.score)}</strong> / ${formatScore(att.maxScore)} б.
+                    </td>
+                    <td>
+                      <span class="badge ${badgeCls}">${att.percent}%</span>
+                    </td>
+                    <td style="white-space:nowrap; color:var(--text-secondary);">
+                      ${escapeHtml(formatDateTimeRu(att.completedAt))}
+                    </td>
+                    ${
+                      state.isCreatorAuthed
+                        ? `<td>
+                            <button type="button" class="btn btn-danger btn-sm js-admin-del-attempt" data-aid="${escapeHtml(att.id)}" title="Удалить эту попытку">🗑️</button>
+                          </td>`
+                        : ""
+                    }
+                  </tr>
+                `;
+              })
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderLeaderboardTableHtml(leaderboard, myId) {
+    if (!leaderboard.length) {
+      return `<p class="muted-text" style="padding: 16px 0; text-align:center;">Пока нет данных для рейтинга по выбранному фильтру.</p>`;
+    }
+
+    return `
+      <div class="stats-table-wrap">
+        <table class="stats-table">
+          <thead>
+            <tr>
+              <th>Место</th>
+              <th>Студент</th>
+              <th>Лучший результат</th>
+              <th>Средняя точность</th>
+              <th>Попыток</th>
+              <th>Последняя сдача</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${leaderboard
+              .map((row, idx) => {
+                const isMe = row.studentId === myId;
+                const medal =
+                  idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : String(idx + 1);
+                const avgPct = Math.round(row.sumPercent / Math.max(1, row.attemptsCount));
+                return `
+                  <tr class="${isMe ? "stats-me-row" : ""}">
+                    <td><span class="rank-medal">${medal}</span></td>
+                    <td>
+                      <strong>${escapeHtml(row.studentName)}</strong>
+                      ${isMe ? `<span class="badge badge-closed" style="margin-left:5px;">Вы</span>` : ""}
+                    </td>
+                    <td>
+                      <span class="badge badge-success" style="font-size:0.86rem;">${row.bestPercent}%</span>
+                      <span style="margin-left:6px; font-weight:600;">
+                        (${formatScore(row.bestScore)} / ${formatScore(row.bestMaxScore)} б.)
+                      </span>
+                      ${
+                        state.statsSubjectFilter === "ALL" && row.bestSubject
+                          ? `<div class="muted-text" style="font-size:0.78rem;">${escapeHtml(row.bestSubject)}</div>`
+                          : ""
+                      }
+                    </td>
+                    <td><strong>${avgPct}%</strong></td>
+                    <td>${row.attemptsCount}</td>
+                    <td style="white-space:nowrap; color:var(--text-secondary);">
+                      ${escapeHtml(formatDateTimeRu(row.lastCompletedAt))}
+                    </td>
+                  </tr>
+                `;
+              })
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderCreatorStudentsTab(container) {
+    const stats = window.ExamStats
+      ? window.ExamStats.getCachedStats()
+      : { configured: false, students: {}, attempts: [] };
+
+    // Собираем всех студентов из реестра + из попыток
+    const studentMap = new Map();
+    for (const [sid, st] of Object.entries(stats.students || {})) {
+      studentMap.set(sid, {
+        id: sid,
+        name: st.name || "Студент",
+        lockedByAdmin: Boolean(st.lockedByAdmin),
+        lastSeenAt: st.lastSeenAt || st.registeredAt || "",
+        attemptsCount: 0
+      });
+    }
+    for (const att of stats.attempts || []) {
+      const sid = att.studentId;
+      if (!sid) continue;
+      if (!studentMap.has(sid)) {
+        studentMap.set(sid, {
+          id: sid,
+          name: att.studentName || "Студент",
+          lockedByAdmin: false,
+          lastSeenAt: att.completedAt || "",
+          attemptsCount: 0
+        });
+      }
+      const entry = studentMap.get(sid);
+      entry.attemptsCount++;
+      if ((att.completedAt || "") > entry.lastSeenAt) {
+        entry.lastSeenAt = att.completedAt;
+      }
+    }
+
+    const studentsList = Array.from(studentMap.values()).sort((a, b) =>
+      a.name.localeCompare(b.name, "ru")
+    );
+
+    container.innerHTML = `
+      ${
+        !stats.configured
+          ? `
+            <div class="card" style="border-left: 4px solid var(--warning); margin-bottom: 18px;">
+              <h3 style="margin-bottom: 6px;">⚙️ Как включить общую онлайн-статистику между всеми устройствами на Vercel</h3>
+              <p class="muted-text" style="margin-bottom: 10px;">
+                Сейчас переменная <code>GITHUB_STATS_TOKEN</code> на сервере не задана, поэтому результаты сохраняются только локально в браузере каждого устройства. Чтобы результаты всей группы синхронизировались мгновенно и без пересборки сайта:
+              </p>
+              <ol style="margin-left: 20px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65;">
+                <li>В настройках своего токена на GitHub (<strong>Fine-grained tokens → Permissions → вкладка Account</strong>) добавь право <strong>Gists: Read and write</strong> (или создай отдельный токен с этим правом).</li>
+                <li>На <strong>Vercel → Settings → Environment Variables</strong> добавь переменную <code>GITHUB_STATS_TOKEN</code> со значением этого токена и нажми <strong>Redeploy</strong>.</li>
+              </ol>
+            </div>
+          `
+          : `
+            <div class="card" style="border-left: 4px solid var(--success); margin-bottom: 18px; padding: 14px 18px;">
+              <strong>✅ Облачная синхронизация статистики активна!</strong> Все результаты одногруппников мгновенно собираются в единую базу.
+            </div>
+          `
+      }
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <h3>👥 Список студентов (${studentsList.length})</h3>
+            <p class="muted-text" style="font-size:0.86rem;">
+              Вы можете изменить имя любого студента — новое имя сразу обновится во всех его прошлых результатах и закрепится на его телефоне/ноутбуке.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="adminRefreshStudentsBtn">
+            🔄 Обновить список
+          </button>
+        </div>
+
+        ${
+          studentsList.length === 0
+            ? `<p class="muted-text">Пока ни один студент не зарегистрировался и не сдал тест.</p>`
+            : `<div style="display:flex; flex-direction:column; gap:10px;">
+                ${studentsList
+                  .map(
+                    (st) => `
+                  <div class="student-admin-row">
+                    <div>
+                      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <strong style="font-size:1rem;">👤 ${escapeHtml(st.name)}</strong>
+                        ${
+                          st.lockedByAdmin
+                            ? `<span class="badge badge-closed" title="Имя изменено и закреплено администратором">🔒 Закреплено админом</span>`
+                            : ""
+                        }
+                      </div>
+                      <div class="muted-text" style="font-size:0.8rem; margin-top:3px;">
+                        Сдано тестов: <strong>${st.attemptsCount}</strong> • Последняя активность: ${escapeHtml(formatDateTimeRu(st.lastSeenAt))}
+                      </div>
+                    </div>
+
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                      <input
+                        type="text"
+                        class="input-control js-admin-rename-input"
+                        data-sid="${escapeHtml(st.id)}"
+                        value="${escapeHtml(st.name)}"
+                        maxlength="48"
+                        style="width: 210px; padding: 7px 11px;"
+                        placeholder="Новое имя студента..."
+                      />
+                      <button
+                        type="button"
+                        class="btn btn-primary btn-sm js-admin-rename-btn"
+                        data-sid="${escapeHtml(st.id)}"
+                      >
+                        ✏️ Сохранить имя
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-danger btn-sm js-admin-delete-student-btn"
+                        data-sid="${escapeHtml(st.id)}"
+                        data-sname="${escapeHtml(st.name)}"
+                        title="Удалить профиль и все его попытки"
+                      >
+                        🗑️
+                      </button>
+                    </div>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>`
+        }
+      </div>
+    `;
+
+    document.getElementById("adminRefreshStudentsBtn")?.addEventListener("click", async () => {
+      await window.ExamStats.fetchStats();
+      updateStudentHeaderPill();
+      renderCreatorStudentsTab(container);
+      showToast("Список студентов обновлён.", "info");
+    });
+
+    container.querySelectorAll(".js-admin-rename-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const sid = btn.getAttribute("data-sid");
+        const input = container.querySelector(`.js-admin-rename-input[data-sid="${CSS.escape(sid)}"]`);
+        const newName = (input?.value || "").trim();
+        if (newName.length < 2) {
+          showToast("Имя должно содержать хотя бы 2 символа.", "error");
+          return;
+        }
+        btn.disabled = true;
+        try {
+          await window.ExamStats.adminRenameStudent(sid, newName, CREATOR_PASSWORD);
+          updateStudentHeaderPill();
+          showToast(`Имя студента изменено на «${newName}»!`, "success");
+          renderCreatorStudentsTab(container);
+        } catch (err) {
+          showToast(err.message || "Ошибка переименования", "error");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+
+    container.querySelectorAll(".js-admin-delete-student-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const sid = btn.getAttribute("data-sid");
+        const sname = btn.getAttribute("data-sname");
+        if (!confirm(`Удалить студента «${sname}» и все его результаты из статистики?`)) return;
+        btn.disabled = true;
+        try {
+          await window.ExamStats.adminDeleteStudent(sid, CREATOR_PASSWORD);
+          showToast(`Студент «${sname}» удалён.`, "info");
+          renderCreatorStudentsTab(container);
+        } catch (err) {
+          showToast(err.message || "Ошибка удаления", "error");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+  }
+
   // ==================== ГЛОБАЛЬНЫЕ СОБЫТИЯ И СТАРТ ====================
+
+  function openStudentWelcomeModalIfNeeded() {
+    if (!window.ExamStats) return;
+    const prof = window.ExamStats.getMyProfile();
+    if (!prof.isRegistered && !state.isCreatorAuthed) {
+      const modal = document.getElementById("studentWelcomeModal");
+      const input = document.getElementById("studentWelcomeNameInput");
+      modal?.classList.remove("hidden");
+      setTimeout(() => input?.focus(), 60);
+    }
+  }
+
+  function closeStudentWelcomeModal() {
+    document.getElementById("studentWelcomeModal")?.classList.add("hidden");
+  }
 
   function bindGlobalEvents() {
     document.getElementById("btnThemeToggle")?.addEventListener("click", toggleTheme);
@@ -3248,7 +3949,49 @@
       render();
     });
 
+    document.getElementById("btnStatsMode")?.addEventListener("click", async () => {
+      state.mode = "stats";
+      render();
+      if (window.ExamStats) {
+        await window.ExamStats.fetchStats();
+        updateStudentHeaderPill();
+        if (state.mode === "stats") render();
+      }
+    });
+
     document.getElementById("btnCreatorMode")?.addEventListener("click", requestCreatorMode);
+
+    // Форма приветственного знакомства со студентом
+    document.getElementById("studentWelcomeForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("studentWelcomeNameInput");
+      const errEl = document.getElementById("welcomeNameErrorMsg");
+      const submitBtn = document.getElementById("welcomeSubmitBtn");
+      const val = (input?.value || "").trim();
+
+      if (val.length < 2) {
+        errEl?.classList.remove("hidden");
+        return;
+      }
+      errEl?.classList.add("hidden");
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        const prof = await window.ExamStats.registerStudentName(val);
+        closeStudentWelcomeModal();
+        updateStudentHeaderPill();
+        showToast(`Привет, ${prof.name}! Успешной подготовки!`, "success");
+      } catch (err) {
+        showToast(err.message || "Не удалось сохранить имя.", "error");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+
+    document.getElementById("welcomeEnterCreatorBtn")?.addEventListener("click", () => {
+      closeStudentWelcomeModal();
+      openPasswordModal();
+    });
 
     document.getElementById("closePasswordModal")?.addEventListener("click", closePasswordModal);
     document.getElementById("cancelPasswordBtn")?.addEventListener("click", closePasswordModal);
@@ -3317,8 +4060,13 @@
   async function bootstrap() {
     initTheme();
     bindGlobalEvents();
-    await refreshSummaries();
+    await Promise.all([
+      refreshSummaries(),
+      window.ExamStats ? window.ExamStats.fetchStats() : Promise.resolve()
+    ]);
+    updateStudentHeaderPill();
     render();
+    openStudentWelcomeModalIfNeeded();
   }
 
   document.addEventListener("DOMContentLoaded", bootstrap);

@@ -19,17 +19,25 @@
         <div class="brand-icon">🎓</div>
         <div class="brand-text">
           <span class="brand-title">ExamPrep</span>
-          <span class="brand-subtitle">Тесты и устные билеты с ИИ</span>
+          <span class="brand-subtitle">Тесты, билеты с ИИ и рейтинг</span>
         </div>
       </div>
 
       <div class="topbar-actions">
+        <div class="student-pill hidden" id="studentHeaderPill" title="Ваше имя в статистике группы">
+          <span>👤</span>
+          <span id="studentHeaderName">Студент</span>
+        </div>
+
         <div class="mode-switcher" role="tablist" aria-label="Режим работы">
           <button type="button" class="mode-btn active" id="btnViewerMode">
-            <span>📖</span> Режим просмотра
+            <span>📖</span> Предметы
+          </button>
+          <button type="button" class="mode-btn" id="btnStatsMode">
+            <span>🏆</span> Статистика
           </button>
           <button type="button" class="mode-btn" id="btnCreatorMode">
-            <span>🛠️</span> Режим создателя
+            <span>🛠️</span> Создатель
           </button>
         </div>
 
@@ -48,6 +56,41 @@
     </div>
   </main>
 
+  <!-- Приветственное модальное окно ввода имени студента при первом входе -->
+  <div class="modal-backdrop hidden" id="studentWelcomeModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="welcomeModalTitle">
+      <div class="modal-header">
+        <h3 id="welcomeModalTitle">👋 Добро пожаловать!</h3>
+      </div>
+      <form id="studentWelcomeForm" class="modal-body">
+        <p class="muted-text" style="margin-bottom: 14px;">
+          Представься, пожалуйста — твоё имя будет отображаться в общей статистике и рейтинге группы по предметам.
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="studentWelcomeNameInput">Твоё имя (или имя и фамилия)</label>
+          <input
+            type="text"
+            id="studentWelcomeNameInput"
+            class="input-control"
+            placeholder="Например: Исмаил"
+            maxlength="48"
+            autocomplete="name"
+            required
+          />
+          <div class="form-error hidden" id="welcomeNameErrorMsg">Пожалуйста, введите имя (минимум 2 символа).</div>
+        </div>
+        <div class="modal-footer" style="justify-content: space-between; align-items: center;">
+          <button type="button" class="btn btn-secondary btn-sm" id="welcomeEnterCreatorBtn">
+            🛠️ Я создатель
+          </button>
+          <button type="submit" class="btn btn-primary" id="welcomeSubmitBtn">
+            Сохранить и начать →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Модальное окно ввода пароля для режима создателя -->
   <div class="modal-backdrop hidden" id="passwordModal">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pwdModalTitle">
@@ -56,7 +99,7 @@
         <button type="button" class="modal-close" id="closePasswordModal" aria-label="Закрыть">✕</button>
       </div>
       <form id="passwordForm" class="modal-body">
-        <p class="muted-text">Введите пароль создателя для добавления и редактирования тестов:</p>
+        <p class="muted-text">Введите пароль создателя для управления тестами и студентами:</p>
         <div class="form-group">
           <input
             type="password"
@@ -88,6 +131,7 @@
   <div class="toast-container" id="toastContainer"></div>
 
   <script src="./js/db.js" defer></script>
+  <script src="./js/stats.js" defer></script>
   <script src="./js/rich-editor.js" defer></script>
   <script src="./js/docx-parser.js" defer></script>
   <script src="./js/ai-grader.js" defer></script>
