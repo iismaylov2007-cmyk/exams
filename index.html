@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ExamPrep — Платформа подготовки к экзаменам</title>
+  <meta name="theme-color" content="#3b63f6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ExamPrep" />
+  <title>ExamPrep — Тесты, Баллы семестра и Kahoot</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -12,34 +19,55 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
 </head>
 <body>
-  <!-- Верхняя навигационная панель -->
+  <!-- Верхняя навигационная панель (минималистичная, «Создатель» виден ТОЛЬКО Исмаилу / Админу) -->
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand" id="brandHomeBtn" role="button" tabindex="0" title="На главную">
         <div class="brand-icon">🎓</div>
         <div class="brand-text">
           <span class="brand-title">ExamPrep</span>
-          <span class="brand-subtitle">Тесты, билеты с ИИ и рейтинг</span>
+          <span class="brand-subtitle">Тесты, баллы и Kahoot</span>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <div class="student-pill hidden" id="studentHeaderPill" title="Ваше имя в статистике группы">
-          <span>👤</span>
-          <span id="studentHeaderName">Студент</span>
-        </div>
+        <span class="badge badge-warning hidden" id="offlineBadge" title="Работает офлайн из кэша устройства">
+          📴 Офлайн
+        </span>
 
-        <div class="mode-switcher" role="tablist" aria-label="Режим работы">
+        <div class="mode-switcher" role="tablist" aria-label="Разделы сайта">
           <button type="button" class="mode-btn active" id="btnViewerMode">
-            <span>📖</span> Предметы
+            <span>📖</span> Тесты
+          </button>
+          <button type="button" class="mode-btn" id="btnJournalMode">
+            <span>📊</span> Баллы
+          </button>
+          <button type="button" class="mode-btn" id="btnKahootMode">
+            <span>🎮</span> Kahoot
           </button>
           <button type="button" class="mode-btn" id="btnStatsMode">
             <span>🏆</span> Статистика
           </button>
-          <button type="button" class="mode-btn" id="btnCreatorMode">
+          <!-- Скрыто у всех одногруппников (2–13), показывается ТОЛЬКО у Исмаила (№1) или после входа админа -->
+          <button type="button" class="mode-btn hidden" id="btnCreatorMode">
             <span>🛠️</span> Создатель
+            <span class="notif-dot hidden" id="creatorReportsDot">0</span>
           </button>
         </div>
+
+        <button
+          type="button"
+          class="student-pill hidden"
+          id="studentHeaderPill"
+          title="Ваш профиль (нажмите, чтобы сменить аккаунт или выйти)"
+        >
+          <span>👤</span>
+          <span id="studentHeaderName">Студент</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="btnInstallPwa" title="Установить как приложение на телефон или ПК">
+          📲
+        </button>
 
         <button type="button" class="icon-btn" id="btnThemeToggle" title="Переключить тему">
           🌙
@@ -52,42 +80,85 @@
   <main class="container main-content" id="appRoot">
     <div class="loading-state">
       <div class="spinner"></div>
-      <p>Загрузка базы предметов и тестов...</p>
+      <p>Загрузка платформы группы...</p>
     </div>
   </main>
 
-  <!-- Приветственное модальное окно ввода имени студента при первом входе -->
+  <!-- Единое окно первого входа студента по имени и коду (1–13) -->
   <div class="modal-backdrop hidden" id="studentWelcomeModal">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="welcomeModalTitle">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="welcomeModalTitle" style="max-width: 430px;">
       <div class="modal-header">
-        <h3 id="welcomeModalTitle">👋 Добро пожаловать!</h3>
+        <h3 id="welcomeModalTitle">👋 Вход</h3>
       </div>
       <form id="studentWelcomeForm" class="modal-body">
-        <p class="muted-text" style="margin-bottom: 14px;">
-          Представься, пожалуйста — твоё имя будет отображаться в общей статистике и рейтинге группы по предметам.
+        <p class="muted-text" style="margin-bottom: 14px; font-size: 0.9rem;">
+          Введи своё имя и личный номер (1–13) один раз — устройство запомнит тебя для тестов, статистики и журнала баллов.
         </p>
+
         <div class="form-group">
-          <label class="form-label" for="studentWelcomeNameInput">Твоё имя (или имя и фамилия)</label>
+          <label class="form-label" for="studentWelcomeNameInput">Твоё имя</label>
           <input
             type="text"
             id="studentWelcomeNameInput"
             class="input-control"
-            placeholder="Например: Исмаил"
+            placeholder="Например: Равиль"
             maxlength="48"
-            autocomplete="name"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="studentWelcomeCodeInput">Твой код / пароль (1–13)</label>
+          <input
+            type="password"
+            id="studentWelcomeCodeInput"
+            class="input-control"
+            placeholder="Твой код (1–13)"
+            maxlength="64"
+            autocomplete="current-password"
             required
           />
-          <div class="form-error hidden" id="welcomeNameErrorMsg">Пожалуйста, введите имя (минимум 2 символа).</div>
+          <div class="form-error hidden" id="welcomeNameErrorMsg">Проверьте имя и код (1–13).</div>
         </div>
-        <div class="modal-footer" style="justify-content: space-between; align-items: center;">
-          <button type="button" class="btn btn-secondary btn-sm" id="welcomeEnterCreatorBtn">
-            🛠️ Я создатель
+
+        <button type="submit" class="btn btn-primary btn-lg" id="welcomeSubmitBtn" style="width: 100%; justify-content: center; margin-top: 4px;">
+          Войти
+        </button>
+
+        <div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center;">
+          <button
+            type="button"
+            id="welcomeEnterCreatorBtn"
+            style="background:none; border:none; padding:0; color:var(--primary); font-size:0.88rem; font-weight:600; text-decoration:underline; cursor:pointer;"
+          >
+            Я админ
           </button>
-          <button type="submit" class="btn btn-primary" id="welcomeSubmitBtn">
-            Сохранить и начать →
-          </button>
+          <span class="muted-text" style="font-size: 0.78rem;">Запоминается в браузере</span>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно профиля студента (быстрый выход / смена устройства) -->
+  <div class="modal-backdrop hidden" id="studentProfileModal">
+    <div class="modal-card" role="dialog" aria-modal="true" style="max-width: 390px;">
+      <div class="modal-header">
+        <h3>👤 Твой профиль</h3>
+        <button type="button" class="modal-close" id="closeProfileModalBtn" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="padding: 12px 14px; border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border); margin-bottom: 16px;">
+          <div style="font-size: 1.08rem; font-weight: 800;" id="profileModalNameText">Студент</div>
+          <div class="muted-text" style="font-size: 0.85rem; margin-top: 2px;" id="profileModalCodeText">Личный номер в группе: #1</div>
+        </div>
+        <p class="muted-text" style="font-size: 0.85rem; margin-bottom: 16px;">
+          Если ты зайдёшь под этим же кодом с телефона или ноутбука — твои баллы, пропуски и статистика тестов будут едиными.
+        </p>
+        <div class="modal-footer" style="justify-content: space-between;">
+          <button type="button" class="btn btn-danger btn-sm" id="logoutProfileBtn">🚪 Выйти из аккаунта</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="okProfileModalBtn">Закрыть</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -95,17 +166,17 @@
   <div class="modal-backdrop hidden" id="passwordModal">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pwdModalTitle">
       <div class="modal-header">
-        <h3 id="pwdModalTitle">🔒 Вход в режим создателя</h3>
+        <h3 id="pwdModalTitle">🔒 Вход для старосты / админа</h3>
         <button type="button" class="modal-close" id="closePasswordModal" aria-label="Закрыть">✕</button>
       </div>
       <form id="passwordForm" class="modal-body">
-        <p class="muted-text">Введите пароль создателя для управления тестами и студентами:</p>
+        <p class="muted-text">Введите админ-пароль для управления тестами, журналом баллов и группой:</p>
         <div class="form-group">
           <input
             type="password"
             id="creatorPasswordInput"
             class="input-control"
-            placeholder="Введите пароль..."
+            placeholder="Пароль админа..."
             autocomplete="current-password"
             required
           />
@@ -113,9 +184,59 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" id="cancelPasswordBtn">Отмена</button>
-          <button type="submit" class="btn btn-primary">Войти</button>
+          <button type="submit" class="btn btn-primary">Войти как админ</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно сигнала об ошибке в вопросе (#19) -->
+  <div class="modal-backdrop hidden" id="reportQuestionModal">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>🚩 Сообщить об ошибке в вопросе</h3>
+        <button type="button" class="modal-close" id="closeReportModal" aria-label="Закрыть">✕</button>
+      </div>
+      <form id="reportQuestionForm" class="modal-body">
+        <p class="muted-text" id="reportQuestionMetaText" style="margin-bottom: 10px;"></p>
+        <div class="form-group">
+          <label class="form-label" for="reportCommentInput">Что именно не так?</label>
+          <textarea
+            id="reportCommentInput"
+            class="textarea-control"
+            rows="3"
+            placeholder="Например: В базе опечатка — правильный ответ вариант C, преподаватель уточнял на лекции..."
+            required
+          ></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelReportBtn">Отмена</button>
+          <button type="submit" class="btn btn-danger" id="submitReportBtn">Отправить сигнал админу</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно подсказки установки PWA на телефон (#17) -->
+  <div class="modal-backdrop hidden" id="pwaInstallHelpModal">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>📲 Установка приложения ExamPrep</h3>
+        <button type="button" class="modal-close" id="closePwaHelpModal" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 10px; font-size: 0.93rem;">
+          Вы можете добавить <strong>ExamPrep</strong> на главный экран телефона — сайт будет открываться как полноценное приложение и работать <strong>даже без интернета</strong>!
+        </p>
+        <ul style="margin-left: 18px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65;">
+          <li><strong>На iPhone (Safari):</strong> нажмите кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой вверх внизу экрана) → выберите <strong>«На экран „Домой“»</strong>.</li>
+          <li><strong>На Android (Chrome):</strong> нажмите три точки <strong>⋮</strong> в углу браузера → <strong>«Установить приложение»</strong> (или «Добавить на гл. экран»).</li>
+          <li><strong>На компьютере (Chrome / Edge):</strong> нажмите значок установки в правой части адресной строки.</li>
+        </ul>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" id="okPwaHelpBtn">Понятно!</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -132,6 +253,9 @@
 
   <script src="./js/db.js" defer></script>
   <script src="./js/stats.js" defer></script>
+  <script src="./js/study-tools.js" defer></script>
+  <script src="./js/kahoot.js" defer></script>
+  <script src="./js/journal.js" defer></script>
   <script src="./js/rich-editor.js" defer></script>
   <script src="./js/docx-parser.js" defer></script>
   <script src="./js/ai-grader.js" defer></script>

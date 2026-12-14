@@ -365,10 +365,52 @@
     };
   }
 
+  async function generateBlitzQuizFromOpenItems(sourceItems, count = 5) {
+    const customApiKey = await global.ExamStorage.getSetting("ai_api_key", DEFAULT_API_KEY);
+    const customModel = await global.ExamStorage.getSetting("ai_model", DEFAULT_MODEL);
+
+    const cleanedSource = (sourceItems || []).map((it) => ({
+      question: it.question || "",
+      referenceAnswer: it.referenceAnswer || ""
+    }));
+
+    const resp = await fetch("./api/grade", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "generate_blitz",
+        apiKey: customApiKey,
+        model: customModel,
+        count,
+        sourceItems: cleanedSource
+      })
+    });
+
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      throw new Error(data?.error || `Не удалось сгенерировать блиц-тест (${resp.status})`);
+    }
+    const qs = Array.isArray(data.questions) ? data.questions : [];
+    if (!qs.length) {
+      throw new Error("ИИ не вернул тестовые вопросы для этого билета.");
+    }
+    return qs.map((q, idx) => ({
+      id: `blitz_${idx + 1}`,
+      number: idx + 1,
+      text: q.text || `Вопрос ${idx + 1}`,
+      textHtml: "",
+      images: [],
+      options: (q.options || []).slice(0, 5),
+      optionsHtml: [],
+      correctIndex: Math.max(0, Math.min((q.options?.length || 4) - 1, Number(q.correctIndex) || 0))
+    }));
+  }
+
   global.AIGrader = {
     DEFAULT_API_KEY,
     DEFAULT_MODEL,
     DEFAULT_SYSTEM_INSTRUCTION,
-    gradeExamAnswers
+    gradeExamAnswers,
+    generateBlitzQuizFromOpenItems
   };
 })(window);

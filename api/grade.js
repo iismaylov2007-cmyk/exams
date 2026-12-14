@@ -161,6 +161,68 @@ function buildGeminiPayload(items, systemInstruction, includeSchema = true) {
   };
 }
 
+function buildBlitzQuizPayload(sourceItems, count = 5, includeSchema = true) {
+  const material = sourceItems
+    .map(
+      (it, idx) =>
+        `Билетный вопрос ${idx + 1}: ${it.question || ""}\nКонспект ответа: ${(it.referenceAnswer || "").slice(0, 2200)}`
+    )
+    .join("\n\n");
+
+  const generationConfig = {
+    temperature: 0.3,
+    responseMimeType: "application/json"
+  };
+
+  if (includeSchema) {
+    generationConfig.responseSchema = {
+      type: "OBJECT",
+      properties: {
+        questions: {
+          type: "ARRAY",
+          items: {
+            type: "OBJECT",
+            properties: {
+              text: { type: "STRING" },
+              options: { type: "ARRAY", items: { type: "STRING" } },
+              correctIndex: { type: "INTEGER" }
+            },
+            required: ["text", "options", "correctIndex"]
+          }
+        }
+      },
+      required: ["questions"]
+    };
+  }
+
+  return {
+    systemInstruction: {
+      parts: [
+        {
+          text:
+            "Ты — университетский преподаватель. Составь качественный закрытый блиц-тест строго по приведённому материалу билета для самопроверки студента."
+        }
+      ]
+    },
+    contents: [
+      {
+        role: "user",
+        parts: [
+          {
+            text:
+              `По материалам ниже составь ровно ${count} тестовых вопросов на русском языке.\n` +
+              `У каждого вопроса должно быть ровно 4 варианта ответа (массив options из 4 строк БЕЗ букв A/B/C/D в начале) и индекс правильного ответа correctIndex (число от 0 до 3).\n` +
+              `Проверяй ключевые определения, даты, формулы, факты и причинно-следственные связи.\n` +
+              `Верни строго JSON: { "questions": [ { "text": "...", "options": ["...", "...", "...", "..."], "correctIndex": 0 } ] }\n\n` +
+              `МАТЕРИАЛ:\n${material}`
+          }
+        ]
+      }
+    ],
+    generationConfig
+  };
+}
+
 function extractJsonFromCandidate(data) {
   const parts = data?.candidates?.[0]?.content?.parts || [];
   let rawText = "";
@@ -202,11 +264,17 @@ module.exports = async function handler(req, res) {
     }
 
     const requestedModel = (body.model && body.model.trim()) || "gemini-3.5-flash-lite";
+    const isBlitz = body.action === "generate_blitz";
     const systemInstruction = body.systemInstruction || DEFAULT_SYSTEM_INSTRUCTION;
     const items = Array.isArray(body.items) ? body.items : [];
+    const sourceItems = Array.isArray(body.sourceItems) ? body.sourceItems : [];
+    const blitzCount = Math.max(3, Math.min(10, Number(body.count) || 5));
 
-    if (!items.length) {
+    if (!isBlitz && !items.length) {
       return res.status(400).json({ error: "Нет ответов для проверки." });
+    }
+    if (isBlitz && !sourceItems.length) {
+      return res.status(400).json({ error: "Нет текста билета для генерации блиц-теста." });
     }
 
     const modelsToTry = [
@@ -229,7 +297,9 @@ module.exports = async function handler(req, res) {
         const url = makeUrl(model);
 
         for (const useSchema of [true, false]) {
-          const payload = buildGeminiPayload(items, systemInstruction, useSchema);
+          const payload = isBlitz
+            ? buildBlitzQuizPayload(sourceItems, blitzCount, useSchema)
+            : buildGeminiPayload(items, systemInstruction, useSchema);
           const upstream = await fetch(url, {
             method: "POST",
             headers: {

@@ -574,9 +574,14 @@
     minHeight = 96,
     compact = false,
     allowImages = true,
+    allowVoice = false,
     extraClass = "",
     dataAttrs = ""
   }) {
+    const hasSpeechApi =
+      typeof window !== "undefined" &&
+      Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+
     return `
       <div class="rich-editor-wrap ${compact ? "compact" : ""}" data-editor-id="${escapeHtml(id)}">
         <div class="rich-toolbar">
@@ -595,6 +600,15 @@
                   📷 Картинка / Ctrl+V
                   <input type="file" accept="image/*" class="hidden js-rich-file-input" />
                 </label>
+              `
+              : ""
+          }
+          ${
+            allowVoice
+              ? `
+                <button type="button" class="rich-tool-btn js-rich-voice-btn" title="Надиктовать устный ответ голосом через микрофон">
+                  🎙️ Голосом
+                </button>
               `
               : ""
           }
@@ -660,6 +674,66 @@
       mathBtn?.addEventListener("click", () => {
         openMathPalette(mathBtn, editable);
       });
+
+      // Кнопка голосового ввода устного ответа (#4)
+      const voiceBtn = wrap.querySelector(".js-rich-voice-btn");
+      if (voiceBtn) {
+        let recognition = null;
+        let isRecording = false;
+
+        voiceBtn.addEventListener("mousedown", (e) => e.preventDefault());
+        voiceBtn.addEventListener("click", () => {
+          const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SpeechRec) {
+            alert("Голосовая диктовка через микрофон поддерживается в Chrome, Edge и Safari (на опубликованном сайте по HTTPS). Также на телефоне можно нажать на значок микрофона на клавиатуре!");
+            return;
+          }
+
+          if (isRecording && recognition) {
+            recognition.stop();
+            return;
+          }
+
+          recognition = new SpeechRec();
+          recognition.lang = "ru-RU";
+          recognition.continuous = true;
+          recognition.interimResults = false;
+
+          recognition.onstart = () => {
+            isRecording = true;
+            voiceBtn.classList.add("voice-recording");
+            voiceBtn.innerHTML = "🔴 Слушаю... (стоп)";
+          };
+
+          recognition.onresult = (event) => {
+            let transcript = "";
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+              if (event.results[i].isFinal) {
+                transcript += event.results[i][0].transcript + " ";
+              }
+            }
+            if (transcript.trim()) {
+              restoreSelectionAndInsertHtml(editable, escapeHtml(transcript));
+              emitChange();
+            }
+          };
+
+          recognition.onerror = () => {
+            isRecording = false;
+            voiceBtn.classList.remove("voice-recording");
+            voiceBtn.innerHTML = "🎙️ Голосом";
+          };
+
+          recognition.onend = () => {
+            isRecording = false;
+            voiceBtn.classList.remove("voice-recording");
+            voiceBtn.innerHTML = "🎙️ Голосом";
+          };
+
+          saveCurrentSelection(editable);
+          recognition.start();
+        });
+      }
 
       // Кнопка выбора файла картинки
       const fileInput = wrap.querySelector(".js-rich-file-input");
