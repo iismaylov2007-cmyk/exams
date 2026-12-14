@@ -802,7 +802,9 @@
     const prof = global.ExamStats.getMyProfile();
     const canSeeAdmin = Boolean(prof.isOwner || activeCtx?.isCreatorAuthed);
     const payload = state.studentPayload;
-    const studentName = payload?.student?.name || prof.name || "Студент";
+    const officialName = payload?.student?.name || prof.codeName || "";
+    const studentName = prof.name || officialName || "Студент";
+    const showOfficialTag = officialName && officialName.toLowerCase() !== studentName.toLowerCase();
     const subjects = payload?.subjects || [];
 
     // Сводная аналитика по всем предметам студента
@@ -828,6 +830,11 @@
         <div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <h1 class="page-title" style="margin:0;">${escapeHtml(studentName)}</h1>
+            ${
+              showOfficialTag
+                ? `<span class="badge badge-open">#${escapeHtml(prof.code)} • ${escapeHtml(officialName)}</span>`
+                : ""
+            }
             ${
               subjects.length > 0
                 ? `<span class="badge badge-closed">Средний допуск: ${avgAdmission} / 30</span>`

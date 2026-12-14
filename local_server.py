@@ -828,10 +828,11 @@ class PortalRequestHandler(http.server.SimpleHTTPRequestHandler):
                 return self.send_json(200, {"configured": True, "isAdminLogin": True, **self._build_student_journal_payload(jdata, owner)})
             st = next((s for s in jdata["students"] if s["code"].lower() == raw_code.lower()), None)
             if not st:
-                return self.send_json(404, {"error": "Студент с таким кодом не найден. Проверьте свой номер (1–13)."})
-            entered_name = clean_student_name(body.get("enteredName"))
-            if entered_name and entered_name.lower() != st["name"].lower():
-                return self.send_json(400, {"error": f"Код {st['code']} закреплён за студентом «{st['name']}». Проверьте введённое имя или код!"})
+                return self.send_json(404, {"error": "Неверная пара кодового имени и кода! Проверьте номер (1–13) и имя по списку."})
+            if body.get("requireCodeName"):
+                code_name = clean_student_name(body.get("codeName"))
+                if not code_name or code_name.lower() != st["name"].lower():
+                    return self.send_json(403, {"error": "Неверная пара кодового имени и кода! Проверьте своё имя по списку группы и номер (1–13)."})
             return self.send_json(200, {"configured": True, **self._build_student_journal_payload(jdata, st)})
 
         if body.get("adminPassword") != ADMIN_PASSWORD:

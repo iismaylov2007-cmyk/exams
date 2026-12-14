@@ -296,13 +296,15 @@ module.exports = async function handler(req, res) {
       }
       const st = fallbackData.students.find((s) => s.code.toLowerCase() === rawCode.toLowerCase());
       if (!st) {
-        return res.status(404).json({ error: "Неверный код. Введите ваш номер от 1 до 13." });
+        return res.status(404).json({ error: "Неверный код или кодовое имя (проверьте номер 1–13 и имя по списку)." });
       }
-      const enteredName = cleanStr(body.enteredName, 48);
-      if (enteredName && enteredName.toLowerCase() !== st.name.toLowerCase()) {
-        return res.status(400).json({
-          error: `Код ${st.code} закреплён за студентом «${st.name}». Проверьте свой номер и имя!`
-        });
+      if (body.requireCodeName) {
+        const codeName = cleanStr(body.codeName, 48);
+        if (!codeName || codeName.toLowerCase() !== st.name.toLowerCase()) {
+          return res.status(403).json({
+            error: "Неверная пара кодового имени и кода! Проверьте своё имя по списку группы и номер (1–13)."
+          });
+        }
       }
       return res.status(200).json({
         configured: false,
@@ -336,14 +338,16 @@ module.exports = async function handler(req, res) {
 
       const st = data.students.find((s) => s.code.toLowerCase() === rawCode.toLowerCase());
       if (!st) {
-        return res.status(404).json({ error: "Студент с таким кодом не найден. Проверьте свой номер (1–13)." });
+        return res.status(404).json({ error: "Неверная пара кодового имени и кода! Проверьте номер (1–13) и имя по списку." });
       }
 
-      const enteredName = cleanStr(body.enteredName, 48);
-      if (enteredName && enteredName.toLowerCase() !== st.name.toLowerCase()) {
-        return res.status(400).json({
-          error: `Код ${st.code} закреплён за студентом «${st.name}». Проверьте введённое имя или код!`
-        });
+      if (body.requireCodeName) {
+        const codeName = cleanStr(body.codeName, 48);
+        if (!codeName || codeName.toLowerCase() !== st.name.toLowerCase()) {
+          return res.status(403).json({
+            error: "Неверная пара кодового имени и кода! Проверьте своё имя по списку группы и номер (1–13)."
+          });
+        }
       }
 
       return res.status(200).json({

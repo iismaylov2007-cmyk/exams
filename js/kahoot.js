@@ -112,7 +112,7 @@
           testId: activeRoom.testId,
           subject: activeRoom.subject,
           testType: "closed",
-          modeLabel: `🎮 Kahoot #${activeRoom.pin} (${me.score} очк.)`,
+          modeLabel: `⚡ БЛИЦ #${activeRoom.pin} (${me.score} очк.)`,
           isKahootWin: isWinner,
           score: correctCnt,
           maxScore: totalQs,
@@ -184,7 +184,7 @@
     container.innerHTML = `
       <div class="page-header">
         <div>
-          <h1 class="page-title">🎮 Kahoot-Баттл группы</h1>
+          <h1 class="page-title">⚡ БЛИЦ</h1>
           <p class="page-desc">Соревнуйтесь с одногруппниками в реальном времени на таймер: зарабатывайте до 1000 очков за скорость + бонусы за серию ответов подряд!</p>
         </div>
       </div>
@@ -251,8 +251,8 @@
                     <div class="form-group">
                       <label class="form-label">Таймер на 1 вопрос</label>
                       <select id="kahootTimeSelect" class="select-control">
-                        <option value="12">12 секунд (блиц)</option>
-                        <option value="20" selected>20 секунд (как в Kahoot)</option>
+                        <option value="12">12 секунд (быстро)</option>
+                        <option value="20" selected>20 секунд (стандарт)</option>
                         <option value="30">30 секунд (вдумчиво)</option>
                         <option value="45">45 секунд (сложные задачи)</option>
                       </select>
@@ -260,7 +260,7 @@
                   </div>
 
                   <button type="submit" class="btn btn-primary btn-lg" id="kahootCreateBtn" style="width:100%;">
-                    ⚡ Создать Kahoot-комнату
+                    ⚡ Создать комнату БЛИЦ
                   </button>
                 </form>
               `
@@ -394,7 +394,7 @@
       document.getElementById("kahootCopyLinkBtn")?.addEventListener("click", (e) => {
         const link = e.currentTarget.getAttribute("data-link");
         navigator.clipboard?.writeText(link);
-        if (onToast) onToast("Ссылка на Kahoot-комнату скопирована! Отправь её в чат группы.", "success");
+        if (onToast) onToast("Ссылка на комнату БЛИЦ скопирована! Отправь её в чат группы.", "success");
       });
       return;
     }
@@ -581,7 +581,7 @@
       container.innerHTML = `
         <div class="card" style="text-align:center;">
           <div style="font-size:2.8rem; margin-bottom:6px;">🏆</div>
-          <h1 class="page-title">Финальный пьедестал Kahoot-Баттла!</h1>
+          <h1 class="page-title">Финальный пьедестал БЛИЦ!</h1>
           <p class="page-desc" style="margin-bottom:22px;">Предмет: <strong>${escapeHtml(r.subject)}</strong> • Вопросов: ${r.questions.length}</p>
 
           <div class="kahoot-podium">
@@ -623,7 +623,7 @@
 
           <div style="margin-top: 24px;">
             <button type="button" class="btn btn-primary btn-lg" id="kahootLeaveBtn">
-              🎮 Вернуться в лобби баттлов
+              ⚡ Вернуться в лобби БЛИЦ
             </button>
           </div>
         </div>

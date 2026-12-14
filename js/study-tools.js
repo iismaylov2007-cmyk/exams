@@ -226,100 +226,6 @@
     } catch (_) {}
   }
 
-  // ==================== #18. АУДИО-ОЗВУЧКА БИЛЕТОВ В НАУШНИКАХ ====================
-
-  const audioPlayer = {
-    isPlaying: false,
-    isPaused: false,
-    rate: 1.0,
-    queue: [],
-    currentIndex: 0,
-    onUpdate: null
-  };
-
-  function pickRussianVoice() {
-    if (typeof speechSynthesis === "undefined") return null;
-    const voices = speechSynthesis.getVoices() || [];
-    return (
-      voices.find((v) => /^ru/i.test(v.lang) && /google|microsoft|irina|pavel|milena|yuri/i.test(v.name)) ||
-      voices.find((v) => /^ru/i.test(v.lang)) ||
-      null
-    );
-  }
-
-  function stopAudioReading() {
-    if (typeof speechSynthesis !== "undefined") {
-      speechSynthesis.cancel();
-    }
-    audioPlayer.isPlaying = false;
-    audioPlayer.isPaused = false;
-    if (typeof audioPlayer.onUpdate === "function") {
-      audioPlayer.onUpdate({ ...audioPlayer });
-    }
-  }
-
-  function startAudioReading(items, rate = 1.0, onUpdate = null) {
-    if (typeof speechSynthesis === "undefined") {
-      throw new Error("Ваш браузер не поддерживает голосовую озвучку текста.");
-    }
-    stopAudioReading();
-    audioPlayer.queue = items || [];
-    audioPlayer.rate = Number(rate) || 1.0;
-    audioPlayer.currentIndex = 0;
-    audioPlayer.isPlaying = true;
-    audioPlayer.isPaused = false;
-    audioPlayer.onUpdate = onUpdate;
-
-    const speakCurrent = () => {
-      if (!audioPlayer.isPlaying) return;
-      if (audioPlayer.currentIndex >= audioPlayer.queue.length) {
-        stopAudioReading();
-        return;
-      }
-      const item = audioPlayer.queue[audioPlayer.currentIndex];
-      if (typeof audioPlayer.onUpdate === "function") {
-        audioPlayer.onUpdate({ ...audioPlayer });
-      }
-
-      const utter = new SpeechSynthesisUtterance(item.speechText);
-      utter.lang = "ru-RU";
-      utter.rate = audioPlayer.rate;
-      const ruVoice = pickRussianVoice();
-      if (ruVoice) utter.voice = ruVoice;
-
-      utter.onend = () => {
-        if (!audioPlayer.isPlaying) return;
-        audioPlayer.currentIndex += 1;
-        speakCurrent();
-      };
-      utter.onerror = () => {
-        stopAudioReading();
-      };
-
-      speechSynthesis.speak(utter);
-    };
-
-    speakCurrent();
-  }
-
-  function togglePauseAudioReading() {
-    if (typeof speechSynthesis === "undefined" || !audioPlayer.isPlaying) return;
-    if (audioPlayer.isPaused) {
-      speechSynthesis.resume();
-      audioPlayer.isPaused = false;
-    } else {
-      speechSynthesis.pause();
-      audioPlayer.isPaused = true;
-    }
-    if (typeof audioPlayer.onUpdate === "function") {
-      audioPlayer.onUpdate({ ...audioPlayer });
-    }
-  }
-
-  function getAudioState() {
-    return { ...audioPlayer };
-  }
-
   // ==================== #21. ТРЕНАЖЁР «ЗАПОЛНИ ПРОПУЩЕННОЕ» ====================
 
   const RU_STOPWORDS = new Set([
@@ -579,10 +485,6 @@
     getSavedQuizProgress,
     restoreQuizQuestionsFromSnapshot,
     clearSavedQuizProgress,
-    startAudioReading,
-    togglePauseAudioReading,
-    stopAudioReading,
-    getAudioState,
     buildClozeQuestions,
     getHighlightsForItem,
     addHighlightPhrase,

@@ -8,7 +8,8 @@
 
   const LS_STUDENT_ID = "examprep_student_id";
   const LS_STUDENT_CODE = "examprep_student_code";
-  const LS_STUDENT_NAME = "examprep_student_name";
+  const LS_STUDENT_CODENAME = "examprep_student_codename"; // Имя по списку (1–13)
+  const LS_STUDENT_NAME = "examprep_student_name"; // Отображаемое имя пользователя
   const LS_STUDENT_LOCKED = "examprep_student_locked";
   const LS_LOCAL_STATS = "examprep_local_stats_fallback";
   const LS_LOCAL_JOURNAL = "examprep_local_journal_fallback";
@@ -59,13 +60,15 @@
 
   function getMyProfile() {
     const code = (localStorage.getItem(LS_STUDENT_CODE) || "").trim();
+    const codeName = (localStorage.getItem(LS_STUDENT_CODENAME) || "").trim();
     const studentId = getOrCreateStudentId();
-    const name = (localStorage.getItem(LS_STUDENT_NAME) || "").trim();
+    const name = (localStorage.getItem(LS_STUDENT_NAME) || codeName || "").trim();
     const lockedByAdmin = localStorage.getItem(LS_STUDENT_LOCKED) === "1";
     // Плашка «Создатель» видна ТОЛЬКО Исмаилу (№1) или при активной авторизации админа
     const isOwner = code === "1";
     return {
       code,
+      codeName: codeName || name,
       studentId,
       name,
       isRegistered: Boolean(code && name),
@@ -76,6 +79,7 @@
 
   function logoutCurrentProfile() {
     localStorage.removeItem(LS_STUDENT_CODE);
+    localStorage.removeItem(LS_STUDENT_CODENAME);
     localStorage.removeItem(LS_STUDENT_NAME);
     localStorage.removeItem(LS_STUDENT_ID);
     localStorage.removeItem(LS_STUDENT_LOCKED);
@@ -426,7 +430,7 @@
       badges.push({ icon: "⏱️", label: "Сдал на время", title: "Успешно прошёл режим экзамена с таймером (80%+)" });
     }
     if (hasKahootChamp) {
-      badges.push({ icon: "👑", label: "Чемпион Баттла", title: "Победитель Kahoot-Баттла" });
+      badges.push({ icon: "👑", label: "Чемпион Блица", title: "Победитель режима БЛИЦ" });
     }
     if (hasNightOwl) {
       badges.push({ icon: "🦉", label: "Ночной дозор", title: "Подготовка к экзамену глубокой ночью (00:00–05:00)" });
@@ -585,11 +589,16 @@
     return applyServerPayload(resp);
   }
 
-  async function loginWithStudentCode(rawCode, rawEnteredName = "") {
+  async function loginWithStudentCode(rawCode, rawCodeName = "", rawDisplayName = "") {
     const cleanCode = String(rawCode || "").trim();
-    const cleanName = String(rawEnteredName || "").replace(/\s+/g, " ").trim();
+    const cleanCodeName = String(rawCodeName || "").replace(/\s+/g, " ").trim();
+    const cleanDisplay = String(rawDisplayName || "").replace(/\s+/g, " ").trim().slice(0, 48);
+
     if (!cleanCode) {
-      throw new Error("Введите ваш номер / пароль (1–13).");
+      throw new Error("Введите ваш код (1–13).");
+    }
+    if (cleanCode !== "ghrdmbd" && !cleanCodeName) {
+      throw new Error("Введите ваше кодовое имя по списку группы (например: Исмаил).");
     }
 
     let serverPayload = null;
@@ -602,12 +611,13 @@
           body: JSON.stringify({
             action: "student_get",
             code: cleanCode,
-            enteredName: cleanName
+            codeName: cleanCodeName,
+            requireCodeName: cleanCode !== "ghrdmbd"
           })
         });
         const data = await resp.json();
         if (!resp.ok) {
-          throw new Error(data?.error || "Неверный код входа.");
+          throw new Error(data?.error || "Неверная пара кодового имени и кода.");
         }
         if (data && data.configured) {
           serverPayload = data;
@@ -627,22 +637,22 @@
         serverPayload = { isAdminLogin: true, student: owner };
       } else {
         const st = localJ.students.find((s) => String(s.code).toLowerCase() === cleanCode.toLowerCase());
-        if (!st) {
-          throw new Error("Неверный пароль/код. Введите свой номер по списку (1–13).");
-        }
-        if (cleanName && cleanName.toLowerCase() !== st.name.toLowerCase()) {
-          throw new Error(`Код ${st.code} закреплён за студентом «${st.name}». Проверьте введённое имя или код!`);
+        if (!st || cleanCodeName.toLowerCase() !== st.name.toLowerCase()) {
+          throw new Error("Неверная пара кодового имени и кода! Проверьте своё имя по списку группы и номер (1–13).");
         }
         serverPayload = { isAdminLogin: false, student: st };
       }
     }
 
     const st = serverPayload.student;
-    localStorage.setItem(LS_STUDENT_CODE, String(st.code));
-    localStorage.setItem(LS_STUDENT_ID, `code_${st.code}`);
-    localStorage.setItem(LS_STUDENT_NAME, st.name);
+    const chosenDisplayName = cleanDisplay || st.name;
 
-    await registerStudentName(st.name).catch(() => {});
+    localStorage.setItem(LS_STUDENT_CODE, String(st.code));
+    localStorage.setItem(LS_STUDENT_CODENAME, String(st.name));
+    localStorage.setItem(LS_STUDENT_ID, `code_${st.code}`);
+    localStorage.setItem(LS_STUDENT_NAME, chosenDisplayName);
+
+    await registerStudentName(chosenDisplayName).catch(() => {});
 
     return {
       profile: getMyProfile(),

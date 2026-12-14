@@ -1575,25 +1575,6 @@ mark.user-hl {
   50% { opacity: 0.6; }
 }
 
-/* Аудиоплеер озвучки билетов (#18) */
-.audio-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 12px 16px;
-  border-radius: var(--radius-md);
-  background: var(--open-soft);
-  border: 1px solid var(--border);
-  margin-bottom: 16px;
-}
-
-.ticket-question-block.speaking-now {
-  border-color: var(--open-accent);
-  box-shadow: 0 0 0 2px var(--open-soft);
-}
-
 /* Тренажёр «Заполни пропущенное» (#21) */
 .cloze-word-bank {
   display: flex;

@@ -323,9 +323,6 @@
   // ==================== ГЛАВНЫЙ РЕНДЕР ====================
 
   function render() {
-    if (state.mode !== "viewer" || !["open_read_tickets", "open_read_questions"].includes(state.viewerSubscreen)) {
-      window.StudyTools?.stopAudioReading();
-    }
     if (state.mode !== "viewer" || state.viewerSubscreen !== "closed_quiz") {
       stopExamSimTimer();
     }
@@ -480,7 +477,7 @@
       <div class="page-header">
         <div>
           <h1 class="page-title">Список предметов и экзаменов</h1>
-          <p class="page-desc">Выберите предмет для чтения, тренировки, экзамена на время или Kahoot-баттла.</p>
+          <p class="page-desc">Выберите предмет для чтения, тренировки, экзамена на время или режима БЛИЦ.</p>
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
           <button type="button" class="btn btn-secondary btn-sm" id="btnCacheAllOffline" title="Сохранить все предметы в память телефона для работы в метро и аудитории без интернета">
@@ -583,7 +580,7 @@
                               ? `<span>🎟️ Билетов: <strong>${t.ticketCount}</strong> (по ${t.questionsPerTicket || 5} вопр.)</span>`
                               : `<span>❓ Общий список вопросов: <strong>${t.questionCount}</strong></span>`
                           }
-                          <span>🤖 ИИ + 🎧 Аудио + 🧩 Пропуски</span>
+                          <span>🤖 ИИ-экзаменатор + 🧩 Пропуски</span>
                         </div>
                       </div>
                       <span class="btn btn-open btn-sm">Открыть →</span>
@@ -701,7 +698,7 @@
           </p>
         </div>
         <button type="button" class="btn btn-open" id="btnLaunchKahootForTest">
-          🎮 Kahoot-Баттл по предмету
+          ⚡ БЛИЦ по предмету
         </button>
       </div>
 
@@ -1885,8 +1882,8 @@
             ? `
               <button type="button" class="action-tile" id="btnOpenReadTickets">
                 <span class="action-tile-icon">📚</span>
-                <span class="action-tile-title">Читать и слушать билеты 🎧</span>
-                <span class="action-tile-desc">Конспект всех билетов с аудио-озвучкой в наушниках и маркером-текстовыделителем 🖍️.</span>
+                <span class="action-tile-title">Читать все билеты подряд</span>
+                <span class="action-tile-desc">Конспект всех билетов с эталонными ответами и маркером-текстовыделителем 🖍️.</span>
               </button>
 
               <button type="button" class="action-tile" id="btnOpenRandomTicket">
@@ -1904,8 +1901,8 @@
             : `
               <button type="button" class="action-tile" id="btnOpenReadAllQuestions">
                 <span class="action-tile-icon">📚</span>
-                <span class="action-tile-title">Читать и слушать вопросы 🎧</span>
-                <span class="action-tile-desc">Просмотр всех ${t.questions.length} вопросов с аудио-озвучкой в наушниках и маркером 🖍️.</span>
+                <span class="action-tile-title">Читать все вопросы и ответы</span>
+                <span class="action-tile-desc">Просмотр всех ${t.questions.length} вопросов с эталонными ответами и маркером 🖍️.</span>
               </button>
 
               <button type="button" class="action-tile" id="btnOpenRandomFive">
@@ -1929,8 +1926,8 @@
         </button>
 
         <button type="button" class="action-tile" id="btnOpenAiBlitzRandom">
-          <span class="action-tile-icon">⚡</span>
-          <span class="action-tile-title">Быстрый блиц-тест от ИИ</span>
+          <span class="action-tile-icon">🤖</span>
+          <span class="action-tile-title">Мини-тест от ИИ по билету</span>
           <span class="action-tile-desc">ИИ за 3 секунды придумает 5 закрытых вопросов A–D по случайному билету для быстрой разминки!</span>
         </button>
       </div>
@@ -2102,65 +2099,6 @@
       .join("");
   }
 
-  // Панель аудиоплеера (#18) для экранов чтения открытых билетов и вопросов
-  function renderAudioBarHtml() {
-    const aud = window.StudyTools.getAudioState();
-    return `
-      <div class="audio-bar">
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <strong>🎧 Аудио-озвучка в наушниках:</strong>
-          ${
-            !aud.isPlaying
-              ? `<button type="button" class="btn btn-open btn-sm" id="btnStartAudioRead">▶️ Слушать вслух</button>`
-              : `
-                <button type="button" class="btn btn-primary btn-sm" id="btnPauseAudioRead">
-                  ${aud.isPaused ? "▶️ Продолжить" : "⏸️ Пауза"}
-                </button>
-                <button type="button" class="btn btn-danger btn-sm" id="btnStopAudioRead">⏹️ Стоп</button>
-                <span class="badge badge-open">Читаю вопрос ${aud.currentIndex + 1} из ${aud.queue.length}</span>
-              `
-          }
-        </div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span class="muted-text" style="font-size:0.82rem;">Скорость:</span>
-          <select id="audioSpeedSelect" class="select-control" style="width:auto; padding:4px 8px; font-size:0.84rem;">
-            <option value="1" ${state.audioSpeed === 1 ? "selected" : ""}>1.0x</option>
-            <option value="1.25" ${state.audioSpeed === 1.25 ? "selected" : ""}>1.25x</option>
-            <option value="1.5" ${state.audioSpeed === 1.5 ? "selected" : ""}>1.5x</option>
-          </select>
-        </div>
-      </div>
-    `;
-  }
-
-  function bindAudioBarControls(questionsOnPage, onRefresh) {
-    document.getElementById("audioSpeedSelect")?.addEventListener("change", (e) => {
-      state.audioSpeed = parseFloat(e.target.value) || 1.0;
-    });
-
-    document.getElementById("btnStartAudioRead")?.addEventListener("click", () => {
-      const speechItems = questionsOnPage.map((q, i) => ({
-        index: i,
-        speechText: `Вопрос ${i + 1}. ${q.question || ""}. Ответ: ${q.referenceAnswer || "Ответ не указан."}`
-      }));
-      try {
-        window.StudyTools.startAudioReading(speechItems, state.audioSpeed, () => {
-          onRefresh();
-        });
-      } catch (err) {
-        showToast(err.message || "Озвучка недоступна", "error");
-      }
-    });
-
-    document.getElementById("btnPauseAudioRead")?.addEventListener("click", () => {
-      window.StudyTools.togglePauseAudioReading();
-    });
-
-    document.getElementById("btnStopAudioRead")?.addEventListener("click", () => {
-      window.StudyTools.stopAudioReading();
-    });
-  }
-
   function renderOpenReadTicketsScreen(root) {
     const t = state.activeTest;
     const tickets = groupQuestionsIntoTickets(t);
@@ -2172,7 +2110,6 @@
     if (state.openReadTicketIdx < 0) state.openReadTicketIdx = 0;
 
     const currentTicket = tickets[state.openReadTicketIdx];
-    const aud = window.StudyTools.getAudioState();
 
     root.innerHTML = `
       <div class="page-header">
@@ -2198,15 +2135,13 @@
             🧩 Заполни пропущенное
           </button>
           <button type="button" class="btn btn-secondary btn-sm" id="blitzThisTicketBtn">
-            ⚡ Блиц-тест ИИ
+            🤖 Мини-тест ИИ
           </button>
           <button type="button" class="btn btn-open btn-sm" id="practiceThisTicketBtn">
             ✍️ Сдать билет ИИ
           </button>
         </div>
       </div>
-
-      ${renderAudioBarHtml()}
 
       <div class="card" style="padding: 14px 16px; margin-bottom: 18px;">
         <div style="font-size:0.84rem; font-weight:700; color:var(--text-secondary); margin-bottom:8px;">
@@ -2237,10 +2172,9 @@
             const refHtml =
               renderRichDisplay(q.referenceAnswerHtml, q.referenceAnswer, [], t.id, hlKey) ||
               "<em>Эталонный ответ не указан в документе.</em>";
-            const isSpeaking = aud.isPlaying && aud.currentIndex === qIdx;
 
             return `
-              <div class="ticket-question-block js-markable-card ${isSpeaking ? "speaking-now" : ""}" data-hlkey="${hlKey}">
+              <div class="ticket-question-block js-markable-card" data-hlkey="${hlKey}">
                 <div class="ticket-q-header">
                   <span class="badge badge-open">Вопрос ${qIdx + 1} (в базе №${q._globalNumber})</span>
                   <button
@@ -2277,12 +2211,10 @@
       </div>
     `;
 
-    bindAudioBarControls(currentTicket.questions, () => renderOpenReadTicketsScreen(root));
     bindMarkerSelectionInScope(root, t.id, () => renderOpenReadTicketsScreen(root));
     bindStarAndReportButtons(root, t, () => renderOpenReadTicketsScreen(root));
 
     document.getElementById("backFromReadTicketsBtn")?.addEventListener("click", () => {
-      window.StudyTools.stopAudioReading();
       state.viewerSubscreen = "open_hub";
       render();
     });
@@ -2298,7 +2230,6 @@
     });
 
     document.getElementById("clozeThisTicketBtn")?.addEventListener("click", () => {
-      window.StudyTools.stopAudioReading();
       const exs = window.StudyTools.buildClozeQuestions(currentTicket.questions);
       if (!exs.length) {
         showToast("В этом билете слишком мало текста в ответах для создания пропусков.", "error");
@@ -2312,7 +2243,6 @@
     });
 
     document.getElementById("blitzThisTicketBtn")?.addEventListener("click", async () => {
-      window.StudyTools.stopAudioReading();
       await launchAiBlitzFromOpenQuestions(
         currentTicket.questions,
         `Билет №${currentTicket.ticketNumber}`
@@ -2320,7 +2250,6 @@
     });
 
     document.getElementById("practiceThisTicketBtn")?.addEventListener("click", () => {
-      window.StudyTools.stopAudioReading();
       startOpenExamSession(
         `Экзаменационный билет №${currentTicket.ticketNumber}`,
         currentTicket.questions
@@ -2329,7 +2258,6 @@
 
     root.querySelectorAll(".js-switch-read-ticket").forEach((btn) => {
       btn.addEventListener("click", () => {
-        window.StudyTools.stopAudioReading();
         state.openReadTicketIdx = parseInt(btn.getAttribute("data-idx"), 10) || 0;
         renderOpenReadTicketsScreen(root);
       });
@@ -2337,7 +2265,6 @@
 
     document.getElementById("prevTicketReadBtn")?.addEventListener("click", () => {
       if (state.openReadTicketIdx > 0) {
-        window.StudyTools.stopAudioReading();
         state.openReadTicketIdx--;
         renderOpenReadTicketsScreen(root);
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2346,7 +2273,6 @@
 
     document.getElementById("nextTicketReadBtn")?.addEventListener("click", () => {
       if (state.openReadTicketIdx < tickets.length - 1) {
-        window.StudyTools.stopAudioReading();
         state.openReadTicketIdx++;
         renderOpenReadTicketsScreen(root);
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2375,7 +2301,6 @@
     if (state.readPage < 0) state.readPage = 0;
 
     const slice = filtered.slice(state.readPage * pageSize, (state.readPage + 1) * pageSize);
-    const aud = window.StudyTools.getAudioState();
 
     root.innerHTML = `
       <div class="page-header">
@@ -2411,23 +2336,20 @@
         </div>
       </div>
 
-      ${renderAudioBarHtml()}
-
       ${renderMiniPagesBarHtml(totalPages, state.readPage, filtered.length, pageSize, "js-open-q-page")}
 
       ${
         slice.length === 0
           ? `<div class="card"><p class="muted-text">По запросу ничего не найдено.</p></div>`
           : slice
-              .map((q, sIdx) => {
+              .map((q) => {
                 const hlKey = `oq_${q._globalNumber}`;
                 const refHtml =
                   renderRichDisplay(q.referenceAnswerHtml, q.referenceAnswer, [], t.id, hlKey) ||
                   "<em>Эталонный ответ не указан.</em>";
-                const isSpeaking = aud.isPlaying && aud.currentIndex === sIdx;
 
                 return `
-                  <div class="ticket-question-block js-markable-card ${isSpeaking ? "speaking-now" : ""}" data-hlkey="${hlKey}">
+                  <div class="ticket-question-block js-markable-card" data-hlkey="${hlKey}">
                     <div class="ticket-q-header">
                       <span class="badge badge-open">Вопрос №${q._globalNumber}</span>
                       <div style="display:flex; gap:6px;">
@@ -2462,12 +2384,10 @@
       ${renderMiniPagesBarHtml(totalPages, state.readPage, filtered.length, pageSize, "js-open-q-page")}
     `;
 
-    bindAudioBarControls(slice, () => renderOpenReadQuestionsScreen(root));
     bindMarkerSelectionInScope(root, t.id, () => renderOpenReadQuestionsScreen(root));
     bindStarAndReportButtons(root, t, () => renderOpenReadQuestionsScreen(root));
 
     document.getElementById("backFromOpenReadQBtn")?.addEventListener("click", () => {
-      window.StudyTools.stopAudioReading();
       state.viewerSubscreen = "open_hub";
       render();
     });
@@ -2496,7 +2416,6 @@
 
     root.querySelectorAll(".js-open-q-page").forEach((btn) => {
       btn.addEventListener("click", () => {
-        window.StudyTools.stopAudioReading();
         state.readPage = parseInt(btn.getAttribute("data-page"), 10) || 0;
         renderOpenReadQuestionsScreen(root);
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2505,7 +2424,6 @@
 
     root.querySelectorAll(".js-practice-one-from-read").forEach((btn) => {
       btn.addEventListener("click", () => {
-        window.StudyTools.stopAudioReading();
         const gnum = parseInt(btn.getAttribute("data-gnum"), 10) || 1;
         const qObj = t.questions[gnum - 1];
         if (qObj) {
@@ -5083,7 +5001,7 @@
         !stats.configured
           ? `
             <div class="card" style="border-left: 4px solid var(--warning); margin-bottom: 18px;">
-              <h3 style="margin-bottom: 6px;">⚙️ Как включить общую онлайн-синхронизацию (Статистика, Kahoot, Баннер и Репорты)</h3>
+              <h3 style="margin-bottom: 6px;">⚙️ Как включить общую онлайн-синхронизацию (Статистика, БЛИЦ, Журнал, Баннер и Репорты)</h3>
               <p class="muted-text" style="margin-bottom: 8px;">
                 Добавьте переменную <code>GITHUB_STATS_TOKEN</code> (ваш GitHub-токен с правом <strong>Account → Gists: Read and write</strong>) в разделе <strong>Environment Variables</strong> на Vercel и сделайте Redeploy.
               </p>
@@ -5091,7 +5009,7 @@
           `
           : `
             <div class="card" style="border-left: 4px solid var(--success); margin-bottom: 18px; padding: 14px 18px;">
-              <strong>✅ Облако группы активно!</strong> Статистика, Kahoot-баттлы, баннер экзаменов и репорты синхронизируются мгновенно.
+              <strong>✅ Облако группы активно!</strong> Статистика, БЛИЦ, журнал баллов, баннер экзаменов и репорты синхронизируются мгновенно.
             </div>
           `
       }
@@ -5207,14 +5125,16 @@
     const prof = window.ExamStats.getMyProfile();
     if (!prof.isRegistered && !state.isCreatorAuthed) {
       const modal = document.getElementById("studentWelcomeModal");
-      const nameInp = document.getElementById("studentWelcomeNameInput");
+      const codeNameInp = document.getElementById("studentWelcomeCodeNameInput");
       const codeInp = document.getElementById("studentWelcomeCodeInput");
+      const dispInp = document.getElementById("studentWelcomeDisplayNameInput");
       const errEl = document.getElementById("welcomeNameErrorMsg");
       if (errEl) errEl.classList.add("hidden");
-      if (nameInp) nameInp.value = prof.name || "";
+      if (codeNameInp) codeNameInp.value = "";
       if (codeInp) codeInp.value = "";
+      if (dispInp) dispInp.value = prof.name || "";
       modal?.classList.remove("hidden");
-      setTimeout(() => (prof.name ? codeInp : nameInp)?.focus(), 60);
+      setTimeout(() => codeNameInp?.focus(), 60);
     }
   }
 
@@ -5331,15 +5251,48 @@
       }
     });
 
-    // Модалка профиля студента (кнопка Выйти / Сменить код)
+    // Модалка профиля студента (смена отображаемого имени / выход)
     document.getElementById("studentHeaderPill")?.addEventListener("click", () => {
       const prof = window.ExamStats.getMyProfile();
       const nm = document.getElementById("profileModalNameText");
       const cd = document.getElementById("profileModalCodeText");
+      const dispInp = document.getElementById("profileDisplayNameInput");
+      const saveBtn = document.getElementById("saveProfileDisplayNameBtn");
+      const lockedHint = document.getElementById("profileLockedHint");
+
       if (nm) nm.textContent = prof.name || "Студент";
-      if (cd) cd.textContent = `Личный номер в группе: #${prof.code || "—"}`;
+      if (cd) cd.textContent = `По списку группы: #${prof.code || "—"} (${prof.codeName || prof.name})`;
+      if (dispInp) {
+        dispInp.value = prof.name || "";
+        dispInp.disabled = Boolean(prof.lockedByAdmin);
+      }
+      if (saveBtn) saveBtn.disabled = Boolean(prof.lockedByAdmin);
+      if (lockedHint) lockedHint.classList.toggle("hidden", !prof.lockedByAdmin);
       document.getElementById("studentProfileModal")?.classList.remove("hidden");
     });
+
+    document.getElementById("saveProfileDisplayNameBtn")?.addEventListener("click", async () => {
+      const dispInp = document.getElementById("profileDisplayNameInput");
+      const btn = document.getElementById("saveProfileDisplayNameBtn");
+      const val = (dispInp?.value || "").trim();
+      if (val.length < 2) {
+        showToast("Отображаемое имя должно содержать минимум 2 символа.", "error");
+        return;
+      }
+      if (btn) btn.disabled = true;
+      try {
+        const updated = await window.ExamStats.registerStudentName(val);
+        document.getElementById("profileModalNameText").textContent = updated.name;
+        updateModeHeaderUI();
+        if (state.mode === "stats" || state.mode === "journal") render();
+        showToast(`Отображаемое имя обновлено: ${updated.name}`, "success");
+      } catch (err) {
+        showToast(err.message || "Не удалось обновить имя", "error");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+
     document.getElementById("closeProfileModalBtn")?.addEventListener("click", () => {
       document.getElementById("studentProfileModal")?.classList.add("hidden");
     });
@@ -5352,20 +5305,22 @@
       }
     });
 
-    // Форма единого первого входа по имени и коду (1–13)
+    // Форма ПЕРВОГО входа: Кодовое имя + Код (1–13) + Отображаемое имя
     document.getElementById("studentWelcomeForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const nameInput = document.getElementById("studentWelcomeNameInput");
+      const codeNameInput = document.getElementById("studentWelcomeCodeNameInput");
       const codeInput = document.getElementById("studentWelcomeCodeInput");
+      const displayInput = document.getElementById("studentWelcomeDisplayNameInput");
       const errEl = document.getElementById("welcomeNameErrorMsg");
       const submitBtn = document.getElementById("welcomeSubmitBtn");
 
-      const nameVal = (nameInput?.value || "").trim();
+      const codeNameVal = (codeNameInput?.value || "").trim();
       const codeVal = (codeInput?.value || "").trim();
+      const displayVal = (displayInput?.value || "").trim();
 
-      if (!codeVal) {
+      if (!codeVal || (codeVal !== CREATOR_PASSWORD && !codeNameVal)) {
         if (errEl) {
-          errEl.textContent = "Пожалуйста, введи свой код (1–13).";
+          errEl.textContent = "Укажи своё кодовое имя по списку и код (1–13).";
           errEl.classList.remove("hidden");
         }
         return;
@@ -5374,7 +5329,7 @@
       errEl?.classList.add("hidden");
       if (submitBtn) submitBtn.disabled = true;
       try {
-        const res = await window.ExamStats.loginWithStudentCode(codeVal, nameVal);
+        const res = await window.ExamStats.loginWithStudentCode(codeVal, codeNameVal, displayVal);
         if (res.isAdminLogin) {
           state.isCreatorAuthed = true;
           sessionStorage.setItem("examprep_creator_authed", "1");
@@ -5382,10 +5337,10 @@
         closeStudentWelcomeModal();
         updateModeHeaderUI();
         render();
-        showToast(`Привет, ${res.profile.name}!`, "success");
+        showToast(`Добро пожаловать, ${res.profile.name}!`, "success");
       } catch (err) {
         if (errEl) {
-          errEl.textContent = err.message || "Неверный код или имя.";
+          errEl.textContent = err.message || "Неверная пара кодового имени и кода.";
           errEl.classList.remove("hidden");
         }
       } finally {
