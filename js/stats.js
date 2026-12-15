@@ -290,6 +290,19 @@
     const profile = getMyProfile();
     const studentName = profile.name || "Гость";
     const now = new Date().toISOString();
+
+    // Снимаем список уже открытых достижений ДО записи новой попытки
+    const seenStorageKey = `examprep_seen_ach_${profile.studentId}`;
+    let seenIds = [];
+    try {
+      seenIds = JSON.parse(localStorage.getItem(seenStorageKey) || "[]");
+      if (!Array.isArray(seenIds)) seenIds = [];
+    } catch (_) {
+      seenIds = [];
+    }
+    const beforeBadges = computeAchievementsAndStreak(getMyCombinedAttempts(profile.studentId)).badges;
+    const knownBeforeSet = new Set([...seenIds, ...beforeBadges.map((b) => b.id)]);
+
     const score = Math.max(0, Math.round((Number(attemptInfo.score) || 0) * 100) / 100);
     const maxScore = Math.max(0.1, Math.round((Number(attemptInfo.maxScore) || 1) * 100) / 100);
     const percent = Math.min(100, Math.max(0, Math.round((score / maxScore) * 100)));
@@ -308,6 +321,7 @@
       isDraft,
       isExamSim: Boolean(attemptInfo.isExamSim),
       isKahootWin: Boolean(attemptInfo.isKahootWin),
+      isBlitzMatch: Boolean(attemptInfo.isBlitzMatch),
       score,
       maxScore,
       percent,
@@ -349,30 +363,175 @@
     }
     writeLocalFallbackStats(local);
 
-    const resp = await apiStatsCall("POST", {
-      action: "record_attempt",
-      attempt: payload
-    });
-    return applyServerPayload(resp);
+    let updatedStats = cachedStats;
+    try {
+      const resp = await apiStatsCall("POST", {
+        action: "record_attempt",
+        attempt: payload
+      });
+      updatedStats = applyServerPayload(resp);
+    } catch (err) {
+      updatedStats = applyServerPayload({ configured: false });
+    }
+
+    // Проверяем, открылись ли новые ачивки после этой попытки, и запускаем праздничную анимацию!
+    const afterBadges = computeAchievementsAndStreak(getMyCombinedAttempts(profile.studentId)).badges;
+    const newlyUnlocked = afterBadges.filter((b) => !knownBeforeSet.has(b.id));
+    try {
+      const mergedSeen = Array.from(new Set([...knownBeforeSet, ...afterBadges.map((b) => b.id)]));
+      localStorage.setItem(seenStorageKey, JSON.stringify(mergedSeen));
+    } catch (_) {}
+
+    if (newlyUnlocked.length > 0 && typeof global.onAchievementsUnlocked === "function") {
+      setTimeout(() => {
+        try {
+          global.onAchievementsUnlocked(newlyUnlocked);
+        } catch (_) {}
+      }, 180);
+    }
+
+    return updatedStats;
   }
 
-  // ==================== АЧИВКИ И УДАРНЫЙ РЕЖИМ 🔥 (#12) ====================
+  // ==================== 15 ДОСТИЖЕНИЙ (АЧИВОК) И УДАРНЫЙ РЕЖИМ 🔥 ====================
+
+  const ACHIEVEMENTS_CATALOG = [
+    {
+      id: "first_step",
+      icon: "🚀",
+      label: "Первый шаг",
+      title: "Завершить свою первую тренировку или экзамен на портале"
+    },
+    {
+      id: "good_start",
+      icon: "⭐",
+      label: "Уверенный зачёт",
+      title: "Набрать 80% и выше на тесте от 10 вопросов"
+    },
+    {
+      id: "sniper",
+      icon: "🎯",
+      label: "Снайпер",
+      title: "100% точность без единой ошибки на тесте от 20 вопросов"
+    },
+    {
+      id: "flawless_3",
+      icon: "💎",
+      label: "Триумвират",
+      title: "Трижды сдать тест на безупречные 100% (от 10 вопросов)"
+    },
+    {
+      id: "streak_2",
+      icon: "🔥",
+      label: "В ритме",
+      title: "Готовиться к экзаменам 2 дня подряд"
+    },
+    {
+      id: "streak_5",
+      icon: "⚡",
+      label: "Несгибаемый",
+      title: "Ударная серия подготовки 5 дней подряд"
+    },
+    {
+      id: "marathon_100",
+      icon: "📚",
+      label: "Марафонец",
+      title: "Прорешать массивный тест от 100 вопросов за один заход"
+    },
+    {
+      id: "veteran_10",
+      icon: "🏅",
+      label: "Завсегдатай",
+      title: "Завершить 10 тренировок или экзаменационных попыток"
+    },
+    {
+      id: "titan_500",
+      icon: "🏛️",
+      label: "Титан знаний",
+      title: "Дать суммарно более 500 правильных ответов"
+    },
+    {
+      id: "polymath_3",
+      icon: "🌐",
+      label: "Эрудит курса",
+      title: "Потренироваться минимум по 3 разным предметам"
+    },
+    {
+      id: "ai_apprentice",
+      icon: "🤖",
+      label: "Диалог с ИИ",
+      title: "Сдать первый устный билет или вопрос ИИ-экзаменатору"
+    },
+    {
+      id: "ai_master",
+      icon: "🧠",
+      label: "Покоритель ИИ",
+      title: "Набрать 88%+ у строгого университетского ИИ-экзаменатора"
+    },
+    {
+      id: "timed_pro",
+      icon: "⏱️",
+      label: "Хладнокровие",
+      title: "Успешно пройти экзамен с таймером на 80% и выше"
+    },
+    {
+      id: "blitz_champ",
+      icon: "👑",
+      label: "Чемпион БЛИЦА",
+      title: "Занять 1-е место на БЛИЦ-Арене"
+    },
+    {
+      id: "night_owl",
+      icon: "🦉",
+      label: "Ночной дозор",
+      title: "Готовиться к сессии глубокой ночью (с 00:00 до 05:00)"
+    }
+  ];
+
+  function getMyCombinedAttempts(studentId) {
+    const sid = studentId || getOrCreateStudentId();
+    const personalLocal = readMyPersonalHistory().filter((a) => !a.studentId || a.studentId === sid);
+    const serverMine = (cachedStats.attempts || []).filter((a) => a.studentId === sid);
+    const localFallbackMine = (readLocalFallbackStats().attempts || []).filter((a) => a.studentId === sid);
+
+    const map = new Map();
+    for (const item of [...serverMine, ...localFallbackMine, ...personalLocal]) {
+      const key = `${(item.completedAt || "").slice(0, 16)}_${item.subject}_${item.score}_${item.totalQuestions || 0}`;
+      if (!map.has(key)) map.set(key, item);
+    }
+    return Array.from(map.values());
+  }
 
   function computeAchievementsAndStreak(attemptsList) {
     if (!Array.isArray(attemptsList) || attemptsList.length === 0) {
-      return { streakDays: 0, badges: [] };
+      return {
+        streakDays: 0,
+        badges: [],
+        catalog: ACHIEVEMENTS_CATALOG.map((c) => ({ ...c, unlocked: false }))
+      };
     }
 
-    // Считаем дни подряд (streak) по локальным датам YYYY-MM-DD
     const daySet = new Set();
+    const subjectSet = new Set();
+    let totalCorrectAnswers = 0;
+    let flawless10Count = 0;
+    let hasGoodStart = false;
     let hasSniper = false;
     let hasNightOwl = false;
     let hasMarathon = false;
+    let hasAiApprentice = false;
     let hasAiMaster = false;
     let hasKahootChamp = false;
     let hasExamPro = false;
 
     for (const a of attemptsList) {
+      const qTotal = Number(a.totalQuestions) || 0;
+      const qRight = Number(a.correctCount) || 0;
+      const pct = Number(a.percent) || 0;
+
+      totalCorrectAnswers += qRight;
+      if (a.subject) subjectSet.add(String(a.subject).trim().toLowerCase());
+
       if (a.completedAt) {
         const d = new Date(a.completedAt);
         if (!isNaN(d.getTime())) {
@@ -382,16 +541,36 @@
           if (hr >= 0 && hr < 5) hasNightOwl = true;
         }
       }
-      if (a.percent === 100 && (Number(a.totalQuestions) || 0) >= 25) hasSniper = true;
-      if ((Number(a.totalQuestions) || 0) >= 100) hasMarathon = true;
-      if (a.testType === "open" && a.percent >= 88) hasAiMaster = true;
+
+      if (pct >= 80 && (qTotal >= 10 || a.testType === "open")) hasGoodStart = true;
+      if (pct === 100 && qTotal >= 20) hasSniper = true;
+      if (pct === 100 && qTotal >= 10) flawless10Count++;
+      if (qTotal >= 100) hasMarathon = true;
+      if (a.testType === "open") hasAiApprentice = true;
+      if (a.testType === "open" && pct >= 88) hasAiMaster = true;
       if (a.isKahootWin) hasKahootChamp = true;
-      if (a.isExamSim && a.percent >= 80) hasExamPro = true;
+      if (a.isExamSim && pct >= 80) hasExamPro = true;
     }
 
     const sortedDays = Array.from(daySet).sort().reverse();
     let streakDays = 0;
+    let maxHistoricalStreak = 0;
+
     if (sortedDays.length > 0) {
+      // Максимальная серия в истории
+      let curRun = 1;
+      maxHistoricalStreak = 1;
+      for (let i = 1; i < sortedDays.length; i++) {
+        const dPrev = new Date(sortedDays[i - 1] + "T12:00:00");
+        const dCur = new Date(sortedDays[i] + "T12:00:00");
+        if (Math.round((dPrev - dCur) / 86400000) === 1) {
+          curRun++;
+          if (curRun > maxHistoricalStreak) maxHistoricalStreak = curRun;
+        } else {
+          curRun = 1;
+        }
+      }
+
       const today = new Date();
       const todayYmd = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
       const yest = new Date(today.getTime() - 86400000);
@@ -413,30 +592,38 @@
       }
     }
 
-    const badges = [];
-    if (streakDays >= 2) {
-      badges.push({ icon: "🔥", label: `${streakDays} дн.`, title: `Готовится ${streakDays} дн. подряд!` });
-    }
-    if (hasSniper) {
-      badges.push({ icon: "🎯", label: "Снайпер", title: "100% точность на тесте от 25 вопросов" });
-    }
-    if (hasMarathon) {
-      badges.push({ icon: "📚", label: "Марафонец", title: "Прорешал тест от 100 вопросов за раз" });
-    }
-    if (hasAiMaster) {
-      badges.push({ icon: "🤖", label: "Покоритель ИИ", title: "Набрал 88%+ у строгого ИИ-экзаменатора" });
-    }
-    if (hasExamPro) {
-      badges.push({ icon: "⏱️", label: "Сдал на время", title: "Успешно прошёл режим экзамена с таймером (80%+)" });
-    }
-    if (hasKahootChamp) {
-      badges.push({ icon: "👑", label: "Чемпион Блица", title: "Победитель режима БЛИЦ" });
-    }
-    if (hasNightOwl) {
-      badges.push({ icon: "🦉", label: "Ночной дозор", title: "Подготовка к экзамену глубокой ночью (00:00–05:00)" });
-    }
+    const unlockedMap = {
+      first_step: attemptsList.length >= 1,
+      good_start: hasGoodStart,
+      sniper: hasSniper,
+      flawless_3: flawless10Count >= 3,
+      streak_2: Math.max(streakDays, maxHistoricalStreak) >= 2,
+      streak_5: Math.max(streakDays, maxHistoricalStreak) >= 5,
+      marathon_100: hasMarathon,
+      veteran_10: attemptsList.length >= 10,
+      titan_500: totalCorrectAnswers >= 500,
+      polymath_3: subjectSet.size >= 3,
+      ai_apprentice: hasAiApprentice,
+      ai_master: hasAiMaster,
+      timed_pro: hasExamPro,
+      blitz_champ: hasKahootChamp,
+      night_owl: hasNightOwl
+    };
 
-    return { streakDays, badges };
+    const catalog = ACHIEVEMENTS_CATALOG.map((item) => {
+      const unlocked = Boolean(unlockedMap[item.id]);
+      if (item.id === "streak_2" && streakDays >= 2) {
+        return {
+          ...item,
+          unlocked,
+          shortLabel: `${streakDays} дн.`
+        };
+      }
+      return { ...item, unlocked };
+    });
+
+    const badges = catalog.filter((c) => c.unlocked);
+    return { streakDays, badges, catalog };
   }
 
   // ==================== РЕПОРТЫ ОБ ОШИБКАХ (#19) И БАННЕР ОБЪЯВЛЕНИЙ (#7) ====================
@@ -820,7 +1007,7 @@
       if (isCorrect) {
         const speedRatio = Math.max(0, Math.min(1, 1 - elapsedMs / limitMs));
         player.streak = (player.streak || 0) + 1;
-        points = Math.round(500 + 500 * speedRatio) + Math.min(300, (player.streak - 1) * 100);
+        points = Math.round(100 + 50 * speedRatio) + Math.min(45, (player.streak - 1) * 15);
       } else {
         player.streak = 0;
       }
@@ -851,7 +1038,9 @@
 
   global.ExamStats = {
     DEFAULT_GROUP_STUDENTS,
+    ACHIEVEMENTS_CATALOG,
     getMyProfile,
+    getMyCombinedAttempts,
     logoutCurrentProfile,
     loginWithStudentCode,
     readLocalFallbackJournal,

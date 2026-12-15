@@ -221,6 +221,7 @@ def build_blitz_payload(source_items, count=5, include_schema=True):
                             f"По материалам ниже составь ровно {count} тестовых вопросов на русском языке.\n"
                             "У каждого вопроса должно быть ровно 4 варианта ответа (массив options из 4 строк БЕЗ букв A/B/C/D в начале) и индекс правильного ответа correctIndex (число от 0 до 3).\n"
                             "Проверяй ключевые определения, даты, формулы, факты и причинно-следственные связи.\n"
+                            "ВАЖНО для математики и физики: НЕ пиши программистские знаки !=, <=, >= и * и НЕ пиши alpha/beta латиницей — используй красивые математические символы Unicode (≠, ≤, ≥, →, ⇒, ∞, α, β, γ, λ, π, ·) и аккуратную запись индексов/степеней/дробей (например: \\frac{1}{n!}, \\sum_{n=0}^{+\\infty}, \\lim_{n \\to \\infty}, e^{\\alpha x}, C_{1}, k_{1} ≠ k_{2}).\n"
                             'Верни строго JSON: { "questions": [ { "text": "...", "options": ["...", "...", "...", "..."], "correctIndex": 0 } ] }\n\n'
                             f"МАТЕРИАЛ:\n{material}"
                         )
@@ -488,8 +489,10 @@ class PortalRequestHandler(http.server.SimpleHTTPRequestHandler):
             clean_qs = [
                 {
                     "number": q.get("number") or (idx + 1),
-                    "text": str(q.get("text") or "")[:600],
-                    "options": [str(o or "")[:260] for o in (q.get("options") or [])[:5]],
+                    "text": str(q.get("text") or "")[:1600],
+                    "textHtml": str(q.get("textHtml") or "")[:3600],
+                    "options": [str(o or "")[:450] for o in (q.get("options") or [])[:5]],
+                    "optionsHtml": [str(o or "")[:1200] for o in (q.get("optionsHtml") or [])[:5]],
                     "correctIndex": max(0, int(q.get("correctIndex") or 0)),
                 }
                 for idx, q in enumerate(raw_qs)
@@ -595,9 +598,9 @@ class PortalRequestHandler(http.server.SimpleHTTPRequestHandler):
                 pts = 0
                 if is_correct:
                     speed_ratio = max(0.0, min(1.0, 1.0 - (elapsed_ms / limit_ms)))
-                    base_pts = round(500 + 500 * speed_ratio)
+                    base_pts = round(100 + 50 * speed_ratio)
                     player["streak"] = int(player.get("streak") or 0) + 1
-                    streak_bonus = min(300, (player["streak"] - 1) * 100)
+                    streak_bonus = min(45, (player["streak"] - 1) * 15)
                     pts = base_pts + streak_bonus
                 else:
                     player["streak"] = 0

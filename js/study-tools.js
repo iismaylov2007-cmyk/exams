@@ -4,8 +4,6 @@
  * - #16. Режим «🧠 Умное покрытие 100% базы без повторов уже выученного»
  * - #2. Автосохранение незаконченного теста («▶️ Продолжить с того же вопроса»)
  * - #13. Выгрузка компактной шпаргалки для печати / PDF только по ошибкам или сложным вопросам
- * - #18. Аудио-озвучка открытых билетов и конспектов в наушниках (speechSynthesis)
- * - #21. Тренажёр «Заполни пропущенное» для дат, формул и ключевых терминов в открытых ответах
  * - #22. Личный маркер-текстовыделитель при чтении конспектов и тестов
  */
 
@@ -226,103 +224,6 @@
     } catch (_) {}
   }
 
-  // ==================== #21. ТРЕНАЖЁР «ЗАПОЛНИ ПРОПУЩЕННОЕ» ====================
-
-  const RU_STOPWORDS = new Set([
-    "которые", "который", "которая", "которое", "является", "являются",
-    "поэтому", "однако", "также", "только", "между", "через", "после",
-    "перед", "когда", "чтобы", "таким", "образом", "случае", "данный",
-    "данного", "данной", "именно", "более", "менее", "очень", "всегда",
-    "можно", "нужно", "должен", "должна", "может", "имеет", "вместе"
-  ]);
-
-  function buildClozeQuestions(openQuestions) {
-    const exercises = [];
-
-    for (const q of openQuestions || []) {
-      const refText = (q.referenceAnswer || "").trim();
-      if (refText.length < 30) continue;
-
-      // Собираем приоритетные слова из жирного выделения в referenceAnswerHtml + годы/числа + длинные термины
-      const boldCandidates = [];
-      if (q.referenceAnswerHtml) {
-        const bMatches = q.referenceAnswerHtml.matchAll(/<(?:b|strong|u)>([^<]{3,32})<\/(?:b|strong|u)>/gi);
-        for (const m of bMatches) {
-          const clean = m[1].trim().replace(/[.,;:!?()"]+$/g, "");
-          if (clean.length >= 3 && !/\n/.test(clean)) boldCandidates.push(clean);
-        }
-      }
-
-      // Разбиваем эталонный текст на токены (сохраняя пробелы и пунктуацию)
-      const tokens = refText.split(/([А-Яа-яЁёA-Za-z0-9\-]+)/);
-      const candidateIndices = [];
-
-      tokens.forEach((tok, tIdx) => {
-        if (tIdx % 2 !== 1) return; // не слово
-        const lower = tok.toLowerCase();
-        if (RU_STOPWORDS.has(lower)) return;
-
-        const isYearOrNum = /^\d{2,4}$/.test(tok);
-        const isInBold = boldCandidates.some((b) => b.toLowerCase() === lower);
-        const isCapitalTerm = tIdx > 1 && /^[А-ЯЁA-Z][а-яёa-z]{3,}$/.test(tok) && !/[.!?]\s*$/.test(tokens[tIdx - 1] || "");
-        const isLongTerm = tok.length >= 7;
-
-        let priority = 0;
-        if (isYearOrNum) priority = 4;
-        else if (isInBold) priority = 3;
-        else if (isCapitalTerm) priority = 2;
-        else if (isLongTerm) priority = 1;
-
-        if (priority > 0) {
-          candidateIndices.push({ tIdx, word: tok, priority });
-        }
-      });
-
-      if (candidateIndices.length === 0) continue;
-
-      // Отбираем до 6 несоседних ключевых слов с максимальным приоритетом
-      candidateIndices.sort((a, b) => b.priority - a.priority);
-      const chosenIndices = new Set();
-      const usedLower = new Set();
-
-      for (const cand of candidateIndices) {
-        if (chosenIndices.size >= 6) break;
-        const lw = cand.word.toLowerCase();
-        if (usedLower.has(lw)) continue;
-        // Избегаем двух пропусков подряд
-        if (chosenIndices.has(cand.tIdx - 2) || chosenIndices.has(cand.tIdx + 2)) continue;
-        chosenIndices.add(cand.tIdx);
-        usedLower.add(lw);
-      }
-
-      const blanks = [];
-      let blankCounter = 0;
-      const segments = [];
-
-      tokens.forEach((tok, tIdx) => {
-        if (chosenIndices.has(tIdx)) {
-          const bId = blankCounter++;
-          blanks.push({ index: bId, answer: tok });
-          segments.push({ isBlank: true, blankIndex: bId, answer: tok });
-        } else {
-          segments.push({ isBlank: false, text: tok });
-        }
-      });
-
-      exercises.push({
-        questionNumber: q._globalNumber || q.number || exercises.length + 1,
-        question: q.question,
-        questionHtml: q.questionHtml || "",
-        images: q.images || [],
-        segments,
-        blanks,
-        wordBank: shuffleArray(blanks.map((b) => b.answer))
-      });
-    }
-
-    return exercises;
-  }
-
   // ==================== #22. ЛИЧНЫЙ МАРКЕР-ТЕКСТОВЫДЕЛИТЕЛЬ ====================
 
   function getHighlightsForItem(testId, itemKey) {
@@ -485,7 +386,6 @@
     getSavedQuizProgress,
     restoreQuizQuestionsFromSnapshot,
     clearSavedQuizProgress,
-    buildClozeQuestions,
     getHighlightsForItem,
     addHighlightPhrase,
     removeHighlightPhrase,

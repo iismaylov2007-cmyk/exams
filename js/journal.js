@@ -59,7 +59,7 @@
   // Плавный переход цвета полоски пропусков от зелёного (130°) к красному (0°)
   function getAbsenceColor(absences, limit) {
     if (limit <= 0) {
-      return absences === 0 ? "hsl(135, 65%, 44%)" : "hsl(38, 90%, 50%)";
+      return absences === 0 ? "hsl(135, 65%, 44%)" : "hsl(210, 70%, 50%)";
     }
     if (absences > limit) {
       return "hsl(0, 82%, 52%)";
@@ -67,6 +67,145 @@
     const ratio = Math.max(0, Math.min(1, absences / limit));
     const hue = Math.round(130 * (1 - ratio));
     return `hsl(${hue}, 74%, 46%)`;
+  }
+
+  function pluralAbsencesRu(n) {
+    const absN = Math.abs(Number(n) || 0);
+    const mod10 = absN % 10;
+    const mod100 = absN % 100;
+    if (mod10 === 1 && mod100 !== 11) return "пропуск";
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "пропуска";
+    return "пропусков";
+  }
+
+  /**
+   * Информативная многоуровневая оценка состояния пропусков по предмету:
+   * показывает не просто «в норме», а насколько хорошо или тревожно обстоят дела с запасом лимита.
+   */
+  function evaluateSubjectAbsenceStatus(absences, limit) {
+    const abs = Math.max(0, Number(absences) || 0);
+    const lim = Math.max(0, Number(limit) || 0);
+
+    if (lim <= 0) {
+      if (abs === 0) {
+        return {
+          level: 0,
+          pillCls: "j-abs-pill-ideal",
+          pillText: "🌟 Идеально (0)",
+          detailText: "Ни одного пропуска — отличная посещаемость!"
+        };
+      }
+      return {
+        level: 1,
+        pillCls: "j-abs-pill-moderate",
+        pillText: `ℹ️ Отмечено: ${abs}`,
+        detailText: "Лимит пропусков по этому предмету пока не задан старостой."
+      };
+    }
+
+    const pct = Math.round((abs / lim) * 100);
+    const left = lim - abs;
+
+    if (abs === 0) {
+      return {
+        level: 0,
+        pillCls: "j-abs-pill-ideal",
+        pillText: "🌟 Идеально • 0%",
+        detailText: `Отлично! Ни одного пропуска — в запасе весь лимит (${lim} ${pluralAbsencesRu(lim)}).`
+      };
+    }
+
+    if (abs > lim) {
+      const over = abs - lim;
+      return {
+        level: 6,
+        pillCls: "j-abs-pill-critical",
+        pillText: `🚨 Перебор (+${over})!`,
+        detailText: `Плохо: лимит превышен на ${over} ${pluralAbsencesRu(over)} (${pct}% от нормы) — высокий риск недопуска!`
+      };
+    }
+
+    if (abs === lim) {
+      return {
+        level: 5,
+        pillCls: "j-abs-pill-danger",
+        pillText: "🛑 Лимит исчерпан • 100%",
+        detailText: `На грани: запаса больше нет (0 из ${lim}). Следующий пропуск станет превышением!`
+      };
+    }
+
+    if (left === 1 && lim >= 3) {
+      return {
+        level: 4,
+        pillCls: "j-abs-pill-highwarn",
+        pillText: `🔥 Опасно • ${pct}%`,
+        detailText: `Тревожно: остался последний допустимый пропуск (1 из ${lim} в запасе) — лучше не пропускать.`
+      };
+    }
+
+    if (abs / lim > 0.5) {
+      return {
+        level: 3,
+        pillCls: "j-abs-pill-warn",
+        pillText: `⚠️ Осторожно • ${pct}%`,
+        detailText: `Больше половины лимита уже позади: в запасе осталось всего ${left} ${pluralAbsencesRu(left)} из ${lim}.`
+      };
+    }
+
+    if (abs / lim >= 0.34) {
+      return {
+        level: 2,
+        pillCls: "j-abs-pill-moderate",
+        pillText: `👀 Умеренно • ${pct}%`,
+        detailText: `Приближаешься к середине лимита — ситуация под контролем, в запасе ещё ${left} ${pluralAbsencesRu(left)}.`
+      };
+    }
+
+    return {
+      level: 1,
+      pillCls: "j-abs-pill-good",
+      pillText: `✅ Хороший запас • ${pct}%`,
+      detailText: `Всё спокойно: израсходовано лишь ${pct}% лимита, в запасе ещё ${left} ${pluralAbsencesRu(left)}.`
+    };
+  }
+
+  function evaluateOverallAbsenceSummary(enrichedList) {
+    if (!enrichedList || enrichedList.length === 0) return null;
+    let overCnt = 0;
+    let zeroLeftCnt = 0;
+    let oneLeftCnt = 0;
+    let overHalfCnt = 0;
+    let moderateCnt = 0;
+    let totalAbs = 0;
+
+    for (const { absInfo, sb } of enrichedList) {
+      totalAbs += Math.max(0, Number(sb.absences) || 0);
+      if (absInfo.level === 6) overCnt++;
+      else if (absInfo.level === 5) zeroLeftCnt++;
+      else if (absInfo.level === 4) oneLeftCnt++;
+      else if (absInfo.level === 3) overHalfCnt++;
+      else if (absInfo.level === 2) moderateCnt++;
+    }
+
+    if (overCnt > 0) {
+      return { cls: "badge-danger", text: `🚨 Перебор лимита: ${overCnt} предм.` };
+    }
+    if (zeroLeftCnt > 0) {
+      return { cls: "badge-danger", text: `🛑 Запас 0 пропусков: ${zeroLeftCnt} предм.` };
+    }
+    if (oneLeftCnt > 0) {
+      return { cls: "badge-warning", text: `🔥 Остался 1 пропуск: ${oneLeftCnt} предм.` };
+    }
+    if (overHalfCnt > 0) {
+      return { cls: "badge-warning", text: `⚠️ Использовано >50% лимита: ${overHalfCnt} предм.` };
+    }
+    if (moderateCnt > 0) {
+      return { cls: "badge-closed", text: `👀 Умеренно по пропускам (${moderateCnt} предм.)` };
+    }
+    if (totalAbs === 0) {
+      return { cls: "badge-success", text: "🌟 Идеальная посещаемость (0 пропусков)" };
+    }
+    return { cls: "badge-success", text: "✅ Отличный запас по пропускам" };
   }
 
   function getGradeChipClass(g) {
@@ -809,19 +948,15 @@
 
     // Сводная аналитика по всем предметам студента
     let totalPtsSum = 0;
-    let overLimitCount = 0;
-    let onEdgeCount = 0;
 
     const enrichedSubjects = subjects.map((sb) => {
       const summary = calcSubjectSummary(sb);
+      const absInfo = evaluateSubjectAbsenceStatus(sb.absences, sb.absenceLimit);
       totalPtsSum += summary.totalPoints;
-      if (sb.absenceLimit > 0) {
-        if (sb.absences > sb.absenceLimit) overLimitCount++;
-        else if (sb.absences === sb.absenceLimit) onEdgeCount++;
-      }
-      return { sb, summary };
+      return { sb, summary, absInfo };
     });
 
+    const overallAbsSummary = evaluateOverallAbsenceSummary(enrichedSubjects);
     const avgAdmission =
       subjects.length > 0 ? (totalPtsSum / subjects.length).toFixed(1).replace(/\.0$/, "") : "0";
 
@@ -841,12 +976,8 @@
                 : ""
             }
             ${
-              overLimitCount > 0
-                ? `<span class="badge badge-danger">🚨 Превышен лимит: ${overLimitCount} предм.</span>`
-                : onEdgeCount > 0
-                ? `<span class="badge badge-warning">⚠️ На грани лимита: ${onEdgeCount} предм.</span>`
-                : subjects.length > 0
-                ? `<span class="badge badge-success">✓ Пропуски в норме</span>`
+              overallAbsSummary
+                ? `<span class="badge ${overallAbsSummary.cls}">${escapeHtml(overallAbsSummary.text)}</span>`
                 : ""
             }
           </div>
@@ -899,7 +1030,7 @@
           : `
             <div class="j-subjects-stack">
               ${enrichedSubjects
-                .map(({ sb, summary }) => {
+                .map(({ sb, summary, absInfo }) => {
                   const limit = sb.absenceLimit;
                   const abs = sb.absences;
                   const pct =
@@ -910,7 +1041,6 @@
                       : 0;
                   const barColor = getAbsenceColor(abs, limit);
                   const isOver = limit > 0 && abs > limit;
-                  const isEdge = limit > 0 && abs === limit;
                   const calcOpen = Boolean(state.openCalcs[sb.id]?.open);
 
                   const ptsBadgeCls =
@@ -927,22 +1057,19 @@
                         <span class="j-subj-type">${escapeHtml(getSubjectTypeLabel(sb.type))}</span>
                       </div>
 
-                      <!-- Пропуски -->
+                      <!-- Пропуски с подробной оценкой состояния -->
                       <div class="j-absence-block">
-                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:7px;">
                           <span style="font-size:0.95rem;">
                             Не был: <strong>${abs}</strong> ${limit > 0 ? `из ${limit}` : "(лимит не задан)"}
                           </span>
-                          ${
-                            isOver
-                              ? `<span class="badge badge-danger">Превышен лимит (+${abs - limit})!</span>`
-                              : isEdge
-                              ? `<span class="badge badge-warning">Лимит на грани (${abs}/${limit})</span>`
-                              : ""
-                          }
+                          <span class="j-abs-status-pill ${absInfo.pillCls}">${escapeHtml(absInfo.pillText)}</span>
                         </div>
                         <div class="j-absence-track">
                           <div class="j-absence-fill" style="width:${pct}%; background:${barColor};"></div>
+                        </div>
+                        <div class="j-abs-detail-note ${absInfo.pillCls}-note">
+                          ${escapeHtml(absInfo.detailText)}
                         </div>
                       </div>
 

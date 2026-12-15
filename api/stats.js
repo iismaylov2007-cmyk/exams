@@ -397,8 +397,10 @@ module.exports = async function handler(req, res) {
 
       const cleanQuestions = rawQuestions.map((q, idx) => ({
         number: q.number || idx + 1,
-        text: String(q.text || "").slice(0, 600),
-        options: (q.options || []).slice(0, 5).map((o) => String(o || "").slice(0, 260)),
+        text: String(q.text || "").slice(0, 1600),
+        textHtml: String(q.textHtml || "").slice(0, 3600),
+        options: (q.options || []).slice(0, 5).map((o) => String(o || "").slice(0, 450)),
+        optionsHtml: (q.optionsHtml || []).slice(0, 5).map((o) => String(o || "").slice(0, 1200)),
         correctIndex: Math.max(0, Number(q.correctIndex) || 0)
       }));
 
@@ -530,9 +532,9 @@ module.exports = async function handler(req, res) {
         let points = 0;
         if (isCorrect) {
           const speedRatio = Math.max(0, Math.min(1, 1 - elapsedMs / limitMs));
-          const basePts = Math.round(500 + 500 * speedRatio);
+          const basePts = Math.round(100 + 50 * speedRatio);
           player.streak = (player.streak || 0) + 1;
-          const streakBonus = Math.min(300, (player.streak - 1) * 100);
+          const streakBonus = Math.min(45, (player.streak - 1) * 15);
           points = basePts + streakBonus;
         } else {
           player.streak = 0;

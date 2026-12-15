@@ -1175,41 +1175,402 @@ body {
   margin-bottom: 0;
 }
 
-/* Отображение математических дробей из Word OMML */
+/* ==================== ОТОБРАЖЕНИЕ ФОРМУЛ КАК В MICROSOFT WORD (CAMBRIA MATH) ==================== */
 .math-expr {
-  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
-  font-size: 1.05em;
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+  font-size: 1.08em;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
 }
 
+.math-expr sub,
+.math-expr sup {
+  font-size: 0.72em;
+  line-height: 1;
+}
+
+.math-var {
+  font-style: italic;
+  padding-right: 0.02em;
+}
+
+.math-fn {
+  font-style: normal;
+  padding: 0 0.06em 0 0.02em;
+}
+
+.math-rel {
+  font-style: normal;
+  display: inline-block;
+  margin: 0 0.22em;
+}
+
+.math-bin {
+  font-style: normal;
+  display: inline-block;
+  margin: 0 0.14em;
+}
+
+/* Дробь Word: черта растягивается строго на 100% ширины более широкой части */
 .math-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  vertical-align: middle;
+  text-align: center;
+  margin: 0 0.18em;
+  font-size: 0.94em;
+  line-height: 1.12;
+}
+
+.math-frac-num {
+  display: block;
+  border-bottom: 1.35px solid currentColor;
+  padding: 0 0.26em 0.12em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.math-frac-nobar .math-frac-num {
+  border-bottom: none;
+}
+
+.math-frac-den {
+  display: block;
+  padding: 0.12em 0.26em 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Большие операторы: сумма ∑, произведение ∏ с верхним и нижним пределом строго над и под знаком */
+.math-nary {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 0.16em;
+  margin: 0 0.14em;
+}
+
+.math-nary-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.math-nary-sup {
+  font-size: 0.68em;
+  line-height: 1.08;
+  white-space: nowrap;
+  padding-bottom: 0.05em;
+}
+
+.math-nary-op {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.72em;
+  line-height: 0.9;
+}
+
+.math-nary-sub {
+  font-size: 0.68em;
+  line-height: 1.08;
+  white-space: nowrap;
+  padding-top: 0.08em;
+}
+
+.math-nary-body {
+  display: inline-flex;
+  align-items: center;
+}
+
+.math-big-op {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.55em;
+  line-height: 1;
+  vertical-align: middle;
+  display: inline-block;
+  margin: 0 0.08em 0 0.04em;
+}
+
+/* Определённый интеграл ∫ с верхним и нижним пределом */
+.math-int {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 0.14em;
+  margin: 0 0.12em;
+}
+
+.math-int-op-wrap {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.math-int-sym {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.78em;
+  line-height: 0.95;
+  display: inline-flex;
+  align-items: center;
+}
+
+.math-int-limits {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-left: 0.04em;
+  padding: 0.02em 0;
+}
+
+/* Предел lim с n→∞ строго по центру ПОД словом lim (как в Word) */
+.math-limlow {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: -0.52em;
+  margin: 0 0.2em 0 0.08em;
+  line-height: 1.04;
+}
+
+.math-limupp {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   vertical-align: middle;
-  margin: 0 3px;
-  font-size: 0.92em;
-  line-height: 1.15;
+  margin: 0 0.18em;
+  line-height: 1.04;
 }
 
-.math-frac-num {
-  border-bottom: 1px solid currentColor;
-  padding: 0 3px 1px;
+.math-lim-base {
+  font-style: normal;
+  font-size: 1em;
+  line-height: 1.04;
 }
 
-.math-frac-den {
-  padding: 1px 3px 0;
+.math-lim-under,
+.math-lim-over {
+  font-size: 0.68em;
+  line-height: 1.08;
+  margin-top: 0.05em;
+  white-space: nowrap;
 }
 
-/* Палитра математических символов */
+/* Корень √ с верхней крышей над всем подкоренным выражением */
+.math-rad {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0 0.1em;
+}
+
+.math-rad-deg {
+  font-size: 0.64em;
+  line-height: 1;
+  align-self: flex-start;
+  margin-right: -0.18em;
+  margin-top: -0.1em;
+}
+
+.math-rad-sym {
+  font-style: normal;
+  font-size: 1.16em;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
+.math-rad-body {
+  border-top: 1.3px solid currentColor;
+  padding: 0.05em 0.18em 0 0.1em;
+  display: inline-block;
+}
+
+/* Одновременный верхний и нижний индекс друг над другом */
+.math-subsup {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.math-scripts {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  margin-left: 0.05em;
+  line-height: 1;
+}
+
+.math-scripts .math-sup,
+.math-scripts .math-sub {
+  font-size: 0.68em;
+  line-height: 1.08;
+  white-space: nowrap;
+}
+
+/* Скобки, вектор, черта сверху, системы уравнений и матрицы */
+.math-delim {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.math-delim-ch {
+  font-style: normal;
+  font-size: 1.08em;
+  padding: 0 0.03em;
+}
+
+.math-overline {
+  border-top: 1.25px solid currentColor;
+  padding-top: 0.04em;
+  display: inline-block;
+  line-height: 1.05;
+}
+
+.math-vec {
+  position: relative;
+  display: inline-block;
+  padding-top: 0.16em;
+}
+
+.math-vec::before {
+  content: "→";
+  position: absolute;
+  top: -0.34em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.66em;
+  font-style: normal;
+  line-height: 1;
+}
+
+.math-eqarr {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 0.2em;
+  margin: 0.12em 0.18em;
+}
+
+.math-eqarr-brace {
+  font-style: normal;
+  font-size: 2.05em;
+  font-weight: 300;
+  line-height: 0.9;
+}
+
+.math-eqarr-rows {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.18em;
+}
+
+.math-matrix-wrap {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0.1em 0.18em;
+}
+
+.math-matrix {
+  display: inline-table;
+  border-collapse: collapse;
+}
+
+.math-matrix-row {
+  display: table-row;
+}
+
+.math-matrix-cell {
+  display: table-cell;
+  padding: 0.1em 0.38em;
+  text-align: center;
+}
+
+/* Пунктирные окошки Word (□) видны ТОЛЬКО внутри активного поля редактирования */
+.rich-editable .math-slot {
+  display: inline-block;
+  min-width: 15px;
+  padding: 0 3px;
+  border: 1px dashed rgba(124, 58, 237, 0.55);
+  border-radius: 3px;
+  background: rgba(124, 58, 237, 0.05);
+}
+
+.rich-editable .math-slot:focus,
+.rich-editable .math-slot:hover {
+  border-color: var(--open-accent);
+  background: rgba(124, 58, 237, 0.12);
+}
+
+/* Конструктор шаблонов формул Word в палитре ∑ */
 .math-palette-popup {
   position: absolute;
   z-index: 150;
-  width: min(460px, calc(100vw - 24px));
+  width: min(520px, calc(100vw - 24px));
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
   padding: 14px;
+}
+
+.math-tpl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 8px;
+  max-height: 290px;
+  overflow-y: auto;
+  margin-bottom: 8px;
+  padding-right: 2px;
+}
+
+.math-tpl-grid.compact {
+  max-height: 150px;
+  margin-bottom: 10px;
+}
+
+.math-tpl-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 76px;
+  padding: 8px 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s, transform 0.12s;
+}
+
+.math-tpl-card:hover {
+  border-color: var(--open-accent);
+  background: var(--open-soft);
+  transform: translateY(-1px);
+}
+
+.math-tpl-preview {
+  font-size: 1.06rem;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.math-tpl-label {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-align: center;
 }
 
 .math-palette-header {
@@ -1582,192 +1943,499 @@ mark.user-hl {
   50% { opacity: 0.6; }
 }
 
-/* Тренажёр «Заполни пропущенное» (#21) */
-.cloze-word-bank {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-subtle);
-  margin: 10px 0 12px;
+/* ==================== АВТОРСКИЙ ДИЗАЙН «⚡ БЛИЦ-АРЕНА» (EXAMPREP PULSE ARENA) ==================== */
+.blitz-hero-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 28px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 52%, #312e81 100%);
+  color: #f8fafc;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
 }
 
-.cloze-chip {
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  color: var(--open-accent);
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-size: 0.84rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.12s;
+.blitz-hero-banner::after {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -40px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, transparent 70%);
+  pointer-events: none;
 }
 
-.cloze-chip:hover {
-  background: var(--open-accent);
-  color: #ffffff;
-}
-
-.cloze-input {
+.blitz-hero-badge {
   display: inline-block;
-  width: 145px;
-  padding: 3px 8px;
-  margin: 2px 3px;
-  border-radius: 6px;
-  border: 1.5px dashed var(--open-accent);
-  background: var(--bg-card);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 0.92rem;
-  font-weight: 600;
-  text-align: center;
-}
-
-.cloze-input:focus {
-  outline: none;
-  border-style: solid;
-  background: var(--open-soft);
-}
-
-.cloze-input.cloze-ok {
-  border-style: solid;
-  border-color: var(--success);
-  background: var(--success-bg);
-  color: var(--success);
-}
-
-.cloze-input.cloze-bad {
-  border-style: solid;
-  border-color: var(--danger);
-  background: var(--danger-bg);
-  color: var(--danger);
-}
-
-/* Kahoot-Баттл (#8) */
-.kahoot-pin-hero {
-  font-size: 3.4rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  color: var(--open-accent);
-  margin: 8px 0 14px;
-}
-
-.kahoot-player-chip {
-  padding: 8px 16px;
+  padding: 4px 11px;
   border-radius: 999px;
-  background: var(--bg-subtle);
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  color: #7dd3fc;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+
+.blitz-hero-title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 6px;
+}
+
+.blitz-hero-sub {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  max-width: 680px;
+  line-height: 1.5;
+}
+
+.blitz-hub-card {
+  position: relative;
   border: 1.5px solid var(--border);
-  font-weight: 700;
-  font-size: 0.94rem;
+  transition: border-color 0.18s, box-shadow 0.18s;
 }
 
-.kahoot-player-chip.me {
-  background: var(--primary-soft);
-  border-color: var(--primary);
-  color: var(--primary);
+.blitz-hub-card:hover {
+  border-color: rgba(79, 70, 229, 0.45);
 }
 
-.kahoot-timer-pill {
+.blitz-hub-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 56px;
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 999px;
-  background: var(--open-accent);
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 1.35rem;
+  background: var(--primary-soft);
+  margin-bottom: 12px;
 }
 
-.kahoot-timer-track {
-  width: 100%;
-  height: 11px;
-  background: var(--bg-subtle);
-  border-radius: 999px;
-  overflow: hidden;
+.blitz-join-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.blitz-pin-input {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-align: center;
+  max-width: 175px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Лобби арены */
+.blitz-lobby-card {
+  text-align: center;
+  padding: 28px 22px;
+}
+
+.blitz-lobby-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-bottom: 18px;
 }
 
-.kahoot-timer-fill {
+.blitz-code-caption {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.blitz-code-display {
+  display: inline-block;
+  margin: 8px 0 16px;
+  padding: 10px 28px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0f172a, #1e1b4b);
+  color: #38bdf8;
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+  font-variant-numeric: tabular-nums;
+}
+
+.blitz-roster-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin: 0 auto 24px;
+  max-width: 640px;
+}
+
+.blitz-roster-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.blitz-roster-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.blitz-participant-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.blitz-participant-pill.me {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.blitz-participant-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+
+.blitz-host-tag {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(124, 58, 237, 0.14);
+  color: var(--open-accent);
+}
+
+/* Активный раунд БЛИЦ */
+.blitz-arena-shell {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.blitz-arena-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  color: #f8fafc;
+}
+
+.blitz-topbar-left,
+.blitz-topbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.blitz-round-chip {
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.blitz-meta-chip {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.blitz-countdown-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  color: #6ee7b7;
+  font-weight: 800;
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.blitz-countdown-badge.urgent {
+  background: rgba(239, 68, 68, 0.26);
+  border-color: #f87171;
+  color: #fecaca;
+  animation: pulseRec 0.7s infinite;
+}
+
+.blitz-laser-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+}
+
+.blitz-laser-fill {
   height: 100%;
-  background: linear-gradient(90deg, #ef4444, #f59e0b, #7c3aed);
+  background: linear-gradient(90deg, #06b6d4 0%, #6366f1 55%, #a855f7 100%);
   transition: width 0.12s linear;
 }
 
-.kahoot-question-box {
-  font-size: 1.25rem;
-  font-weight: 800;
-  text-align: center;
-  padding: 20px 14px;
-  margin-bottom: 18px;
+/* Сцена вопроса с обязательным сохранением переносов строк Enter и формул Word */
+.blitz-question-stage {
+  margin: 20px 20px 18px;
+  padding: 20px 22px;
   background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 4px solid #6366f1;
   border-radius: var(--radius-md);
-}
-
-.kahoot-options-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 12px;
-}
-
-.kahoot-answer-card {
-  border: none;
-  border-radius: var(--radius-md);
-  padding: 18px 16px;
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 1rem;
+  font-size: 1.14rem;
   font-weight: 700;
+  line-height: 1.6;
+  text-align: left;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.blitz-choices-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+  padding: 0 20px 22px;
+}
+
+.blitz-choice-card {
+  position: relative;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 16px;
+  background: var(--bg-card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
   cursor: pointer;
   display: flex;
-  align-items: center;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 13px;
   text-align: left;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.12s, filter 0.12s;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
 }
 
-.kahoot-answer-card:hover {
+.blitz-choice-card:hover {
   transform: translateY(-2px);
-  filter: brightness(1.07);
+  border-color: #6366f1;
+  background: var(--primary-soft);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.12);
 }
 
-.kahoot-opt-0 { background: #e11d48; }
-.kahoot-opt-1 { background: #2563eb; }
-.kahoot-opt-2 { background: #d97706; }
-.kahoot-opt-3 { background: #16a34a; }
-.kahoot-opt-4 { background: #7c3aed; }
-
-.kahoot-shape {
-  font-size: 1.15rem;
+.blitz-keycap {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #EEF2FF, #E0E7FF);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: #4338ca;
+  font-size: 0.9rem;
   font-weight: 800;
-  opacity: 0.92;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 0 rgba(67, 56, 202, 0.16);
+}
+
+[data-theme="dark"] .blitz-keycap {
+  background: rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+  border-color: rgba(129, 140, 248, 0.4);
+}
+
+.blitz-keycap.sm {
+  width: 24px;
+  height: 24px;
+  font-size: 0.78rem;
+  border-radius: 6px;
+  margin: 0 4px;
+  vertical-align: middle;
+}
+
+.blitz-choice-card:hover .blitz-keycap {
+  background: #4f46e5;
+  color: #ffffff;
+  border-color: #4f46e5;
+}
+
+.blitz-choice-body {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.45;
+  padding-top: 3px;
+  white-space: pre-line;
+}
+
+.blitz-locked-capsule {
+  margin: 0 20px 22px;
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.08), rgba(6, 182, 212, 0.08));
+  border: 1.5px solid rgba(99, 102, 241, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.blitz-locked-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #4f46e5;
+  color: #ffffff;
+  font-size: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
 
-.kahoot-podium {
+.blitz-locked-title {
+  font-size: 1.06rem;
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+
+/* Разбор раунда и финальный пьедестал БЛИЦ */
+.blitz-verdict-banner {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+}
+
+.blitz-verdict-banner.is-correct {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.blitz-verdict-banner.is-wrong {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+.blitz-verdict-score {
+  font-size: 1.38rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.blitz-verdict-banner.is-correct .blitz-verdict-score {
+  color: var(--success);
+}
+
+.blitz-verdict-banner.is-wrong .blitz-verdict-score {
+  color: var(--danger);
+}
+
+.blitz-combo-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #d97706;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.blitz-right-answer-line {
+  margin-top: 8px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.blitz-finish-card {
+  text-align: center;
+  padding: 28px 20px;
+}
+
+.blitz-finish-crown {
+  font-size: 3rem;
+  margin-bottom: 6px;
+}
+
+.blitz-podium-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
   gap: 14px;
   margin: 0 auto;
-  max-width: 720px;
+  max-width: 740px;
 }
 
-.kahoot-podium-card {
-  padding: 20px 14px;
-  border-radius: var(--radius-md);
+.blitz-podium-card {
+  padding: 20px 16px;
+  border-radius: 16px;
   background: var(--bg-subtle);
-  border: 2px solid var(--border);
+  border: 1.5px solid var(--border);
 }
 
-.kahoot-podium-card.place-1 {
+.blitz-podium-card.place-1 {
+  background: linear-gradient(145deg, rgba(245, 158, 11, 0.14), rgba(79, 70, 229, 0.08));
   border-color: #f59e0b;
-  background: var(--warning-bg);
-  transform: scale(1.03);
+  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.16);
+}
+
+.blitz-podium-rank {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.blitz-podium-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.blitz-podium-pts {
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: var(--primary);
+  margin: 6px 0;
+}
+
+.blitz-podium-pts span {
+  font-size: 0.88rem;
+  font-weight: 700;
 }
 
 .achievement-chip {
@@ -2399,15 +3067,23 @@ mark.user-hl {
     font-size: 0.63rem;
   }
 
-  .main-content {
-    padding-top: 16px;
-    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  main.main-content,
+  #appRoot {
+    padding-top: 18px !important;
+    padding-bottom: calc(118px + env(safe-area-inset-bottom, 16px)) !important;
+  }
+
+  #appRoot::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 18px;
   }
 
   .toast-container {
     left: 12px;
     right: 12px;
-    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
     max-width: none;
   }
 }
@@ -2415,7 +3091,8 @@ mark.user-hl {
 /* Узкие смартфоны (<= 640px) */
 @media (max-width: 640px) {
   .container {
-    padding: 0 12px;
+    padding-left: 12px;
+    padding-right: 12px;
   }
 
   .page-header {
@@ -2585,19 +3262,60 @@ mark.user-hl {
     font-size: 0.86rem;
   }
 
-  /* БЛИЦ на телефоне */
-  .kahoot-pin-hero {
-    font-size: 2.4rem !important;
+  /* БЛИЦ-Арена на телефоне */
+  .blitz-hero-banner {
+    padding: 18px 16px;
+    margin-bottom: 14px;
+    border-radius: 16px;
   }
 
-  .kahoot-options-grid {
+  .blitz-hero-title {
+    font-size: 1.32rem;
+  }
+
+  .blitz-hero-sub {
+    font-size: 0.86rem;
+  }
+
+  .blitz-join-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .blitz-pin-input {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .blitz-code-display {
+    font-size: 2.25rem;
+    padding: 8px 20px;
+  }
+
+  .blitz-arena-topbar {
+    padding: 12px 14px;
+  }
+
+  .blitz-question-stage {
+    margin: 14px 12px 12px;
+    padding: 14px 15px;
+    font-size: 1.02rem;
+  }
+
+  .blitz-choices-grid {
     grid-template-columns: 1fr;
     gap: 9px;
+    padding: 0 12px 16px;
   }
 
-  .kahoot-answer-card {
-    padding: 14px 14px;
-    font-size: 0.95rem;
+  .blitz-choice-card {
+    padding: 13px 13px;
+    font-size: 0.94rem;
+  }
+
+  .blitz-locked-capsule {
+    margin: 0 12px 16px;
+    padding: 15px 14px;
   }
 
   /* Журнал баллов на телефоне */
@@ -2645,5 +3363,349 @@ mark.user-hl {
   }
   .topbar .mode-switcher .mode-btn-label {
     font-size: 0.62rem;
+  }
+}
+
+/* ==================== ИНФОРМАТИВНАЯ ОЦЕНКА ПРОПУСКОВ В ЖУРНАЛЕ («📊 БАЛЛЫ») ==================== */
+.j-abs-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.j-abs-pill-ideal {
+  background: rgba(16, 185, 129, 0.14);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.j-abs-pill-good {
+  background: rgba(34, 197, 94, 0.13);
+  color: #16a34a;
+  border: 1px solid rgba(34, 197, 94, 0.32);
+}
+
+.j-abs-pill-moderate {
+  background: rgba(56, 189, 248, 0.15);
+  color: #0284c7;
+  border: 1px solid rgba(56, 189, 248, 0.36);
+}
+
+.j-abs-pill-warn {
+  background: rgba(245, 158, 11, 0.16);
+  color: #d97706;
+  border: 1px solid rgba(245, 158, 11, 0.42);
+}
+
+.j-abs-pill-highwarn {
+  background: rgba(249, 115, 22, 0.17);
+  color: #ea580c;
+  border: 1px solid rgba(249, 115, 22, 0.44);
+}
+
+.j-abs-pill-danger,
+.j-abs-pill-critical {
+  background: rgba(239, 68, 68, 0.16);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+}
+
+[data-theme="dark"] .j-abs-pill-ideal,
+[data-theme="dark"] .j-abs-pill-good {
+  color: #6ee7b7;
+}
+[data-theme="dark"] .j-abs-pill-moderate {
+  color: #7dd3fc;
+}
+[data-theme="dark"] .j-abs-pill-warn {
+  color: #fcd34d;
+}
+[data-theme="dark"] .j-abs-pill-highwarn {
+  color: #fdba74;
+}
+[data-theme="dark"] .j-abs-pill-danger,
+[data-theme="dark"] .j-abs-pill-critical {
+  color: #fca5a5;
+}
+
+.j-abs-detail-note {
+  margin-top: 7px;
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.j-abs-pill-warn-note,
+.j-abs-pill-highwarn-note {
+  color: #b45309;
+}
+
+.j-abs-pill-danger-note,
+.j-abs-pill-critical-note {
+  color: var(--danger);
+}
+
+[data-theme="dark"] .j-abs-pill-warn-note,
+[data-theme="dark"] .j-abs-pill-highwarn-note {
+  color: #fbbf24;
+}
+
+/* ==================== ВИТРИНА 15 ДОСТИЖЕНИЙ И ПРАЗДНИЧНАЯ АНИМАЦИЯ ОТКРЫТИЯ ==================== */
+.ach-showcase-section {
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ach-showcase-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ach-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 225px), 1fr));
+  gap: 10px;
+}
+
+.ach-showcase-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 13px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-subtle);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.ach-showcase-card.unlocked {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.11), rgba(99, 102, 241, 0.08));
+  border-color: rgba(245, 158, 11, 0.5);
+  cursor: pointer;
+}
+
+.ach-showcase-card.unlocked:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(245, 158, 11, 0.16);
+}
+
+.ach-showcase-card.locked {
+  opacity: 0.62;
+}
+
+.ach-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.ach-showcase-card.unlocked .ach-card-icon {
+  border-color: rgba(245, 158, 11, 0.5);
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.18);
+}
+
+.ach-card-title {
+  font-size: 0.89rem;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+.ach-card-desc {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+/* Всплывающий экран получения достижения с конфетти и золотым сиянием */
+.ach-unlock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(6px);
+  animation: achFadeIn 0.24s ease-out;
+}
+
+.ach-unlock-overlay.closing {
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+.ach-unlock-card {
+  position: relative;
+  width: min(410px, 100%);
+  padding: 30px 24px 24px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, #1e1b4b 0%, #0f172a 65%, #1e293b 100%);
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 40px rgba(245, 158, 11, 0.26);
+  color: #f8fafc;
+  text-align: center;
+  overflow: visible;
+  animation: achCardPop 0.48s cubic-bezier(0.2, 1.35, 0.4, 1);
+}
+
+.ach-halo-ring {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  width: 112px;
+  height: 112px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.36) 0%, rgba(99, 102, 241, 0.14) 52%, transparent 72%);
+  pointer-events: none;
+  animation: achHaloPulse 1.8s ease-in-out infinite;
+}
+
+.ach-kicker {
+  position: relative;
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  margin-bottom: 14px;
+}
+
+.ach-trophy-emblem {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 14px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(124, 58, 237, 0.3));
+  border: 2px solid rgba(251, 191, 36, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.7rem;
+  box-shadow: 0 10px 25px rgba(245, 158, 11, 0.28);
+  animation: achEmblemSpinPop 0.6s cubic-bezier(0.18, 1.4, 0.36, 1);
+}
+
+.ach-unlock-title {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.ach-unlock-desc {
+  font-size: 0.94rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+  margin-bottom: 18px;
+}
+
+.ach-extra-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.ach-extra-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  font-size: 0.82rem;
+  color: #fde68a;
+}
+
+.ach-dismiss-btn {
+  min-width: 160px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border-color: #f59e0b;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.ach-dismiss-btn:hover {
+  filter: brightness(1.08);
+}
+
+.ach-confetti-layer {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.ach-confetti-piece {
+  position: absolute;
+  width: 9px;
+  height: 6px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: achConfettiBurst 1.15s cubic-bezier(0.12, 0.85, 0.28, 1) forwards;
+}
+
+@keyframes achFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes achCardPop {
+  0% { opacity: 0; transform: scale(0.65) translateY(24px); }
+  70% { opacity: 1; transform: scale(1.03) translateY(-3px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes achEmblemSpinPop {
+  0% { transform: scale(0.3) rotate(-18deg); }
+  75% { transform: scale(1.1) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes achHaloPulse {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.85; }
+  50% { transform: translateX(-50%) scale(1.18); opacity: 1; }
+}
+
+@keyframes achConfettiBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(0.6);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), calc(var(--dy) + 55px)) rotate(var(--rot)) scale(1.05);
   }
 }

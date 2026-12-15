@@ -288,6 +288,68 @@
 
   // ==================== КОНВЕРТЕР МАТЕМАТИЧЕСКИХ ФОРМУЛ WORD (OMML -> HTML + TEXT) ====================
 
+  const MATH_UPRIGHT_FUNCS = new Set([
+    "sin", "cos", "tg", "ctg", "tan", "cot", "sec", "csc",
+    "arcsin", "arccos", "arctg", "arcctg", "arctan", "arccot",
+    "sinh", "cosh", "tanh", "coth", "sh", "ch", "th", "cth",
+    "ln", "lg", "log", "lim", "limsup", "liminf", "sup", "inf",
+    "max", "min", "arg", "deg", "det", "dim", "exp", "gcd",
+    "hom", "ker", " rank", "rank", "tr", "grad", "div", "rot",
+    "const", "mod", "sgn", "Re", "Im"
+  ]);
+
+  function formatOmmlMathText(rawTxt, isNormalRun = false) {
+    if (!rawTxt) return "";
+    if (isNormalRun) return escapeHtml(rawTxt);
+
+    // Заменяем составные текстовые стрелки/сравнения на математические знаки Word
+    const normalized = rawTxt
+      .replace(/<=>/g, "⇔")
+      .replace(/=>/g, "⇒")
+      .replace(/->/g, "→")
+      .replace(/<=/g, "≤")
+      .replace(/>=/g, "≥")
+      .replace(/!=/g, "≠");
+
+    const tokenRe = /([A-Za-z]+)|([=⇒⇔→≈≠≤≥≡∈∉⊂⊆⊃⊇])|([+\-−·×÷±∓])/g;
+    let out = "";
+    let lastIdx = 0;
+    let m;
+
+    while ((m = tokenRe.exec(normalized)) !== null) {
+      if (m.index > lastIdx) {
+        out += escapeHtml(normalized.slice(lastIdx, m.index));
+      }
+      if (m[1]) {
+        const word = m[1];
+        if (MATH_UPRIGHT_FUNCS.has(word) || MATH_UPRIGHT_FUNCS.has(word.toLowerCase())) {
+          out += `<span class="math-fn">${escapeHtml(word)}</span>`;
+        } else {
+          out += `<i class="math-var">${escapeHtml(word)}</i>`;
+        }
+      } else if (m[2]) {
+        out += `<span class="math-rel">${escapeHtml(m[2])}</span>`;
+      } else if (m[3]) {
+        const ch = m[3] === "-" ? "−" : m[3];
+        out += `<span class="math-bin">${escapeHtml(ch)}</span>`;
+      }
+      lastIdx = tokenRe.lastIndex;
+    }
+
+    if (lastIdx < normalized.length) {
+      out += escapeHtml(normalized.slice(lastIdx));
+    }
+    return out;
+  }
+
+  function isOmmlPropHidden(prNode, propName) {
+    if (!prNode) return false;
+    const el = findChild(prNode, propName);
+    if (!el) return false;
+    const val = (getAttr(el, "val") || "1").toLowerCase();
+    return val !== "0" && val !== "false" && val !== "off";
+  }
+
   function convertOmmlNode(node) {
     if (!node) return { text: "", html: "" };
     if (node.nodeType === 3) {
@@ -312,18 +374,47 @@
       return { text: tOut, html: hOut };
     };
 
+    if (tag === "r") {
+      const rPr = findChild(node, "rPr");
+      const isNor = isOmmlPropHidden(rPr, "nor");
+      let tOut = "";
+      let hOut = "";
+      for (let i = 0; i < node.childNodes.length; i++) {
+        const ch = node.childNodes[i];
+        if (ch.nodeType === 1 && ch.localName === "t") {
+          const txt = ch.textContent || "";
+          tOut += txt;
+          hOut += formatOmmlMathText(txt, isNor);
+        } else if (ch.nodeType === 1 && !ch.localName.endsWith("Pr")) {
+          const res = convertOmmlNode(ch);
+          tOut += res.text;
+          hOut += res.html;
+        }
+      }
+      return { text: tOut, html: hOut };
+    }
+
     if (tag === "t") {
       const txt = node.textContent || "";
-      return { text: txt, html: escapeHtml(txt) };
+      return { text: txt, html: formatOmmlMathText(txt, false) };
     }
 
     if (tag === "f") {
       // Дробь <m:f><m:num>...</m:num><m:den>...</m:den></m:f>
+      const fPr = findChild(node, "fPr");
+      const fType = (fPr && getAttr(findChild(fPr, "type"), "val")) || "bar";
       const num = convertChildren(findChild(node, "num"));
       const den = convertChildren(findChild(node, "den"));
+      if (fType === "lin" || fType === "skw") {
+        return {
+          text: `(${num.text})/(${den.text})`,
+          html: `${num.html}<span class="math-bin">/</span>${den.html}`
+        };
+      }
+      const noBarCls = fType === "noBar" ? " math-frac-nobar" : "";
       return {
         text: `(${num.text})/(${den.text})`,
-        html: `<span class="math-frac"><span class="math-frac-num">${num.html}</span><span class="math-frac-den">${den.html}</span></span>`
+        html: `<span class="math-frac${noBarCls}"><span class="math-frac-num">${num.html}</span><span class="math-frac-den">${den.html}</span></span>`
       };
     }
 
@@ -351,7 +442,7 @@
       const sup = convertChildren(findChild(node, "sup"));
       return {
         text: `${base.text}_(${sub.text})^(${sup.text})`,
-        html: `${base.html}<sub>${sub.html}</sub><sup>${sup.html}</sup>`
+        html: `<span class="math-subsup"><span class="math-base">${base.html}</span><span class="math-scripts"><span class="math-sup">${sup.html}</span><span class="math-sub">${sub.html}</span></span></span>`
       };
     }
 
@@ -361,17 +452,20 @@
       const base = convertChildren(findChild(node, "e"));
       return {
         text: `${sub.text ? `_(${sub.text})` : ""}${sup.text ? `^(${sup.text})` : ""}${base.text}`,
-        html: `${sub.html ? `<sub>${sub.html}</sub>` : ""}${sup.html ? `<sup>${sup.html}</sup>` : ""}${base.html}`
+        html: `<span class="math-subsup"><span class="math-scripts"><span class="math-sup">${sup.html}</span><span class="math-sub">${sub.html}</span></span><span class="math-base">${base.html}</span></span>`
       };
     }
 
     if (tag === "rad") {
+      const radPr = findChild(node, "radPr");
+      const hideDeg = isOmmlPropHidden(radPr, "degHide");
       const degEl = findChild(node, "deg");
-      const deg = degEl ? convertChildren(degEl) : { text: "", html: "" };
+      const deg = !hideDeg && degEl ? convertChildren(degEl) : { text: "", html: "" };
       const expr = convertChildren(findChild(node, "e"));
+      const hasDeg = Boolean(deg.text && deg.text.trim());
       return {
-        text: deg.text ? `root(${deg.text}, ${expr.text})` : `√(${expr.text})`,
-        html: `${deg.html ? `<sup>${deg.html}</sup>` : ""}√(${expr.html})`
+        text: hasDeg ? `root(${deg.text}, ${expr.text})` : `√(${expr.text})`,
+        html: `<span class="math-rad">${hasDeg ? `<span class="math-rad-deg">${deg.html}</span>` : ""}<span class="math-rad-sym">√</span><span class="math-rad-body">${expr.html}</span></span>`
       };
     }
 
@@ -380,16 +474,38 @@
       const naryPr = findChild(node, "naryPr");
       const chrEl = naryPr ? findChild(naryPr, "chr") : null;
       const sym = (chrEl && getAttr(chrEl, "val")) || "∫";
-      const sub = convertChildren(findChild(node, "sub"));
-      const sup = convertChildren(findChild(node, "sup"));
+      const limLocEl = naryPr ? findChild(naryPr, "limLoc") : null;
+      const limLoc = (limLocEl && getAttr(limLocEl, "val")) || "";
+      const hideSub = isOmmlPropHidden(naryPr, "subHide");
+      const hideSup = isOmmlPropHidden(naryPr, "supHide");
+
+      const sub = hideSub ? { text: "", html: "" } : convertChildren(findChild(node, "sub"));
+      const sup = hideSup ? { text: "", html: "" } : convertChildren(findChild(node, "sup"));
       const expr = convertChildren(findChild(node, "e"));
-      const subText = sub.text ? `_(${sub.text})` : "";
-      const supText = sup.text ? `^(${sup.text})` : "";
-      const subHtml = sub.html ? `<sub>${sub.html}</sub>` : "";
-      const supHtml = sup.html ? `<sup>${sup.html}</sup>` : "";
+
+      const hasSub = Boolean(sub.html && sub.text.trim());
+      const hasSup = Boolean(sup.html && sup.text.trim());
+      const subText = hasSub ? `_(${sub.text})` : "";
+      const supText = hasSup ? `^(${sup.text})` : "";
+      const isIntegral = /^[∫∬∭∮∯∰]/.test(sym);
+
+      if (!hasSub && !hasSup) {
+        return {
+          text: `${sym}(${expr.text})`,
+          html: `<span class="math-nary"><span class="math-big-op">${escapeHtml(sym)}</span><span class="math-nary-body">${expr.html}</span></span>`
+        };
+      }
+
+      if (isIntegral && limLoc !== "undOvr") {
+        return {
+          text: `${sym}${subText}${supText}(${expr.text})`,
+          html: `<span class="math-int"><span class="math-int-op-wrap"><span class="math-int-sym">${escapeHtml(sym)}</span><span class="math-int-limits"><span class="math-nary-sup">${hasSup ? sup.html : ""}</span><span class="math-nary-sub">${hasSub ? sub.html : ""}</span></span></span><span class="math-nary-body">${expr.html}</span></span>`
+        };
+      }
+
       return {
         text: `${sym}${subText}${supText}(${expr.text})`,
-        html: `${escapeHtml(sym)}${subHtml}${supHtml} ${expr.html}`
+        html: `<span class="math-nary"><span class="math-nary-stack">${hasSup ? `<span class="math-nary-sup">${sup.html}</span>` : ""}<span class="math-nary-op">${escapeHtml(sym)}</span>${hasSub ? `<span class="math-nary-sub">${sub.html}</span>` : ""}</span><span class="math-nary-body">${expr.html}</span></span>`
       };
     }
 
@@ -398,7 +514,7 @@
       const lim = convertChildren(findChild(node, "lim"));
       return {
         text: `${expr.text}_(${lim.text})`,
-        html: `${expr.html}<sub>${lim.html}</sub>`
+        html: `<span class="math-limlow"><span class="math-lim-base">${expr.html}</span><span class="math-lim-under">${lim.html}</span></span>`
       };
     }
 
@@ -407,20 +523,31 @@
       const lim = convertChildren(findChild(node, "lim"));
       return {
         text: `${expr.text}^(${lim.text})`,
-        html: `${expr.html}<sup>${lim.html}</sup>`
+        html: `<span class="math-limupp"><span class="math-lim-over">${lim.html}</span><span class="math-lim-base">${expr.html}</span></span>`
       };
     }
 
     if (tag === "d") {
-      // Скобки, модуль, норма <m:d>
+      // Скобки, модуль, норма, фигурная скобка системы <m:d>
       const dPr = findChild(node, "dPr");
-      const beg = (dPr && getAttr(findChild(dPr, "begChr"), "val")) ?? "(";
-      const end = (dPr && getAttr(findChild(dPr, "endChr"), "val")) ?? ")";
-      const sep = (dPr && getAttr(findChild(dPr, "sepChr"), "val")) ?? ", ";
-      const elems = findChildren(node, "e").map((e) => convertChildren(e));
+      const begEl = dPr ? findChild(dPr, "begChr") : null;
+      const endEl = dPr ? findChild(dPr, "endChr") : null;
+      const sepEl = dPr ? findChild(dPr, "sepChr") : null;
+      const beg = begEl ? (getAttr(begEl, "val") ?? "") : "(";
+      const end = endEl ? (getAttr(endEl, "val") ?? "") : ")";
+      const sep = sepEl ? (getAttr(sepEl, "val") ?? ", ") : ", ";
+      const eNodes = findChildren(node, "e");
+      const elems = eNodes.map((e) => convertChildren(e));
+
+      // Если внутри <m:d> с '{' и пустым end уже лежит <m:eqArr>, не дублируем фигурную скобку
+      if (beg === "{" && !end && eNodes.length === 1 && findChild(eNodes[0], "eqArr")) {
+        return elems[0];
+      }
+
+      const innerHtml = elems.map((x) => x.html).join(escapeHtml(sep));
       return {
         text: `${beg}${elems.map((x) => x.text).join(sep)}${end}`,
-        html: `${escapeHtml(beg)}${elems.map((x) => x.html).join(escapeHtml(sep))}${escapeHtml(end)}`
+        html: `<span class="math-delim">${beg ? `<span class="math-delim-ch">${escapeHtml(beg)}</span>` : ""}<span class="math-delim-body">${innerHtml}</span>${end ? `<span class="math-delim-ch">${escapeHtml(end)}</span>` : ""}</span>`
       };
     }
 
@@ -429,6 +556,18 @@
       const accPr = findChild(node, "accPr");
       const chr = (accPr && getAttr(findChild(accPr, "chr"), "val")) || "\u20D7";
       const expr = convertChildren(findChild(node, "e"));
+      if (chr === "\u20D7" || chr === "→" || chr === "\u2192") {
+        return {
+          text: `${expr.text}\u20D7`,
+          html: `<span class="math-vec">${expr.html}</span>`
+        };
+      }
+      if (chr === "\u0304" || chr === "\u0305" || chr === "¯") {
+        return {
+          text: `${expr.text}\u0305`,
+          html: `<span class="math-overline">${expr.html}</span>`
+        };
+      }
       return {
         text: `${expr.text}${chr}`,
         html: `${expr.html}${escapeHtml(chr)}`
@@ -439,7 +578,7 @@
       const expr = convertChildren(findChild(node, "e"));
       return {
         text: `${expr.text}\u0305`,
-        html: `<span style="text-decoration:overline;">${expr.html}</span>`
+        html: `<span class="math-overline">${expr.html}</span>`
       };
     }
 
@@ -449,12 +588,12 @@
         const cells = findChildren(mr, "e").map((c) => convertChildren(c));
         return {
           text: cells.map((c) => c.text).join(", "),
-          html: cells.map((c) => c.html).join(" &nbsp; ")
+          html: `<span class="math-matrix-row">${cells.map((c) => `<span class="math-matrix-cell">${c.html}</span>`).join("")}</span>`
         };
       });
       return {
         text: `[${rows.map((r) => r.text).join("; ")}]`,
-        html: `[ ${rows.map((r) => r.html).join(" ; ")} ]`
+        html: `<span class="math-matrix-wrap"><span class="math-delim-ch">[</span><span class="math-matrix">${rows.map((r) => r.html).join("")}</span><span class="math-delim-ch">]</span></span>`
       };
     }
 
@@ -463,7 +602,7 @@
       const eqs = findChildren(node, "e").map((e) => convertChildren(e));
       return {
         text: `{ ${eqs.map((e) => e.text).join("; ")} }`,
-        html: `{ ${eqs.map((e) => e.html).join(" ; ")} }`
+        html: `<span class="math-eqarr"><span class="math-eqarr-brace">{</span><span class="math-eqarr-rows">${eqs.map((e) => `<span class="math-eqarr-row">${e.html}</span>`).join("")}</span></span>`
       };
     }
 

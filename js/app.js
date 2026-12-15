@@ -14,9 +14,7 @@
  * - #13 Выгрузка компактной PDF-шпаргалки по своим ошибкам и сложным вопросам
  * - #15 Генерация быстрого закрытого блиц-теста от ИИ по тексту открытого билета
  * - #16 Режим «🧠 Умное покрытие 100% базы без повторов уже выученного»
- * - #18 Аудио-озвучка открытых билетов в наушниках
  * - #20 Личный график роста баллов («📈 Мой прогресс») + галочка «🕵️ Черновая тренировка»
- * - #21 Тренажёр «Заполни пропущенное» для дат и терминов в открытых ответах
  * - #22 Личный маркер-текстовыделитель при чтении конспектов и тестов
  */
 
@@ -70,7 +68,7 @@
     quizExamEndsAt: 0,
     quizIsTempBlitz: false,
 
-    // Открытый тест — чтение, «Заполни пропущенное» (#21) и экзамен с ИИ
+    // Открытый тест — чтение и экзамен с ИИ
     openReadTicketIdx: 0,
     openHideAnswers: false,
     openExamTitle: "",
@@ -78,11 +76,6 @@
     openGradingInProgress: false,
     openGradingReport: null,
     blitzGenerating: false,
-
-    // Тренажёр «Заполни пропущенное» (#21)
-    clozeTitle: "",
-    clozeExercises: [],
-    clozeActiveInputId: null,
 
     // Модалка репорта ошибки (#19)
     pendingReportTarget: null,
@@ -379,8 +372,6 @@
         return renderOpenReadTicketsScreen(root);
       case "open_read_questions":
         return renderOpenReadQuestionsScreen(root);
-      case "open_cloze":
-        return renderOpenClozeScreen(root);
       case "open_exam":
         return renderOpenExamScreen(root);
       case "open_result":
@@ -580,7 +571,7 @@
                               ? `<span>🎟️ Билетов: <strong>${t.ticketCount}</strong> (по ${t.questionsPerTicket || 5} вопр.)</span>`
                               : `<span>❓ Общий список вопросов: <strong>${t.questionCount}</strong></span>`
                           }
-                          <span>🤖 ИИ-экзаменатор + 🧩 Пропуски</span>
+                          <span>🤖 ИИ-экзаменатор</span>
                         </div>
                       </div>
                       <span class="btn btn-open btn-sm">Открыть →</span>
@@ -1798,7 +1789,7 @@
     });
   }
 
-  // ==================== ОТКРЫТЫЙ ЭКЗАМЕН: ХАБ, АУДИО (#18), ЗАПОЛНИ ПРОПУЩЕННОЕ (#21), БЛИЦ ИИ (#15) ====================
+  // ==================== ОТКРЫТЫЙ ЭКЗАМЕН: ХАБ, ЧТЕНИЕ, ЭКЗАМЕН С ИИ И МИНИ-ТЕСТ ИИ ====================
 
   function groupQuestionsIntoTickets(test) {
     const perTicket = Number(test.questionsPerTicket) || 5;
@@ -1920,12 +1911,6 @@
           <span class="action-tile-desc">Выбрать любой вопрос из списка и сдать ответ на проверку ИИ (от 0 до ${formatScore(pts)} б.).</span>
         </button>
 
-        <button type="button" class="action-tile" id="btnOpenClozeMode">
-          <span class="action-tile-icon">🧩</span>
-          <span class="action-tile-title">Заполни пропущенное</span>
-          <span class="action-tile-desc">Тренажёр ключевых дат, формул и терминов из эталонных ответов (без расхода лимита ИИ!).</span>
-        </button>
-
         <button type="button" class="action-tile" id="btnOpenAiBlitzRandom">
           <span class="action-tile-icon">🤖</span>
           <span class="action-tile-title">Мини-тест от ИИ по билету</span>
@@ -2022,22 +2007,6 @@
       document.getElementById("pickSingleQuestionPanel")?.classList.toggle("hidden");
     });
 
-    document.getElementById("btnOpenClozeMode")?.addEventListener("click", () => {
-      const samplePool = shuffleArray(
-        t.questions.map((q, idx) => ({ ...q, _globalNumber: idx + 1 }))
-      ).slice(0, 6);
-      const exercises = window.StudyTools.buildClozeQuestions(samplePool);
-      if (!exercises.length) {
-        showToast("В этом предмете эталонные ответы пусты или слишком короткие для тренажёра пропусков.", "error");
-        return;
-      }
-      state.clozeTitle = "Заполни пропущенное (случайная подборка)";
-      state.clozeExercises = exercises;
-      state.clozeActiveInputId = null;
-      state.viewerSubscreen = "open_cloze";
-      render();
-    });
-
     document.getElementById("btnOpenAiBlitzRandom")?.addEventListener("click", async () => {
       const picked = isTicketsMode && tickets.length
         ? tickets[Math.floor(Math.random() * tickets.length)].questions
@@ -2132,9 +2101,6 @@
             <input type="checkbox" id="chkHideRefAnswers" ${state.openHideAnswers ? "checked" : ""} />
             Скрыть ответы
           </label>
-          <button type="button" class="btn btn-secondary btn-sm" id="clozeThisTicketBtn">
-            🧩 Заполни пропущенное
-          </button>
           <button type="button" class="btn btn-secondary btn-sm" id="blitzThisTicketBtn">
             🤖 Мини-тест ИИ
           </button>
@@ -2228,19 +2194,6 @@
     document.getElementById("chkHideRefAnswers")?.addEventListener("change", (e) => {
       state.openHideAnswers = e.target.checked;
       renderOpenReadTicketsScreen(root);
-    });
-
-    document.getElementById("clozeThisTicketBtn")?.addEventListener("click", () => {
-      const exs = window.StudyTools.buildClozeQuestions(currentTicket.questions);
-      if (!exs.length) {
-        showToast("В этом билете слишком мало текста в ответах для создания пропусков.", "error");
-        return;
-      }
-      state.clozeTitle = `Заполни пропущенное — Билет №${currentTicket.ticketNumber}`;
-      state.clozeExercises = exs;
-      state.clozeActiveInputId = null;
-      state.viewerSubscreen = "open_cloze";
-      render();
     });
 
     document.getElementById("blitzThisTicketBtn")?.addEventListener("click", async () => {
@@ -2431,160 +2384,6 @@
         if (qObj) {
           startOpenExamSession(`Отдельный вопрос №${gnum}`, [{ ...qObj, _globalNumber: gnum }]);
         }
-      });
-    });
-  }
-
-  // ==================== #21. ТРЕНАЖЁР «ЗАПОЛНИ ПРОПУЩЕННОЕ» ====================
-
-  function renderOpenClozeScreen(root) {
-    const t = state.activeTest;
-    const exs = state.clozeExercises || [];
-
-    root.innerHTML = `
-      <div class="page-header">
-        <div>
-          <button type="button" class="btn btn-secondary btn-sm" id="backFromClozeBtn" style="margin-bottom: 10px;">
-            ← В меню экзамена
-          </button>
-          <h1 class="page-title">🧩 ${escapeHtml(state.clozeTitle || "Заполни пропущенное")}</h1>
-          <p class="page-desc">
-            Впишите пропущенные даты, цифры и термины с клавиатуры либо нажимайте на слова-подсказки над текстом!
-          </p>
-        </div>
-        <button type="button" class="btn btn-secondary" id="newRandomClozeSetBtn">
-          🔄 Другая подборка
-        </button>
-      </div>
-
-      ${exs
-        .map(
-          (ex, exIdx) => `
-          <div class="card" data-ex="${exIdx}">
-            <div class="badge badge-open" style="margin-bottom:8px;">Вопрос №${ex.questionNumber}</div>
-            <div class="rich-content-display" style="font-weight:700; font-size:1.05rem; margin-bottom:10px;">
-              ${renderRichDisplay(ex.questionHtml, ex.question, ex.images)}
-            </div>
-
-            <div class="cloze-word-bank">
-              <span class="muted-text" style="font-size:0.8rem; align-self:center; margin-right:4px;">Слова для вставки:</span>
-              ${ex.wordBank
-                .map(
-                  (w) =>
-                    `<button type="button" class="cloze-chip js-cloze-word-chip" data-ex="${exIdx}" data-word="${escapeHtml(w)}">${escapeHtml(w)}</button>`
-                )
-                .join("")}
-            </div>
-
-            <div style="line-height: 2.05; font-size: 0.96rem; white-space: pre-wrap;">${ex.segments
-              .map((seg) => {
-                if (!seg.isBlank) return escapeHtml(seg.text);
-                const inpId = `cloze_${exIdx}_${seg.blankIndex}`;
-                return `<input type="text" id="${inpId}" class="cloze-input js-cloze-inp" data-ex="${exIdx}" data-ans="${escapeHtml(seg.answer)}" placeholder="......" autocomplete="off" />`;
-              })
-              .join("")}</div>
-
-            <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary btn-sm js-check-cloze-ex" data-ex="${exIdx}">
-                ✓ Проверить ответы
-              </button>
-              <button type="button" class="btn btn-secondary btn-sm js-reveal-cloze-ex" data-ex="${exIdx}">
-                👁️ Показать правильные
-              </button>
-            </div>
-          </div>
-        `
-        )
-        .join("")}
-    `;
-
-    document.getElementById("backFromClozeBtn")?.addEventListener("click", () => {
-      state.viewerSubscreen = "open_hub";
-      render();
-    });
-
-    document.getElementById("newRandomClozeSetBtn")?.addEventListener("click", () => {
-      const sample = shuffleArray(
-        t.questions.map((q, idx) => ({ ...q, _globalNumber: idx + 1 }))
-      ).slice(0, 6);
-      state.clozeExercises = window.StudyTools.buildClozeQuestions(sample);
-      renderOpenClozeScreen(root);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    root.querySelectorAll(".js-cloze-inp").forEach((inp) => {
-      inp.addEventListener("focus", () => {
-        state.clozeActiveInputId = inp.id;
-      });
-      inp.addEventListener("input", () => {
-        inp.classList.remove("cloze-ok", "cloze-bad");
-      });
-    });
-
-    root.querySelectorAll(".js-cloze-word-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const exIdx = chip.getAttribute("data-ex");
-        const word = chip.getAttribute("data-word") || "";
-        let targetInp = state.clozeActiveInputId
-          ? document.getElementById(state.clozeActiveInputId)
-          : null;
-        if (!targetInp || targetInp.getAttribute("data-ex") !== exIdx) {
-          // Ищем первое пустое поле в этой карточке
-          const allInEx = Array.from(
-            root.querySelectorAll(`.js-cloze-inp[data-ex="${exIdx}"]`)
-          );
-          targetInp = allInEx.find((el) => !el.value.trim()) || allInEx[0];
-        }
-        if (targetInp) {
-          targetInp.value = word;
-          targetInp.classList.remove("cloze-ok", "cloze-bad");
-          // Переводим фокус на следующее пустое поле
-          const allInEx = Array.from(
-            root.querySelectorAll(`.js-cloze-inp[data-ex="${exIdx}"]`)
-          );
-          const nextEmpty = allInEx.find((el) => !el.value.trim());
-          if (nextEmpty) {
-            nextEmpty.focus();
-            state.clozeActiveInputId = nextEmpty.id;
-          }
-        }
-      });
-    });
-
-    root.querySelectorAll(".js-check-cloze-ex").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const exIdx = btn.getAttribute("data-ex");
-        const inputs = root.querySelectorAll(`.js-cloze-inp[data-ex="${exIdx}"]`);
-        let okCnt = 0;
-        inputs.forEach((inp) => {
-          const expected = (inp.getAttribute("data-ans") || "").trim().toLowerCase();
-          const actual = (inp.value || "").trim().toLowerCase();
-          if (actual === expected) {
-            inp.classList.add("cloze-ok");
-            inp.classList.remove("cloze-bad");
-            okCnt++;
-          } else {
-            inp.classList.add("cloze-bad");
-            inp.classList.remove("cloze-ok");
-          }
-        });
-        showToast(
-          okCnt === inputs.length
-            ? `🎉 Отлично! Все ${inputs.length} пропусков заполнены верно!`
-            : `Верно заполнено: ${okCnt} из ${inputs.length}. Исправьте красные поля!`,
-          okCnt === inputs.length ? "success" : "info"
-        );
-      });
-    });
-
-    root.querySelectorAll(".js-reveal-cloze-ex").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const exIdx = btn.getAttribute("data-ex");
-        root.querySelectorAll(`.js-cloze-inp[data-ex="${exIdx}"]`).forEach((inp) => {
-          inp.value = inp.getAttribute("data-ans") || "";
-          inp.classList.add("cloze-ok");
-          inp.classList.remove("cloze-bad");
-        });
       });
     });
   }
@@ -4723,6 +4522,16 @@
         renderStatsMode(root);
       });
     });
+
+    root.querySelectorAll(".js-replay-ach-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const achId = card.getAttribute("data-ach-id");
+        const found = (window.ExamStats.ACHIEVEMENTS_CATALOG || []).find((a) => a.id === achId);
+        if (found) {
+          showAchievementUnlockAnimation([found]);
+        }
+      });
+    });
   }
 
   function renderAttemptsHistoryTableHtml(attempts, myId) {
@@ -4817,7 +4626,7 @@
                         ${badges
                           .map(
                             (b) =>
-                              `<span class="achievement-chip" title="${escapeHtml(b.title)}">${b.icon} ${escapeHtml(b.label)}</span>`
+                              `<span class="achievement-chip" title="${escapeHtml(b.title)}">${b.icon} ${escapeHtml(b.shortLabel || b.label)}</span>`
                           )
                           .join("")}
                       </div>
@@ -4858,10 +4667,53 @@
     });
 
     myList.sort((a, b) => (a.completedAt || "").localeCompare(b.completedAt || ""));
-    const { streakDays, badges } = window.ExamStats.computeAchievementsAndStreak(myList);
+    // Считаем ачивки по ВСЕМ попыткам студента (независимо от текущего фильтра по одному предмету)
+    const allMyAttemptsUnfiltered = Array.from(combinedMap.values());
+    const { streakDays, badges, catalog } = window.ExamStats.computeAchievementsAndStreak(
+      allMyAttemptsUnfiltered
+    );
+    const totalCatalogCount = (catalog || []).length || 15;
+
+    const showcaseHtml = `
+      <div class="ach-showcase-section">
+        <div class="ach-showcase-header">
+          <div>
+            <h3 style="margin:0;">🏅 Витрина достижений</h3>
+            <p class="muted-text" style="font-size:0.83rem; margin:2px 0 0;">
+              Открыто <strong>${badges.length}</strong> из <strong>${totalCatalogCount}</strong> • Нажмите на открытую ачивку, чтобы посмотреть анимацию!
+            </p>
+          </div>
+          <span class="badge badge-warning">🔥 Ударный режим: ${streakDays} дн.</span>
+        </div>
+        <div class="ach-showcase-grid">
+          ${(catalog || [])
+            .map(
+              (item) => `
+              <div
+                class="ach-showcase-card ${item.unlocked ? "unlocked js-replay-ach-card" : "locked"}"
+                ${item.unlocked ? `data-ach-id="${escapeHtml(item.id)}" role="button" tabindex="0"` : ""}
+                title="${escapeHtml(item.title)}"
+              >
+                <div class="ach-card-icon">${item.unlocked ? item.icon : "🔒"}</div>
+                <div class="ach-card-body">
+                  <div class="ach-card-title">${escapeHtml(item.label)}</div>
+                  <div class="ach-card-desc">${escapeHtml(item.title)}</div>
+                </div>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
 
     if (!myList.length) {
-      return `<p class="muted-text" style="padding:18px 0; text-align:center;">У вас пока нет пройденных тренировок на этом устройстве. Решите любой тест (даже в черновом режиме 🕵️) — и здесь появится ваш график роста!</p>`;
+      return `
+        ${showcaseHtml}
+        <p class="muted-text" style="padding:18px 0; text-align:center;">
+          По выбранному фильтру пока нет пройденных тренировок. Решите любой тест (даже в черновом режиме 🕵️) — здесь появится ваш график роста и начнут открываться достижения!
+        </p>
+      `;
     }
 
     // Строим наглядный SVG график роста точности (%) по последним 20 попыткам
@@ -4883,18 +4735,11 @@
     const reversedHistory = [...myList].reverse();
 
     return `
+      ${showcaseHtml}
+
       <div style="margin-bottom: 18px;">
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <h3>📈 Динамика ваших результатов (последние ${chartPts.length} попыток)</h3>
-          <div>
-            <span class="badge badge-warning">🔥 Ударный режим: ${streakDays} дн.</span>
-            ${badges
-              .map(
-                (b) =>
-                  `<span class="achievement-chip" title="${escapeHtml(b.title)}">${b.icon} ${escapeHtml(b.label)}</span>`
-              )
-              .join("")}
-          </div>
         </div>
 
         <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:12px; padding:12px; overflow-x:auto;">
@@ -5048,19 +4893,19 @@
                       </div>
                     </div>
 
-                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; width:100%; max-width:380px;">
+                    <div style="display:flex; align-items:center; gap:7px; flex-wrap:nowrap; width:100%; max-width:390px;">
                       <input
                         type="text"
                         class="input-control js-admin-rename-input"
                         data-sid="${escapeHtml(st.id)}"
                         value="${escapeHtml(st.name)}"
                         maxlength="48"
-                        style="flex: 1; min-width: 130px; padding: 7px 11px;"
+                        style="flex: 1 1 0; min-width: 0; padding: 7px 10px;"
                       />
-                      <button type="button" class="btn btn-primary btn-sm js-admin-rename-btn" data-sid="${escapeHtml(st.id)}">
-                        ✏️ Сохранить имя
+                      <button type="button" class="btn btn-primary btn-sm js-admin-rename-btn" data-sid="${escapeHtml(st.id)}" style="flex-shrink:0; white-space:nowrap;">
+                        ✏️ Сохранить
                       </button>
-                      <button type="button" class="btn btn-danger btn-sm js-admin-delete-student-btn" data-sid="${escapeHtml(st.id)}" data-sname="${escapeHtml(st.name)}">
+                      <button type="button" class="btn btn-danger btn-sm js-admin-delete-student-btn" data-sid="${escapeHtml(st.id)}" data-sname="${escapeHtml(st.name)}" style="flex-shrink:0;" title="Удалить студента">
                         🗑️
                       </button>
                     </div>
@@ -5451,6 +5296,118 @@
       }, 30000);
     }
   }
+
+  // ==================== ПРАЗДНИЧНАЯ АНИМАЦИЯ ОТКРЫТИЯ ДОСТИЖЕНИЯ (АЧИВКИ) ====================
+
+  let achOverlayHideTimer = null;
+
+  function playAchievementFanfare() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 - E5 - G5 - C6
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = freq;
+        const startAt = ctx.currentTime + idx * 0.085;
+        gain.gain.setValueAtTime(0.001, startAt);
+        gain.gain.exponentialRampToValueAtTime(0.11, startAt + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.36);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startAt);
+        osc.stop(startAt + 0.38);
+      });
+      setTimeout(() => ctx.close?.(), 950);
+    } catch (_) {}
+  }
+
+  function showAchievementUnlockAnimation(unlockedBadges) {
+    if (!Array.isArray(unlockedBadges) || unlockedBadges.length === 0) return;
+
+    if (achOverlayHideTimer) {
+      clearTimeout(achOverlayHideTimer);
+      achOverlayHideTimer = null;
+    }
+
+    const prev = document.getElementById("achievementUnlockOverlay");
+    if (prev) prev.remove();
+
+    const colors = ["#f59e0b", "#6366f1", "#10b981", "#ec4899", "#38bdf8", "#a855f7"];
+    let confettiHtml = "";
+    for (let i = 0; i < 34; i++) {
+      const angle = (i / 34) * 360 + (i % 3) * 7;
+      const dist = 120 + (i % 5) * 36;
+      const dx = Math.round(Math.cos((angle * Math.PI) / 180) * dist);
+      const dy = Math.round(Math.sin((angle * Math.PI) / 180) * dist - 20);
+      const rot = (i * 57) % 360;
+      const col = colors[i % colors.length];
+      const delay = ((i % 6) * 0.03).toFixed(2);
+      confettiHtml += `<span class="ach-confetti-piece" style="--dx:${dx}px; --dy:${dy}px; --rot:${rot}deg; background:${col}; animation-delay:${delay}s;"></span>`;
+    }
+
+    const mainBadge = unlockedBadges[0];
+    const extraBadges = unlockedBadges.slice(1);
+
+    const overlay = document.createElement("div");
+    overlay.id = "achievementUnlockOverlay";
+    overlay.className = "ach-unlock-overlay";
+    overlay.innerHTML = `
+      <div class="ach-unlock-card" role="dialog" aria-live="polite">
+        <div class="ach-confetti-layer">${confettiHtml}</div>
+        <div class="ach-halo-ring"></div>
+        <div class="ach-kicker">✨ ДОСТИЖЕНИЕ ОТКРЫТО!</div>
+        <div class="ach-trophy-emblem">${mainBadge.icon || "🏆"}</div>
+        <div class="ach-unlock-title">${escapeHtml(mainBadge.label)}</div>
+        <div class="ach-unlock-desc">${escapeHtml(mainBadge.title)}</div>
+        ${
+          extraBadges.length > 0
+            ? `
+              <div class="ach-extra-list">
+                ${extraBadges
+                  .map(
+                    (b) => `
+                    <div class="ach-extra-pill">
+                      <span>${b.icon}</span>
+                      <strong>${escapeHtml(b.label)}</strong>
+                    </div>
+                  `
+                  )
+                  .join("")}
+              </div>
+            `
+            : ""
+        }
+        <button type="button" class="btn btn-primary ach-dismiss-btn" id="achUnlockCloseBtn">
+          Круто! 🎉
+        </button>
+      </div>
+    `;
+
+    document.body.appendChild(overlay);
+    playAchievementFanfare();
+
+    const closeOverlay = () => {
+      if (achOverlayHideTimer) {
+        clearTimeout(achOverlayHideTimer);
+        achOverlayHideTimer = null;
+      }
+      overlay.classList.add("closing");
+      setTimeout(() => overlay.remove(), 260);
+    };
+
+    document.getElementById("achUnlockCloseBtn")?.addEventListener("click", closeOverlay);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeOverlay();
+    });
+
+    achOverlayHideTimer = setTimeout(closeOverlay, 6200);
+  }
+
+  window.onAchievementsUnlocked = showAchievementUnlockAnimation;
 
   async function bootstrap() {
     initTheme();
